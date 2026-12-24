@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+
+  <title>Player Profile | Royal X Prime</title>
+  <meta name="description" content="Royal X Prime official player profile.">
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container nav-container">
+
+      <a href="index.html" class="logo">
+        <span class="logo-icon">RX</span>
+        <span class="logo-text">ROYAL X <strong>PRIME</strong></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open Menu">
+        ☰
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="players.html">Our Players</a>
+        <a href="squads.html">Squads</a>
+        <a href="tournaments.html">Tournaments</a>
+        <a href="notices.html">Notices</a>
+        <a href="apply.html">Apply Now</a>
+        <a href="login.html">Player Login</a>
+        <a href="admin.html" class="admin-nav-link">Admin Panel</a>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <!-- PROFILE HERO -->
+  <section class="hero page-hero">
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+      <p class="hero-tag">OFFICIAL PLAYER PROFILE</p>
+      <h1>PLAYER <span>PROFILE</span></h1>
+      <h2>ROYAL X PRIME</h2>
+    </div>
+  </section>
+
+
+  <!-- PROFILE CONTENT -->
+  <main>
+    <section class="section">
+      <div class="container">
+
+        <div class="section-heading">
+          <span>TEAM MEMBER</span>
+          <h2>PLAYER <strong>INFORMATION</strong></h2>
+        </div>
+
+        <div class="profile-card" id="playerProfile">
+
+          <div class="empty-state" id="profileLoading">
+            <h3>PLAYER PROFILE</h3>
+            <p>
+              Select an approved player from the Our Players page
+              to view their profile.
+            </p>
+
+            <a href="players.html" class="btn btn-primary">
+              BACK TO PLAYERS
+            </a>
+          </div>
+
+          <div class="profile-details" id="profileDetails" hidden>
+
+            <div class="profile-image">
+              <img
+                id="profilePhoto"
+                src=""
+                alt="Player profile photo"
+                hidden
+              >
+              <div id="profileAvatar">RX</div>
+            </div>
+
+            <div class="profile-info">
+
+              <span class="profile-status">APPROVED PLAYER</span>
+
+              <h2 id="profileNickname">Player</h2>
+
+              <p>
+                UID:
+                <strong id="profileUid">Not available</strong>
+              </p>
+
+              <p>
+                Level:
+                <strong id="profileLevel">Not available</strong>
+              </p>
+
+              <p>
+                Rank:
+                <strong id="profileRank">Not available</strong>
+              </p>
+
+              <p>
+                Main Role:
+                <strong id="profileRole">Not available</strong>
+              </p>
+
+              <p>
+                Secondary Role:
+                <strong id="profileSecondRole">Not available</strong>
+              </p>
+
+              <p>
+                Squad:
+                <strong id="profileSquad">Not assigned</strong>
+              </p>
+
+              <div class="profile-about">
+                <h3>ABOUT PLAYER</h3>
+                <p id="profileAbout">No introduction available.</p>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+        <div class="section-action">
+          <a href="players.html" class="btn btn-secondary">
+            VIEW ALL PLAYERS
+          </a>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+
+      <div class="footer-content">
+
+        <div class="footer-brand">
+          <h2>ROYAL X <span>PRIME</span></h2>
+          <p>Play to Win. Fight to Dominate.</p>
+        </div>
+
+        <div class="footer-links">
+          <h3>QUICK LINKS</h3>
+          <a href="index.html">Home</a>
+          <a href="players.html">Our Players</a>
+          <a href="squads.html">Squads</a>
+          <a href="tournaments.html">Tournaments</a>
+          <a href="notices.html">Notices</a>
+          <a href="apply.html">Apply Now</a>
+          <a href="login.html">Player Login</a>
+          <a href="admin.html">Admin Panel</a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Royal X Prime. All Rights Reserved.</p>
+        <p>Independent Free Fire Community</p>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- MENU SCRIPT -->
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navMenu");
+
+    if (menuToggle && navMenu) {
+      menuToggle.addEventListener("click", function () {
+        navMenu.classList.toggle("active");
+      });
+    }
+
+    document.querySelectorAll(".nav-menu a").forEach(function(link) {
+      link.addEventListener("click", function() {
+        navMenu.classList.remove("active");
+      });
+    });
+  </script>
+
+  <!-- FIREBASE / APP SCRIPT -->
+  <script type="module" src="app.js"></script>
+
+</body>
+</html>
