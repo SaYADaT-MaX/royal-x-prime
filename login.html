@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b0f">
+  <title>Player Login | Royal X Prime</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">ROYAL <span>X</span> PRIME</a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+        ☰
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="players.html">Our Players</a>
+        <a href="squads.html">Squads</a>
+        <a href="tournaments.html">Tournaments</a>
+        <a href="notices.html">Notices</a>
+        <a href="apply.html">Apply Now</a>
+        <a href="login.html" class="active">Player Login</a>
+        <a href="admin.html" class="admin-nav-link">Admin Panel</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="page-hero">
+      <div class="container">
+        <span class="hero-tag">PLAYER ACCESS</span>
+        <h1>Player <span>Login</span></h1>
+        <p>Sign in securely with your Google Account to access your player dashboard.</p>
+      </div>
+    </section>
+
+    <section class="section login-section">
+      <div class="container">
+
+        <div class="login-card">
+
+          <div class="login-logo">
+            <div class="login-emblem">RXP</div>
+            <h2>Welcome to <span>RXP</span></h2>
+            <p>Your team journey starts here.</p>
+          </div>
+
+          <div class="login-info">
+            <h3>Player Account</h3>
+            <p>Sign in with the Google Account you want to use for your Royal X Prime player account.</p>
+          </div>
+
+          <button
+            type="button"
+            id="googleLoginBtn"
+            class="btn btn-google btn-full"
+          >
+            <span class="google-icon">G</span>
+            Continue with Google
+          </button>
+
+          <div id="loginMessage" class="form-message" role="status"></div>
+
+          <div class="login-divider">
+            <span>PLAYER ACCESS</span>
+          </div>
+
+          <div class="login-links">
+            <a href="apply.html">New player? Apply to join</a>
+            <a href="dashboard.html">Go to Player Dashboard</a>
+            <a href="index.html">Back to Home</a>
+          </div>
+
+          <div class="login-security-note">
+            <strong>Account Security</strong>
+            <p>Never share your Google password or verification code with anyone. Royal X Prime will never ask you to send your password.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <a href="index.html" class="logo">ROYAL <span>X</span> PRIME</a>
+        <p>Play Together. Rise Together.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="apply.html">Apply Now</a>
+        <a href="players.html">Players</a>
+        <a href="notices.html">Notices</a>
+        <a href="admin.html">Admin Panel</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 Royal X Prime. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
