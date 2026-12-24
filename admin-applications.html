@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>Applications | Royal X Prime</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#090909;--panel:#111;--border:#292929;
+--text:#f5f5f5;--muted:#999;--red:#e52b36;
+--gold:#e5b84b;--green:#36c98b;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:Inter,sans-serif;min-height:100vh}
+a{text-decoration:none;color:inherit}
+button,input,select{font-family:inherit}
+.admin-layout{display:flex;min-height:100vh}
+.sidebar{width:255px;background:#0d0d0d;border-right:1px solid var(--border);padding:25px 17px;position:fixed;top:0;bottom:0;left:0;z-index:100;display:flex;flex-direction:column;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px 27px;border-bottom:1px solid var(--border)}
+.brand-logo{width:43px;height:43px;border-radius:12px;background:linear-gradient(135deg,#f04444,#8d101a);display:grid;place-items:center;font-size:17px;font-weight:900}
+.brand-name{font-size:14px;font-weight:900;letter-spacing:1px}
+.brand-sub{font-size:9px;color:var(--gold);letter-spacing:2px;margin-top:4px}
+.menu-label{color:#777;font-size:10px;font-weight:800;letter-spacing:1.7px;margin:27px 10px 12px}
+.nav-link{display:flex;align-items:center;gap:12px;padding:12px 13px;margin-bottom:5px;border-radius:9px;color:#a7a7a7;font-size:12px;font-weight:600;transition:.2s}
+.nav-link:hover,.nav-link.active{background:rgba(229,43,54,.13);color:white}
+.nav-link.active{border-left:3px solid var(--red)}
+.nav-icon{width:22px;text-align:center;font-size:16px}
+.sidebar-bottom{margin-top:auto;padding-top:20px}
+.site-link{display:block;border:1px solid var(--border);padding:12px;text-align:center;border-radius:9px;color:var(--gold);font-size:11px;font-weight:700}
+.main{width:calc(100% - 255px);margin-left:255px;padding:28px 32px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}
+.page-title{font-size:25px;font-weight:900}
+.page-subtitle{font-size:11px;color:var(--muted);margin-top:7px}
+.admin-profile{display:flex;align-items:center;gap:11px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:9px 13px}
+.admin-avatar{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:#351216;color:#ff747b;font-weight:900}
+.admin-name{font-size:11px;font-weight:800}
+.admin-role{font-size:9px;color:var(--green);margin-top:4px}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.heading h2{font-size:17px;font-weight:800}
+.heading p{font-size:10px;color:var(--muted);margin-top:6px;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:20px}
+.stat-card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:17px}
+.stat-label{font-size:10px;color:var(--muted);font-weight:700}
+.stat-number{font-size:24px;font-weight:900;margin-top:10px}
+.stat-note{font-size:9px;color:#777;margin-top:5px}
+.toolbar{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:15px;display:flex;gap:10px;flex-wrap:wrap;margin-bottom:17px}
+.search-box{flex:1;min-width:180px}
+.search-box input,.toolbar select{width:100%;background:#191919;border:1px solid #333;color:white;border-radius:8px;padding:12px;font-size:11px;outline:none}
+.search-box input:focus,.toolbar select:focus{border-color:var(--red)}
+.toolbar select{width:auto;min-width:145px}
+.table-card{background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.table-header{padding:17px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.table-header h3{font-size:13px}
+.table-header span{font-size:10px;color:var(--muted)}
+.table-wrap{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:850px}
+th{background:#171717;color:#999;font-size:9px;text-align:left;padding:14px 16px;letter-spacing:.5px}
+td{padding:14px 16px;border-top:1px solid #242424;font-size:10px;color:#ddd}
+.empty-state{text-align:center;padding:45px 15px;color:#777;font-size:11px;line-height:1.8}
+.player-cell{display:flex;align-items:center;gap:10px}
+.player-avatar{width:34px;height:34px;border-radius:50%;background:#321519;color:#ff777e;display:grid;place-items:center;font-weight:900}
+.player-name{font-size:11px;font-weight:800;color:white}
+.player-uid{font-size:9px;color:#888;margin-top:4px}
+.pending{display:inline-block;padding:5px 8px;background:#332818;color:var(--gold);border-radius:5px;font-size:9px}
+.action-group{display:flex;gap:6px}
+.action-btn{border-radius:6px;padding:7px 10px;font-size:9px;font-weight:700;cursor:pointer}
+.approve{background:#123326;color:var(--green);border:1px solid #20583e}
+.reject{background:#321719;color:#ff777e;border:1px solid #673036}
+.action-btn:hover{filter:brightness(1.25)}
+.footer{text-align:center;color:#555;font-size:9px;margin-top:30px}
+#adminAccessDenied{display:none;max-width:450px;margin:100px auto;text-align:center;padding:30px;background:var(--panel);border:1px solid var(--border);border-radius:15px}
+#adminAccessDenied h2{color:#ff666f;margin-bottom:12px}
+#adminAccessMessage{color:var(--muted);font-size:12px;line-height:1.7}
+#adminLayout{display:none}
+@media(max-width:700px){
+.sidebar{width:68px;padding:17px 8px}
+.brand{justify-content:center;padding:0 0 20px}
+.brand-text,.menu-label,.nav-text,.sidebar-bottom{display:none}
+.nav-link{justify-content:center;padding:13px 5px}
+.nav-icon{font-size:19px}
+.main{width:calc(100% - 68px);margin-left:68px;padding:19px 13px}
+.page-title{font-size:19px}
+.page-subtitle{font-size:9px}
+.admin-profile{padding:7px}
+.admin-profile-text{display:none}
+.stats{grid-template-columns:1fr 1fr;gap:9px}
+.stat-card{padding:13px}
+.stat-number{font-size:21px}
+.heading{align-items:flex-start;flex-direction:column}
+.toolbar{padding:11px}
+.toolbar select{flex:1;min-width:110px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="adminAccessDenied">
+<h2>Access Restricted</h2>
+<p id="adminAccessMessage">Admin access is required to view this page.</p>
+</div>
+
+<div class="admin-layout" id="adminLayout">
+
+<aside class="sidebar">
+<div class="brand">
+<div class="brand-logo">RX</div>
+<div class="brand-text">
+<div class="brand-name">ROYAL X PRIME</div>
+<div class="brand-sub">ADMIN PANEL</div>
+</div>
+</div>
+
+<div class="menu-label">MAIN MENU</div>
+<a href="admin.html" class="nav-link"><span class="nav-icon">▦</span><span class="nav-text">Dashboard</span></a>
+<a href="admin-players.html" class="nav-link"><span class="nav-icon">♟</span><span class="nav-text">Players</span></a>
+<a href="admin-applications.html" class="nav-link active"><span class="nav-icon">▤</span><span class="nav-text">Applications</span></a>
+<a href="admin-squads.html" class="nav-link"><span class="nav-icon">♜</span><span class="nav-text">Squads</span></a>
+<a href="admin-tournaments.html" class="nav-link"><span class="nav-icon">🏆</span><span class="nav-text">Tournaments</span></a>
+<a href="admin-registrations.html" class="nav-link"><span class="nav-icon">☷</span><span class="nav-text">Registrations</span></a>
+<a href="admin-notices.html" class="nav-link"><span class="nav-icon">♧</span><span class="nav-text">Notices</span></a>
+<a href="admin-settings.html" class="nav-link"><span class="nav-icon">⚙</span><span class="nav-text">Settings</span></a>
+
+<div class="sidebar-bottom">
+<a href="index.html" class="site-link">↗ View Website</a>
+</div>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+<div>
+<h1 class="page-title">Applications</h1>
+<p class="page-subtitle">Review new player applications</p>
+</div>
+<div class="admin-profile">
+<div class="admin-avatar">A</div>
+<div class="admin-profile-text">
+<div class="admin-name" id="adminEmail">Administrator</div>
+<div class="admin-role">● ADMINISTRATOR</div>
+</div>
+</div>
+</header>
+
+<section class="heading">
+<div>
+<h2>Player Applications</h2>
+<p>Check player information and decide whether to approve or reject an application.</p>
+</div>
+</section>
+
+<section class="stats">
+<div class="stat-card">
+<div class="stat-label">TOTAL APPLICATIONS</div>
+<div class="stat-number" id="totalApplications">--</div>
+<div class="stat-note">All submitted applications</div>
+</div>
+<div class="stat-card">
+<div class="stat-label">PENDING</div>
+<div class="stat-number" id="pendingApplications">--</div>
+<div class="stat-note">Waiting for review</div>
+</div>
+<div class="stat-card">
+<div class="stat-label">APPROVED</div>
+<div class="stat-number" id="approvedApplications">--</div>
+<div class="stat-note">Accepted applications</div>
+</div>
+</section>
+
+<section class="toolbar">
+<div class="search-box">
+<input type="search" id="applicationSearch" placeholder="Search nickname or UID...">
+</div>
+<select id="applicationStatusFilter">
+<option value="all">All Applications</option>
+<option value="pending">Pending</option>
+<option value="approved">Approved</option>
+<option value="rejected">Rejected</option>
+</select>
+</section>
+
+<section class="table-card">
+<div class="table-header">
+<h3>Application Requests</h3>
+<span id="applicationCountLabel">Applications: --</span>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>PLAYER</th>
+<th>LEVEL</th>
+<th>RANK</th>
+<th>MAIN ROLE</th>
+<th>PREFERRED SQUAD</th>
+<th>STATUS</th>
+<th>ACTION</th>
+</tr>
+</thead>
+<tbody id="adminApplicationList">
+<tr>
+<td colspan="7" class="empty-state">
+No application data loaded yet.<br>
+Firebase integration will display submitted applications here.
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<footer class="footer">
+ROYAL X PRIME © 2026 • APPLICATION MANAGEMENT
+</footer>
+
+</main>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
