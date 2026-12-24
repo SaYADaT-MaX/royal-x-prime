@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+
+  <title>Tournament Registration | Royal X Prime</title>
+  <meta name="description" content="Register for free Royal X Prime esports tournaments.">
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container nav-container">
+
+      <a href="index.html" class="logo">
+        <span class="logo-icon">RX</span>
+        <span class="logo-text">ROYAL X <strong>PRIME</strong></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open Menu">
+        ☰
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="players.html">Our Players</a>
+        <a href="squads.html">Squads</a>
+        <a href="tournaments.html" class="active">Tournaments</a>
+        <a href="notices.html">Notices</a>
+        <a href="apply.html">Apply Now</a>
+        <a href="login.html">Player Login</a>
+        <a href="admin.html" class="admin-nav-link">Admin Panel</a>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <!-- HERO -->
+  <section class="hero page-hero">
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+      <p class="hero-tag">JOIN THE COMPETITION</p>
+      <h1>TOURNAMENT <span>REGISTRATION</span></h1>
+      <h2>YOUR MATCH STARTS HERE</h2>
+
+      <p class="hero-description">
+        Complete the form to submit your tournament registration.
+      </p>
+    </div>
+  </section>
+
+
+  <main>
+
+    <section class="section">
+      <div class="container">
+
+        <div class="section-heading">
+          <span>REGISTRATION FORM</span>
+          <h2>REGISTER <strong>YOUR TEAM</strong></h2>
+          <p>All Royal X Prime tournaments are free to enter.</p>
+        </div>
+
+
+        <!-- REGISTRATION FORM -->
+        <form id="tournamentRegistrationForm" class="application-form">
+
+          <!-- TOURNAMENT -->
+          <div class="form-group">
+            <label for="tournamentId">Select Tournament</label>
+
+            <select id="tournamentId" name="tournamentId" required>
+              <option value="">Select a tournament</option>
+            </select>
+          </div>
+
+
+          <!-- MODE -->
+          <div class="form-group">
+            <label for="gameMode">Tournament Mode</label>
+
+            <select id="gameMode" name="gameMode" required>
+              <option value="">Select Mode</option>
+              <option value="Solo">Solo</option>
+              <option value="Duo">Duo</option>
+              <option value="Squad">Squad</option>
+            </select>
+          </div>
+
+
+          <!-- TEAM NAME -->
+          <div class="form-group" id="teamNameGroup">
+            <label for="teamName">Team Name</label>
+
+            <input
+              type="text"
+              id="teamName"
+              name="teamName"
+              placeholder="Enter your team name"
+              maxlength="40"
+            >
+          </div>
+
+
+          <!-- CAPTAIN -->
+          <div class="form-group">
+            <label for="captainNickname">Captain Free Fire Nickname</label>
+
+            <input
+              type="text"
+              id="captainNickname"
+              name="captainNickname"
+              placeholder="Enter captain nickname"
+              maxlength="40"
+              required
+            >
+          </div>
+
+
+          <div class="form-group">
+            <label for="captainUid">Captain UID</label>
+
+            <input
+              type="text"
+              id="captainUid"
+              name="captainUid"
+              placeholder="Enter captain UID"
+              inputmode="numeric"
+              maxlength="20"
+              required
+            >
+          </div>
+
+
+          <!-- DUO / SQUAD MEMBERS -->
+          <div id="teammatesSection">
+
+            <div class="form-group">
+              <label for="member2Nickname">Teammate 2 Nickname</label>
+
+              <input
+                type="text"
+                id="member2Nickname"
+                name="member2Nickname"
+                placeholder="Enter teammate nickname"
+                maxlength="40"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="member2Uid">Teammate 2 UID</label>
+
+              <input
+                type="text"
+                id="member2Uid"
+                name="member2Uid"
+                placeholder="Enter teammate UID"
+                inputmode="numeric"
+                maxlength="20"
+              >
+            </div>
+
+
+            <div class="form-group" id="member3Group">
+              <label for="member3Nickname">Teammate 3 Nickname</label>
+
+              <input
+                type="text"
+                id="member3Nickname"
+                name="member3Nickname"
+                placeholder="Enter teammate nickname"
+                maxlength="40"
+              >
+            </div>
+
+            <div class="form-group" id="member3UidGroup">
+              <label for="member3Uid">Teammate 3 UID</label>
+
+              <input
+                type="text"
+                id="member3Uid"
+                name="member3Uid"
+                placeholder="Enter teammate UID"
+                inputmode="numeric"
+                maxlength="20"
+              >
+            </div>
+
+
+            <div class="form-group" id="member4Group">
+              <label for="member4Nickname">Teammate 4 Nickname</label>
+
+              <input
+                type="text"
+                id="member4Nickname"
+                name="member4Nickname"
+                placeholder="Enter teammate nickname"
+                maxlength="40"
+              >
+            </div>
+
+            <div class="form-group" id="member4UidGroup">
+              <label for="member4Uid">Teammate 4 UID</label>
+
+              <input
+                type="text"
+                id="member4Uid"
+                name="member4Uid"
+                placeholder="Enter teammate UID"
+                inputmode="numeric"
+                maxlength="20"
+              >
+            </div>
+
+          </div>
+
+
+          <!-- CONTACT -->
+          <div class="form-group">
+            <label for="contactInfo">Contact Information (Optional)</label>
+
+            <input
+              type="text"
+              id="contactInfo"
+              name="contactInfo"
+              placeholder="Optional contact information"
+              maxlength="100"
+            >
+          </div>
+
+
+          <!-- RULES -->
+          <div class="form-group checkbox-group">
+            <label>
+              <input
+                type="checkbox"
+                id="agreeRules"
+                name="agreeRules"
+                required
+              >
+              I agree to follow the official tournament rules.
+            </label>
+          </div>
+
+
+          <!-- SUBMIT -->
+          <button type="submit" class="btn btn-primary" id="submitRegistration">
+            SUBMIT REGISTRATION
+          </button>
+
+          <p id="registrationMessage" role="status"></p>
+
+        </form>
+
+        <div class="section-action">
+          <a href="tournaments.html" class="btn btn-secondary">
+            BACK TO TOURNAMENTS
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- INFORMATION -->
+    <section class="section">
+      <div class="container">
+
+        <div class="section-heading">
+          <span>IMPORTANT INFORMATION</span>
+          <h2>REGISTRATION <strong>PROCESS</strong></h2>
+        </div>
+
+        <div class="roles-grid">
+
+          <div class="role-card">
+            <h3>01. SUBMIT</h3>
+            <p>Enter your correct tournament and player details.</p>
+          </div>
+
+          <div class="role-card">
+            <h3>02. REVIEW</h3>
+            <p>Admin will review your registration.</p>
+          </div>
+
+          <div class="role-card">
+            <h3>03. APPROVAL</h3>
+            <p>Approved teams will receive confirmation.</p>
+          </div>
+
+          <div class="role-card">
+            <h3>04. PARTICIPATE</h3>
+            <p>Follow the match schedule and tournament rules.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+
+      <div class="footer-content">
+
+        <div class="footer-brand">
+          <h2>ROYAL X <span>PRIME</span></h2>
+          <p>Play to Win. Fight to Dominate.</p>
+        </div>
+
+        <div class="footer-links">
+          <h3>QUICK LINKS</h3>
+          <a href="index.html">Home</a>
+          <a href="players.html">Our Players</a>
+          <a href="squads.html">Squads</a>
+          <a href="tournaments.html">Tournaments</a>
+          <a href="notices.html">Notices</a>
+          <a href="apply.html">Apply Now</a>
+          <a href="login.html">Player Login</a>
+          <a href="admin.html">Admin Panel</a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Royal X Prime. All Rights Reserved.</p>
+        <p>Independent Free Fire Community</p>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- MENU SCRIPT -->
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navMenu");
+
+    if (menuToggle && navMenu) {
+      menuToggle.addEventListener("click", function () {
+        navMenu.classList.toggle("active");
+      });
+    }
+
+    document.querySelectorAll(".nav-menu a").forEach(function(link) {
+      link.addEventListener("click", function() {
+        navMenu.classList.remove("active");
+      });
+    });
+
+
+    // Tournament mode fields
+    const gameMode = document.getElementById("gameMode");
+    const teamNameGroup = document.getElementById("teamNameGroup");
+    const teammatesSection = document.getElementById("teammatesSection");
+
+    const member3Group = document.getElementById("member3Group");
+    const member3UidGroup = document.getElementById("member3UidGroup");
+    const member4Group = document.getElementById("member4Group");
+    const member4UidGroup = document.getElementById("member4UidGroup");
+
+    const member2Nickname = document.getElementById("member2Nickname");
+    const member2Uid = document.getElementById("member2Uid");
+
+    const member3Nickname = document.getElementById("member3Nickname");
+    const member3Uid = document.getElementById("member3Uid");
+
+    const member4Nickname = document.getElementById("member4Nickname");
+    const member4Uid = document.getElementById("member4Uid");
+
+    function updateModeFields() {
+      const mode = gameMode.value;
+
+      teammatesSection.hidden = mode === "Solo";
+      teamNameGroup.hidden = mode === "Solo";
+
+      const duo = mode === "Duo";
+      const squad = mode === "Squad";
+
+      member3Group.hidden = !squad;
+      member3UidGroup.hidden = !squad;
+
+      member4Group.hidden = !squad;
+      member4UidGroup.hidden = !squad;
+
+      member2Nickname.required = duo || squad;
+      member2Uid.required = duo || squad;
+
+      member3Nickname.required = squad;
+      member3Uid.required = squad;
+
+      member4Nickname.required = squad;
+      member4Uid.required = squad;
+    }
+
+    gameMode.addEventListener("change", updateModeFields);
+    updateModeFields();
+
+  </script>
+
+  <!-- MAIN APP -->
+  <script type="module" src="app.js"></script>
+
+</body>
+</html>
