@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b0f">
+  <title>Apply Now | Royal X Prime</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">ROYAL <span>X</span> PRIME</a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+        ☰
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="players.html">Our Players</a>
+        <a href="squads.html">Squads</a>
+        <a href="tournaments.html">Tournaments</a>
+        <a href="notices.html">Notices</a>
+        <a href="apply.html" class="active">Apply Now</a>
+        <a href="login.html">Player Login</a>
+        <a href="admin.html" class="admin-nav-link">Admin Panel</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="page-hero">
+      <div class="container">
+        <span class="hero-tag">JOIN OUR ROSTER</span>
+        <h1>Apply for <span>Royal X Prime</span></h1>
+        <p>Show your skills, choose your role and become part of our team.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="section-tag">PLAYER RECRUITMENT</span>
+          <h2>Player <span>Application</span></h2>
+          <p>Fill out the form carefully. Your application will be reviewed by our Admin.</p>
+        </div>
+
+        <div class="application-wrapper">
+
+          <div class="application-info">
+            <h3>Before You Apply</h3>
+            <ul>
+              <li>Use your correct Free Fire nickname.</li>
+              <li>Enter your correct Player UID.</li>
+              <li>Choose your main and secondary roles.</li>
+              <li>Select your preferred squad.</li>
+              <li>Wait for Admin approval after submitting.</li>
+            </ul>
+
+            <div class="application-note">
+              <strong>Important:</strong>
+              <p>Submitting an application does not guarantee selection. Your profile will be published only after Admin approval.</p>
+            </div>
+          </div>
+
+          <div class="application-form-container">
+
+            <form id="applicationForm" class="application-form">
+
+              <div class="form-heading">
+                <h3>Application Form</h3>
+                <p>All required fields must be completed.</p>
+              </div>
+
+              <div class="form-group">
+                <label for="nickname">Free Fire Nickname *</label>
+                <input
+                  type="text"
+                  id="nickname"
+                  name="nickname"
+                  placeholder="Enter your in-game nickname"
+                  maxlength="30"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="uid">Free Fire UID *</label>
+                <input
+                  type="text"
+                  id="uid"
+                  name="uid"
+                  placeholder="Enter your Free Fire UID"
+                  inputmode="numeric"
+                  pattern="[0-9]{5,20}"
+                  title="Enter a valid numeric UID"
+                  required
+                >
+              </div>
+
+              <div class="form-row">
+
+                <div class="form-group">
+                  <label for="level">Player Level *</label>
+                  <input
+                    type="number"
+                    id="level"
+                    name="level"
+                    min="1"
+                    max="100"
+                    placeholder="Your level"
+                    required
+                  >
+                </div>
+
+                <div class="form-group">
+                  <label for="rank">Current Rank *</label>
+                  <select id="rank" name="rank" required>
+                    <option value="">Select Rank</option>
+                    <option value="Bronze">Bronze</option>
+                    <option value="Silver">Silver</option>
+                    <option value="Gold">Gold</option>
+                    <option value="Platinum">Platinum</option>
+                    <option value="Diamond">Diamond</option>
+                    <option value="Heroic">Heroic</option>
+                    <option value="Master">Master</option>
+                    <option value="Grandmaster">Grandmaster</option>
+                  </select>
+                </div>
+
+              </div>
+
+              <div class="form-row">
+
+                <div class="form-group">
+                  <label for="mainRole">Main Role *</label>
+                  <select id="mainRole" name="mainRole" required>
+                    <option value="">Choose Main Role</option>
+                    <option value="Rusher">Rusher</option>
+                    <option value="Sniper">Sniper</option>
+                    <option value="Bomber">Bomber</option>
+                    <option value="Supporter">Supporter</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="secondRole">Secondary Role</label>
+                  <select id="secondRole" name="secondRole">
+                    <option value="">Choose Secondary Role</option>
+                    <option value="Rusher">Rusher</option>
+                    <option value="Sniper">Sniper</option>
+                    <option value="Bomber">Bomber</option>
+                    <option value="Supporter">Supporter</option>
+                  </select>
+                </div>
+
+              </div>
+
+              <div class="form-group">
+                <label for="preferredSquad">Preferred Squad *</label>
+                <select id="preferredSquad" name="preferredSquad" required>
+                  <option value="">Select Preferred Squad</option>
+                  <option value="Squad 01">Squad 01</option>
+                  <option value="Squad 02">Squad 02</option>
+                  <option value="Squad 03">Squad 03</option>
+                  <option value="Squad 04">Squad 04</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="about">About Yourself</label>
+                <textarea
+                  id="about"
+                  name="about"
+                  rows="4"
+                  maxlength="500"
+                  placeholder="Write about your experience, playing style and skills..."
+                ></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="checkbox-label">
+                  <input
+                    type="checkbox"
+                    id="photoConsent"
+                    name="photoConsent"
+                  >
+                  I agree that my player photo may be shown on my public profile.
+                </label>
+              </div>
+
+              <div class="form-group">
+                <label class="checkbox-label">
+                  <input
+                    type="checkbox"
+                    id="agreeApplication"
+                    name="agreeApplication"
+                    required
+                  >
+                  I confirm that the information provided is correct.
+                </label>
+              </div>
+
+              <button
+                type="submit"
+                id="submitApplication"
+                class="btn btn-primary btn-full"
+              >
+                Submit Application
+              </button>
+
+              <div id="applicationMessage" class="form-message" role="status"></div>
+
+              <p class="form-login-note">
+                You must sign in with your Google Account before submitting.
+                <a href="login.html">Login here</a>.
+              </p>
+
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <a href="index.html" class="logo">ROYAL <span>X</span> PRIME</a>
+        <p>Play Together. Rise Together.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="players.html">Players</a>
+        <a href="tournaments.html">Tournaments</a>
+        <a href="notices.html">Notices</a>
+        <a href="admin.html">Admin Panel</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 Royal X Prime. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
