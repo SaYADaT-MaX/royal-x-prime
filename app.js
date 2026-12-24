@@ -2,6 +2,7 @@
    ROYAL X PRIME (RXP)
    Main JavaScript Application
    File: app.js
+   Updated: Admin visibility fix
 ===================================================== */
 
 import {
@@ -29,7 +30,6 @@ import {
   deleteDoc,
   query,
   where,
-  orderBy,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
@@ -68,14 +68,38 @@ function setText(id, value) {
   if (element) element.textContent = value ?? "";
 }
 
+/* =====================================================
+   FIXED SHOW / HIDE FUNCTIONS
+===================================================== */
+
 function showElement(id) {
   const element = $(id);
-  if (element) element.style.display = "";
+  if (!element) return;
+
+  // Remove HTML hidden attribute
+  element.hidden = false;
+  element.removeAttribute("hidden");
+
+  // Remove previous inline display:none
+  element.style.removeProperty("display");
+
+  // Check actual CSS visibility
+  if (window.getComputedStyle(element).display === "none") {
+
+    // Admin layout uses grid; other elements use block
+    if (id === "adminLayout") {
+      element.style.setProperty("display", "grid", "important");
+    } else {
+      element.style.setProperty("display", "block", "important");
+    }
+  }
 }
 
 function hideElement(id) {
   const element = $(id);
-  if (element) element.style.display = "none";
+  if (!element) return;
+
+  element.style.setProperty("display", "none", "important");
 }
 
 function formatDate(value) {
@@ -161,7 +185,6 @@ document.addEventListener("click", (event) => {
 
 /* =====================================================
    PUBLIC NAVIGATION
-   Admin option public pages থেকে সরানো
 ===================================================== */
 
 function removePublicAdminLinks() {
@@ -187,6 +210,7 @@ async function handleAuthState(user) {
 
   // Admin page protection
   if (isAdminPage()) {
+
     if (!user || !isAdmin) {
       hideElement("adminLayout");
       showElement("adminAccessDenied");
@@ -253,11 +277,7 @@ async function submitApplication(event) {
   event.preventDefault();
 
   if (!currentUser) {
-    showMessage(
-      "applicationMessage",
-      "আগে Google Login করো।",
-      "error"
-    );
+    showMessage("applicationMessage", "আগে Google Login করো।", "error");
     return;
   }
 
@@ -276,20 +296,12 @@ async function submitApplication(event) {
   const about = $("about")?.value.trim() || "";
 
   if (!nickname || !uid || !level || !rank || !mainRole || !preferredSquad) {
-    showMessage(
-      "applicationMessage",
-      "সব প্রয়োজনীয় তথ্য পূরণ করো।",
-      "error"
-    );
+    showMessage("applicationMessage", "সব প্রয়োজনীয় তথ্য পূরণ করো।", "error");
     return;
   }
 
   if (!Number.isFinite(level) || level < 1 || level > 100) {
-    showMessage(
-      "applicationMessage",
-      "সঠিক Player Level দাও।",
-      "error"
-    );
+    showMessage("applicationMessage", "সঠিক Player Level দাও।", "error");
     return;
   }
 
@@ -313,10 +325,7 @@ async function submitApplication(event) {
   try {
     setButtonLoading(button, true, "Submit Application");
 
-    await setDoc(
-      doc(db, "applications", currentUser.uid),
-      data
-    );
+    await setDoc(doc(db, "applications", currentUser.uid), data);
 
     showMessage(
       "applicationMessage",
@@ -344,9 +353,7 @@ if ($("applicationForm")) {
 async function getMyApplication() {
   if (!currentUser) return null;
 
-  const snap = await getDoc(
-    doc(db, "applications", currentUser.uid)
-  );
+  const snap = await getDoc(doc(db, "applications", currentUser.uid));
 
   return snap.exists() ? snap.data() : null;
 }
@@ -476,10 +483,7 @@ async function loadPlayerProfile() {
       showElement("profilePhoto");
       hideElement("profileAvatar");
     } else {
-      setText(
-        "profileAvatar",
-        (player.nickname || "P").charAt(0).toUpperCase()
-      );
+      setText("profileAvatar", (player.nickname || "P").charAt(0).toUpperCase());
     }
 
     hideElement("profileLoading");
@@ -541,9 +545,7 @@ async function loadSquads() {
 ===================================================== */
 
 async function getTournaments() {
-  const snapshot = await getDocs(
-    collection(db, "tournaments")
-  );
+  const snapshot = await getDocs(collection(db, "tournaments"));
 
   return snapshot.docs.map((item) => ({
     id: item.id,
@@ -571,9 +573,7 @@ function tournamentCard(item) {
         <span class="badge">${escapeHTML(item.slots || "TBA")} Slots</span>
       </div>
 
-      <p class="player-meta">
-        ${formatDate(item.date)}
-      </p>
+      <p class="player-meta">${formatDate(item.date)}</p>
 
       <a class="btn btn-outline"
          href="tournament-details.html?id=${encodeURIComponent(item.id)}">
@@ -680,8 +680,7 @@ async function loadTournamentDetails() {
 
     if (registerButton && item.status === "open") {
       registerButton.onclick = () => {
-        location.href =
-          `register-tournament.html?id=${encodeURIComponent(id)}`;
+        location.href = `register-tournament.html?id=${encodeURIComponent(id)}`;
       };
     }
 
@@ -701,11 +700,7 @@ async function submitTournamentRegistration(event) {
   event.preventDefault();
 
   if (!currentUser) {
-    showMessage(
-      "registrationMessage",
-      "Registration করতে আগে Google Login করো।",
-      "error"
-    );
+    showMessage("registrationMessage", "Registration করতে আগে Google Login করো।", "error");
     return;
   }
 
@@ -717,18 +712,12 @@ async function submitTournamentRegistration(event) {
     new URLSearchParams(location.search).get("id");
 
   if (!tournamentId) {
-    showMessage(
-      "registrationMessage",
-      "Tournament ID পাওয়া যায়নি।",
-      "error"
-    );
+    showMessage("registrationMessage", "Tournament ID পাওয়া যায়নি।", "error");
     return;
   }
 
   try {
-    const tournamentSnap = await getDoc(
-      doc(db, "tournaments", tournamentId)
-    );
+    const tournamentSnap = await getDoc(doc(db, "tournaments", tournamentId));
 
     if (!tournamentSnap.exists()) {
       throw new Error("Tournament পাওয়া যায়নি।");
@@ -775,10 +764,7 @@ async function submitTournamentRegistration(event) {
 
     setButtonLoading(button, true, "Submit Registration");
 
-    await addDoc(
-      collection(db, "registrations"),
-      registration
-    );
+    await addDoc(collection(db, "registrations"), registration);
 
     showMessage(
       "registrationMessage",
@@ -819,9 +805,7 @@ async function loadNotices() {
   if (!container && !pinnedContainer) return;
 
   try {
-    const snapshot = await getDocs(
-      collection(db, "notices")
-    );
+    const snapshot = await getDocs(collection(db, "notices"));
 
     const notices = snapshot.docs.map((item) => ({
       id: item.id,
@@ -854,7 +838,6 @@ async function loadNotices() {
 
       if (pinnedContainer) {
         const pinned = notices.filter((notice) => notice.pinned === true);
-
         pinnedContainer.innerHTML = pinned.length
           ? pinned.map(makeCard).join("")
           : "";
@@ -891,6 +874,9 @@ async function loadDashboard() {
     if (!application) {
       setText("applicationStatus", "No Application");
       setText("applicationStatusText", "এখনো কোনো Application জমা দেওয়া হয়নি।");
+
+      hideElement("dashboardLoading");
+      showElement("dashboardContent");
       return;
     }
 
@@ -1011,9 +997,7 @@ async function loadAdminApplications() {
   const container = $("adminApplicationList");
   if (!container) return;
 
-  const snapshot = await getDocs(
-    collection(db, "applications")
-  );
+  const snapshot = await getDocs(collection(db, "applications"));
 
   const applications = snapshot.docs.map((item) => ({
     id: item.id,
@@ -1348,9 +1332,7 @@ async function loadAdminRegistrations() {
   const container = $("adminRegistrationList");
   if (!container) return;
 
-  const snapshot = await getDocs(
-    collection(db, "registrations")
-  );
+  const snapshot = await getDocs(collection(db, "registrations"));
 
   const registrations = snapshot.docs.map((item) => ({
     id: item.id,
@@ -1448,18 +1430,9 @@ async function loadAdminNotices() {
   }));
 
   setText("totalNotices", notices.length);
-  setText(
-    "pinnedNotices",
-    notices.filter((n) => n.pinned).length
-  );
-  setText(
-    "tournamentNotices",
-    notices.filter((n) => n.category === "tournament").length
-  );
-  setText(
-    "importantNotices",
-    notices.filter((n) => n.category === "important").length
-  );
+  setText("pinnedNotices", notices.filter((n) => n.pinned).length);
+  setText("tournamentNotices", notices.filter((n) => n.category === "tournament").length);
+  setText("importantNotices", notices.filter((n) => n.category === "important").length);
 
   function render() {
     const term = $("noticeSearch")?.value.toLowerCase() || "";
@@ -1578,17 +1551,11 @@ document.addEventListener("click", async (event) => {
     }
 
     if (target.dataset.registrationApprove) {
-      await updateRegistrationStatus(
-        target.dataset.registrationApprove,
-        "approved"
-      );
+      await updateRegistrationStatus(target.dataset.registrationApprove, "approved");
     }
 
     if (target.dataset.registrationReject) {
-      await updateRegistrationStatus(
-        target.dataset.registrationReject,
-        "rejected"
-      );
+      await updateRegistrationStatus(target.dataset.registrationReject, "rejected");
     }
 
     if (target.dataset.deleteNotice) {
@@ -1679,9 +1646,7 @@ async function initializeWebsite() {
     await loadSquads();
   }
 
-  if (
-    page === "tournaments.html"
-  ) {
+  if (page === "tournaments.html") {
     await loadTournaments();
   }
 
