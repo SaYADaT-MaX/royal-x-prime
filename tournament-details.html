@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+
+  <title>Tournament Details | Royal X Prime</title>
+  <meta name="description" content="View official Royal X Prime tournament details, rules and schedule.">
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container nav-container">
+
+      <a href="index.html" class="logo">
+        <span class="logo-icon">RX</span>
+        <span class="logo-text">ROYAL X <strong>PRIME</strong></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open Menu">
+        ☰
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="players.html">Our Players</a>
+        <a href="squads.html">Squads</a>
+        <a href="tournaments.html" class="active">Tournaments</a>
+        <a href="notices.html">Notices</a>
+        <a href="apply.html">Apply Now</a>
+        <a href="login.html">Player Login</a>
+        <a href="admin.html" class="admin-nav-link">Admin Panel</a>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <!-- HERO -->
+  <section class="hero page-hero">
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+      <p class="hero-tag">OFFICIAL EVENT INFORMATION</p>
+      <h1>TOURNAMENT <span>DETAILS</span></h1>
+      <h2>ROYAL X PRIME ARENA</h2>
+    </div>
+  </section>
+
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <section class="section">
+      <div class="container">
+
+        <div class="section-heading">
+          <span>EVENT INFORMATION</span>
+          <h2>TOURNAMENT <strong>OVERVIEW</strong></h2>
+        </div>
+
+
+        <!-- TOURNAMENT DATA -->
+        <article class="profile-card" id="tournamentDetails">
+
+          <div class="empty-state" id="tournamentLoading">
+            <h3>LOADING TOURNAMENT</h3>
+            <p>
+              Tournament information will appear here when published.
+            </p>
+
+            <a href="tournaments.html" class="btn btn-secondary">
+              BACK TO TOURNAMENTS
+            </a>
+          </div>
+
+
+          <div id="tournamentContent" hidden>
+
+            <!-- POSTER -->
+            <div class="tournament-poster">
+              <img
+                id="tournamentPoster"
+                src=""
+                alt="Tournament Poster"
+                hidden
+              >
+            </div>
+
+
+            <!-- TITLE -->
+            <div class="tournament-info">
+              <span class="profile-status" id="tournamentStatus">
+                STATUS
+              </span>
+
+              <h2 id="tournamentName">Tournament Name</h2>
+
+              <p id="tournamentDescription">
+                Tournament description.
+              </p>
+            </div>
+
+
+            <!-- DETAILS -->
+            <div class="roles-grid">
+
+              <div class="role-card">
+                <h3>GAME MODE</h3>
+                <p id="tournamentMode">Not announced</p>
+              </div>
+
+              <div class="role-card">
+                <h3>TOTAL SLOTS</h3>
+                <p id="tournamentSlots">Not announced</p>
+              </div>
+
+              <div class="role-card">
+                <h3>REGISTERED</h3>
+                <p id="tournamentRegistered">Not announced</p>
+              </div>
+
+              <div class="role-card">
+                <h3>ENTRY FEE</h3>
+                <p>FREE ENTRY</p>
+              </div>
+
+              <div class="role-card">
+                <h3>START DATE</h3>
+                <p id="tournamentDate">Not announced</p>
+              </div>
+
+              <div class="role-card">
+                <h3>START TIME</h3>
+                <p id="tournamentTime">Not announced</p>
+              </div>
+
+            </div>
+
+
+            <!-- RULES -->
+            <div class="profile-about">
+              <h3>TOURNAMENT RULES</h3>
+              <div id="tournamentRules">
+                <p>Official tournament rules will be published here.</p>
+              </div>
+            </div>
+
+
+            <!-- SCHEDULE -->
+            <div class="profile-about">
+              <h3>MATCH SCHEDULE</h3>
+              <div id="tournamentSchedule">
+                <p>Match schedule will be announced by the admin.</p>
+              </div>
+            </div>
+
+
+            <!-- RESULTS -->
+            <div class="profile-about">
+              <h3>TOURNAMENT RESULTS</h3>
+              <div id="tournamentResults">
+                <p>Results will be published after the tournament.</p>
+              </div>
+            </div>
+
+
+            <!-- ROOM INFORMATION -->
+            <div class="profile-about">
+              <h3>ROOM INFORMATION</h3>
+              <p>
+                Room ID and password are shared only with approved
+                participants through the authorized player portal.
+              </p>
+              <a href="dashboard.html" class="btn btn-secondary">
+                PLAYER DASHBOARD
+              </a>
+            </div>
+
+
+            <!-- REGISTRATION -->
+            <div class="section-action">
+              <a
+                href="register-tournament.html"
+                class="btn btn-primary"
+                id="registerTournamentBtn"
+              >
+                REGISTER NOW
+              </a>
+            </div>
+
+          </div>
+
+        </article>
+
+
+        <div class="section-action">
+          <a href="tournaments.html" class="btn btn-secondary">
+            BACK TO ALL TOURNAMENTS
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+
+      <div class="footer-content">
+
+        <div class="footer-brand">
+          <h2>ROYAL X <span>PRIME</span></h2>
+          <p>Play to Win. Fight to Dominate.</p>
+        </div>
+
+        <div class="footer-links">
+          <h3>QUICK LINKS</h3>
+          <a href="index.html">Home</a>
+          <a href="players.html">Our Players</a>
+          <a href="squads.html">Squads</a>
+          <a href="tournaments.html">Tournaments</a>
+          <a href="notices.html">Notices</a>
+          <a href="apply.html">Apply Now</a>
+          <a href="login.html">Player Login</a>
+          <a href="admin.html">Admin Panel</a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Royal X Prime. All Rights Reserved.</p>
+        <p>Independent Free Fire Community</p>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- MENU SCRIPT -->
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navMenu");
+
+    if (menuToggle && navMenu) {
+      menuToggle.addEventListener("click", function () {
+        navMenu.classList.toggle("active");
+      });
+    }
+
+    document.querySelectorAll(".nav-menu a").forEach(function(link) {
+      link.addEventListener("click", function() {
+        navMenu.classList.remove("active");
+      });
+    });
+  </script>
+
+  <!-- MAIN APP -->
+  <script type="module" src="app.js"></script>
+
+</body>
+</html>
