@@ -1,126 +1,1708 @@
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
-import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
-import { getFirestore, doc, getDoc, setDoc, addDoc, collection, getDocs, query, where, orderBy, serverTimestamp, updateDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
-import { getStorage, ref, uploadBytes, getDownloadURL } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-storage.js';
-import { firebaseConfig, notificationEndpoint, ADMIN_EMAIL } from './firebase-config.js';
+/* =====================================================
+   ROYAL X PRIME (RXP)
+   Main JavaScript Application
+   File: app.js
+===================================================== */
 
-const $ = (s) => document.querySelector(s);
-const appReady = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('PASTE_') && firebaseConfig.projectId !== 'YOUR_PROJECT_ID';
-let auth, db, storage, currentUser = null, isAdmin = false;
-const safe = (v='') => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const toast = (msg) => { const el=$('#toast'); el.textContent=msg; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),3200); };
-const showModal = (name) => $('#'+name+'Modal').classList.remove('hidden');
-const hideModal = (name) => $('#'+name+'Modal').classList.add('hidden');
-const stamp = (v) => v?.toDate ? v.toDate().toLocaleDateString() : '';
+import {
+  auth,
+  db,
+  googleProvider,
+  authPersistence,
+  ADMIN_EMAIL
+} from "./firebase-config.js";
 
-if (appReady) {
-  const fb = initializeApp(firebaseConfig); auth=getAuth(fb); db=getFirestore(fb); storage=getStorage(fb);
-  onAuthStateChanged(auth, async user => {
-    currentUser=user; isAdmin=!!user && user.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase();
-    $('#loginBtn').classList.toggle('hidden',!!user); $('#logoutBtn').classList.toggle('hidden',!user);
-    if (user) { $('#loginBtn').textContent='SIGNED IN'; }
-    await loadPublicData();
+import {
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  addDoc,
+  setDoc,
+  updateDoc,
+  deleteDoc,
+  query,
+  where,
+  orderBy,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+/* =====================================================
+   COMMON FUNCTIONS
+===================================================== */
+
+const $ = (id) => document.getElementById(id);
+
+const page = location.pathname.split("/").pop() || "index.html";
+
+let currentUser = null;
+let isAdmin = false;
+
+function escapeHTML(value = "") {
+  return String(value).replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function showMessage(id, message, type = "info") {
+  const element = $(id);
+  if (!element) return;
+
+  element.textContent = message;
+  element.className = `message ${type}`;
+  element.style.display = "block";
+}
+
+function setText(id, value) {
+  const element = $(id);
+  if (element) element.textContent = value ?? "";
+}
+
+function showElement(id) {
+  const element = $(id);
+  if (element) element.style.display = "";
+}
+
+function hideElement(id) {
+  const element = $(id);
+  if (element) element.style.display = "none";
+}
+
+function formatDate(value) {
+  if (!value) return "তারিখ নির্ধারিত হয়নি";
+
+  const date = value.toDate
+    ? value.toDate()
+    : new Date(value);
+
+  if (Number.isNaN(date.getTime())) return "তারিখ নির্ধারিত হয়নি";
+
+  return date.toLocaleDateString("bn-BD", {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
   });
-} else {
-  $('#loginBtn').addEventListener('click',()=>toast('প্রথমে README অনুযায়ী Firebase সেটআপ করে firebase-config.js পূরণ করুন।'));
-  loadStaticEmpty();
 }
 
-function loadStaticEmpty(){ $('#year').textContent=new Date().getFullYear(); }
-$('#year').textContent=new Date().getFullYear();
-$('#menuBtn').addEventListener('click',()=>$('.topbar').classList.toggle('nav-open'));
-document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{
-  if(!appReady){toast('Firebase সেটআপ সম্পন্ন হলে আবেদন চালু হবে।');return;}
-  if(!currentUser){login();return;} showModal(b.dataset.open);
-}));
-document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>hideModal(b.dataset.close)));
-$('#loginBtn').addEventListener('click',login);
-$('#logoutBtn').addEventListener('click',async()=>{await signOut(auth);toast('Logged out.');});
+function showError(error, messageId = null) {
+  console.error("RXP Error:", error);
 
-async function login(){
-  if(!appReady){toast('Firebase কনফিগারেশন এখনো যোগ করা হয়নি।');return;}
-  try{const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});await signInWithPopup(auth,provider);toast('Google Login successful.');}
-  catch(e){console.error(e);toast(friendlyError(e));}
+  let message = "একটি সমস্যা হয়েছে। আবার চেষ্টা করো।";
+
+  if (error?.code === "permission-denied") {
+    message = "Firebase Rules অনুমতি দেয়নি। Firestore Rules পরীক্ষা করতে হবে।";
+  } else if (error?.code === "auth/popup-closed-by-user") {
+    message = "Login বাতিল করা হয়েছে।";
+  } else if (error?.code === "auth/unauthorized-domain") {
+    message = "Firebase Authentication-এ এই ওয়েবসাইটের Domain যোগ করতে হবে।";
+  } else if (error?.code === "auth/popup-blocked") {
+    message = "Login Popup Block হয়েছে। আবার চেষ্টা করো।";
+  }
+
+  if (messageId) showMessage(messageId, message, "error");
+  else alert(message);
 }
-function friendlyError(e){return e?.code==='auth/popup-blocked'?'Browser popup blocked. Allow popups and try again.':(e?.message||'কিছু একটা সমস্যা হয়েছে।');}
 
-$('#applicationForm').addEventListener('submit',async e=>{
-  e.preventDefault(); if(!currentUser){toast('আগে Google Login করুন।');return;}
-  const form=e.currentTarget, fd=new FormData(form), msg=$('#applyMessage');
-  const data={nickname:String(fd.get('nickname')||'').trim(),uid:String(fd.get('uid')||'').trim(),level:Number(fd.get('level')),rank:String(fd.get('rank')||''),mainRole:String(fd.get('mainRole')||''),secondRole:String(fd.get('secondRole')||''),preferredSquad:String(fd.get('preferredSquad')||'Any squad'),about:String(fd.get('about')||'').trim(),status:'pending',photoConsent:fd.get('photoConsent')==='on',applicantUid:currentUser.uid,applicantEmail:currentUser.email||'',createdAt:serverTimestamp(),updatedAt:serverTimestamp()};
-  if(!data.nickname||!data.uid||!data.level||!data.rank||!data.mainRole){msg.textContent='সব বাধ্যতামূলক তথ্য পূরণ করুন।';return;}
-  if(data.mainRole===data.secondRole){msg.textContent='Main Role ও Second Role একই হতে পারবে না।';return;}
-  const file=fd.get('photo'); if(file && file.size){if(file.size>2*1024*1024){msg.textContent='ছবির সাইজ ২ MB-এর মধ্যে রাখুন।';return;}if(!['image/jpeg','image/png','image/webp'].includes(file.type)){msg.textContent='JPG, PNG অথবা WebP ছবি দিন।';return;}}
-  try{
-    msg.textContent='Submitting…'; let photoPath='';
-    if(file && file.size){const path=`applications/${currentUser.uid}/profile-${Date.now()}`;const up=await uploadBytes(ref(storage,path),file,{contentType:file.type});photoPath=up.ref.fullPath;}
-    const old=await getDoc(doc(db,'applications',currentUser.uid));
-    if(old.exists() && old.data().status==='approved'){msg.textContent='আপনি ইতিমধ্যে approved player. পরিবর্তনের জন্য Admin-এর সাথে যোগাযোগ করুন।';return;}
-    await setDoc(doc(db,'applications',currentUser.uid),{...data,photoPath,createdAt:old.exists()?old.data().createdAt:serverTimestamp()});
-    msg.textContent='Application submitted! Admin review করার পর status update হবে.'; form.reset();
-    if(notificationEndpoint){fetch(notificationEndpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'application',nickname:data.nickname,role:data.mainRole,uid:data.uid})}).catch(console.warn);}
-    await loadMyProfile();
-  }catch(err){console.error(err);msg.textContent=friendlyError(err);}
+function setButtonLoading(button, loading, originalText = "Submit") {
+  if (!button) return;
+
+  button.disabled = loading;
+  button.textContent = loading ? "অপেক্ষা করো..." : originalText;
+}
+
+function isAdminPage() {
+  return page === "admin.html" || page.startsWith("admin-");
+}
+
+/* =====================================================
+   FIREBASE AUTHENTICATION
+===================================================== */
+
+async function loginWithGoogle(messageId = "loginMessage") {
+  try {
+    await signInWithPopup(auth, googleProvider);
+  } catch (error) {
+    showError(error, messageId);
+  }
+}
+
+async function logout() {
+  try {
+    await signOut(auth);
+    location.href = "index.html";
+  } catch (error) {
+    showError(error);
+  }
+}
+
+document.addEventListener("click", (event) => {
+  const loginButton = event.target.closest("#googleLoginBtn");
+
+  if (loginButton) {
+    loginWithGoogle();
+  }
+
+  const logoutButton = event.target.closest("#logoutBtn");
+
+  if (logoutButton) {
+    logout();
+  }
 });
 
-async function loadMyProfile(){
- if(!currentUser)return; const [a,p]=await Promise.all([getDoc(doc(db,'applications',currentUser.uid)),getDoc(doc(db,'players',currentUser.uid))]);
- const d=a.exists()?a.data():null, pub=p.exists()?p.data():null;
- $('#myProfile').innerHTML=d?`<p><strong>${safe(d.nickname)}</strong> · ${safe(d.status||'pending').toUpperCase()}</p><p>UID: ${safe(d.uid)}<br>Level: ${safe(d.level)} · Rank: ${safe(d.rank)}<br>Role: ${safe(d.mainRole)}${d.secondRole?' / '+safe(d.secondRole):''}<br>Squad: ${safe(pub?.squad||d.preferredSquad||'Not assigned')}</p>${d.status==='pending'?'<p>Your application is waiting for admin review.</p>':''}${pub?'<p>Your public player profile is active.</p>':''}`:'No application found yet. Use Apply Now to submit your player application.';
+/* =====================================================
+   PUBLIC NAVIGATION
+   Admin option public pages থেকে সরানো
+===================================================== */
+
+function removePublicAdminLinks() {
+  if (isAdminPage()) return;
+
+  document.querySelectorAll('a[href="admin.html"]').forEach((link) => {
+    link.remove();
+  });
 }
 
-async function loadPublicData(){
- if(!db){loadStaticEmpty();return;}
- try{
-  const ps=await getDocs(query(collection(db,'players'),where('approved','==',true)));
-  const players=ps.docs.map(x=>({id:x.id,...x.data()}));
-  $('#playerCount').textContent=String(players.length).padStart(2,'0')+' APPROVED';
-  $('#playerGrid').innerHTML=players.length?players.map(p=>`<article class="player-card">${p.photoURL?`<img class="player-avatar" src="${safe(p.photoURL)}" alt="${safe(p.nickname)}">`:'<div class="player-avatar"></div>'}<div><h3>${safe(p.nickname)}</h3><p>${safe(p.mainRole)} · ${safe(p.squad||'Squad pending')}<br>Level ${safe(p.level)} · ${safe(p.rank)}</p></div></article>`).join(''):'<div class="empty-state">The roster is being assembled.<br><small>Approved players will appear here.</small></div>';
-  const [ts,ns]=await Promise.all([getDocs(query(collection(db,'tournaments'),orderBy('createdAt','desc'))),getDocs(query(collection(db,'notices'),orderBy('createdAt','desc')))]);
-  renderContent('#tournamentList',ts.docs.map(x=>x.data()),'No tournaments announced yet.');
-  renderContent('#noticeList',ns.docs.map(x=>x.data()),'No notices published yet.');
- }catch(e){console.error(e);toast('Public data load হয়নি। Firebase Rules ও setup পরীক্ষা করুন।');}
-}
-function renderContent(selector,items,empty){$(selector).innerHTML=items.length?items.map(x=>`<article class="content-item"><div><h3>${safe(x.title||'Update')}</h3><p>${safe(x.description||'')}</p>${x.location?`<p>Location: ${safe(x.location)}</p>`:''}</div><time>${safe(x.date||'')}</time></article>`).join(''):`<div class="empty-state">${empty}</div>`;}
+/* =====================================================
+   AUTH STATE
+===================================================== */
 
-// Admin entry: visible only to the configured admin Google account; Firestore Rules enforce this too.
-const adminShortcut=document.createElement('button');adminShortcut.className='btn btn-outline hidden';adminShortcut.id='adminBtn';adminShortcut.textContent='ADMIN';$('.nav-actions').prepend(adminShortcut);
-adminShortcut.addEventListener('click',openAdmin);
-const profileShortcut=document.createElement('button');profileShortcut.className='btn btn-outline hidden';profileShortcut.id='profileBtn';profileShortcut.textContent='MY PROFILE';$('.nav-actions').prepend(profileShortcut);
-profileShortcut.addEventListener('click',async()=>{await loadMyProfile();showModal('profile');});
-const authObserverFix=setInterval(()=>{if(currentUser){profileShortcut.classList.remove('hidden');adminShortcut.classList.toggle('hidden',!isAdmin);}else{profileShortcut.classList.add('hidden');adminShortcut.classList.add('hidden');}},700);
+async function handleAuthState(user) {
+  currentUser = user;
 
-async function openAdmin(){if(!isAdmin){toast('Admin access denied.');return;}showModal('admin');await renderAdmin('applications');}
-async function renderAdmin(tab){
- const root=$('#adminContent');root.innerHTML='<p class="muted">Loading admin data…</p>';
- root.innerHTML=`<div class="admin-tabs"><button data-tab="applications" class="${tab==='applications'?'active':''}">Applications</button><button data-tab="players" class="${tab==='players'?'active':''}">Players</button><button data-tab="tournaments" class="${tab==='tournaments'?'active':''}">Tournaments</button><button data-tab="notices" class="${tab==='notices'?'active':''}">Notices</button></div><div id="adminTabBody"></div>`;
- root.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>renderAdmin(b.dataset.tab)));
- const body=$('#adminTabBody');
- try{
-  if(tab==='applications'){
-   const snap=await getDocs(collection(db,'applications'));const rows=snap.docs.map(d=>({id:d.id,...d.data()}));
-   body.innerHTML=rows.length?`<div style="overflow:auto"><table class="admin-table"><thead><tr><th>Player</th><th>Game details</th><th>Role / Squad</th><th>Status</th><th>Action</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${safe(r.nickname)}</b><br><small>${safe(r.applicantEmail)}</small></td><td>UID ${safe(r.uid)}<br>Lv ${safe(r.level)} · ${safe(r.rank)}</td><td>${safe(r.mainRole)}<br>${safe(r.preferredSquad)}</td><td>${safe(r.status)}</td><td>${r.status!=='approved'?`<button class="approve" data-approve="${r.id}">Approve</button>`:''}<button data-reject="${r.id}" class="reject">Reject</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty-state">No applications yet.</div>';
-   body.querySelectorAll('[data-approve]').forEach(b=>b.addEventListener('click',()=>approvePlayer(b.dataset.approve)));
-   body.querySelectorAll('[data-reject]').forEach(b=>b.addEventListener('click',()=>rejectPlayer(b.dataset.reject)));
-  }else if(tab==='players'){
-   const snap=await getDocs(collection(db,'players'));const rows=snap.docs.map(d=>({id:d.id,...d.data()}));
-   body.innerHTML=`<form id="playerEdit" class="admin-form"><input name="uid" placeholder="Application UID (Google user UID)" required><input name="squad" placeholder="Squad 1 / Squad 2 / Squad 3 / Squad 4" required><button class="btn btn-red full-row">Update squad</button></form>`+(rows.length?`<div style="overflow:auto"><table class="admin-table"><tr><th>Player</th><th>Role</th><th>Squad</th><th>Action</th></tr>${rows.map(r=>`<tr><td>${safe(r.nickname)}</td><td>${safe(r.mainRole)}</td><td>${safe(r.squad)}</td><td><button data-remove="${r.id}" class="reject">Remove public profile</button></td></tr>`).join('')}</table></div>`:'<div class="empty-state">No approved players.</div>');
-   $('#playerEdit').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget);await updateDoc(doc(db,'players',String(f.get('uid'))),{squad:String(f.get('squad'))});toast('Squad updated.');await renderAdmin('players');});
-   body.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',async()=>{if(confirm('Remove this public player profile?')){await deleteDoc(doc(db,'players',b.dataset.remove));toast('Profile removed from public roster.');await renderAdmin('players');await loadPublicData();}}));
-  }else{
-   const coll=tab;const snap=await getDocs(collection(db,coll));const rows=snap.docs.map(d=>({id:d.id,...d.data()}));
-   body.innerHTML=`<form id="contentForm" class="admin-form"><input name="title" placeholder="Title" required><input name="date" placeholder="Date / time (optional)"><input name="location" placeholder="Location (tournament only)"><textarea class="full-row" name="description" placeholder="Details" rows="3" required></textarea><button class="btn btn-red full-row">Publish ${tab==='notices'?'notice':'tournament'}</button></form>`+(rows.length?rows.map(r=>`<div class="content-item"><div><h3>${safe(r.title)}</h3><p>${safe(r.description)}</p></div><button class="mini-btn" data-delete="${r.id}">Delete</button></div>`).join(''):'<div class="empty-state">Nothing published yet.</div>');
-   $('#contentForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget);await addDoc(collection(db,coll),{title:String(f.get('title')),date:String(f.get('date')),location:String(f.get('location')),description:String(f.get('description')),createdAt:serverTimestamp(),createdBy:currentUser.uid});toast('Published successfully.');await renderAdmin(tab);await loadPublicData();});
-   body.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',async()=>{if(confirm('Delete this item?')){await deleteDoc(doc(db,coll,b.dataset.delete));await renderAdmin(tab);await loadPublicData();}}));
+  isAdmin = Boolean(
+    user &&
+    user.email &&
+    user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()
+  );
+
+  // Admin page protection
+  if (isAdminPage()) {
+    if (!user || !isAdmin) {
+      hideElement("adminLayout");
+      showElement("adminAccessDenied");
+
+      setText(
+        "adminAccessMessage",
+        user
+          ? "এই অ্যাকাউন্টের Admin অনুমতি নেই।"
+          : "Admin Panel ব্যবহার করতে Admin Google Account দিয়ে Login করো।"
+      );
+
+      return;
+    }
+
+    hideElement("adminAccessDenied");
+    showElement("adminLayout");
+
+    setText("adminEmail", user.email);
+
+    await loadAdminPage();
+    return;
   }
- }catch(e){console.error(e);body.innerHTML=`<p class="form-message">Could not load this section: ${safe(e.message)}</p>`;}
+
+  // Login page
+  if (page === "login.html") {
+    if (user) {
+      location.href = "dashboard.html";
+      return;
+    }
+  }
+
+  // Dashboard
+  if (page === "dashboard.html") {
+    if (!user) {
+      location.href = "login.html";
+      return;
+    }
+
+    await loadDashboard();
+  }
+
+  // Apply page
+  if (page === "apply.html" && !user) {
+    const form = $("applicationForm");
+
+    if (form) {
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        showMessage(
+          "applicationMessage",
+          "Application জমা দিতে আগে Google Login করো।",
+          "error"
+        );
+      }, { once: true });
+    }
+  }
 }
-async function approvePlayer(uid){
- try{const aRef=doc(db,'applications',uid),snap=await getDoc(aRef);if(!snap.exists())throw Error('Application not found');const d=snap.data();let photoURL='';
-  if(d.photoPath && d.photoConsent){try{photoURL=await getDownloadURL(ref(storage,d.photoPath));}catch(e){console.warn('Photo unavailable',e);}}
-  const squad=d.preferredSquad==='Any squad'?'Squad 1':d.preferredSquad;
-  const publicData={nickname:d.nickname,uid:d.uid,level:d.level,rank:d.rank,mainRole:d.mainRole,secondRole:d.secondRole||'',squad,photoURL,approved:true,approvedAt:serverTimestamp()};
-  await setDoc(doc(db,'players',uid),publicData);await updateDoc(aRef,{status:'approved',updatedAt:serverTimestamp()});toast('Player approved and added to public roster.');await renderAdmin('applications');await loadPublicData();
- }catch(e){console.error(e);toast(friendlyError(e));}
+
+/* =====================================================
+   PLAYER APPLICATION
+===================================================== */
+
+async function submitApplication(event) {
+  event.preventDefault();
+
+  if (!currentUser) {
+    showMessage(
+      "applicationMessage",
+      "আগে Google Login করো।",
+      "error"
+    );
+    return;
+  }
+
+  const form = $("applicationForm");
+  const button = $("submitApplication");
+
+  if (!form) return;
+
+  const nickname = $("nickname")?.value.trim();
+  const uid = $("uid")?.value.trim();
+  const level = Number($("level")?.value);
+  const rank = $("rank")?.value;
+  const mainRole = $("mainRole")?.value;
+  const secondRole = $("secondRole")?.value || "";
+  const preferredSquad = $("preferredSquad")?.value;
+  const about = $("about")?.value.trim() || "";
+
+  if (!nickname || !uid || !level || !rank || !mainRole || !preferredSquad) {
+    showMessage(
+      "applicationMessage",
+      "সব প্রয়োজনীয় তথ্য পূরণ করো।",
+      "error"
+    );
+    return;
+  }
+
+  if (!Number.isFinite(level) || level < 1 || level > 100) {
+    showMessage(
+      "applicationMessage",
+      "সঠিক Player Level দাও।",
+      "error"
+    );
+    return;
+  }
+
+  const data = {
+    nickname,
+    uid,
+    level,
+    rank,
+    mainRole,
+    secondRole,
+    preferredSquad,
+    about,
+    status: "pending",
+    photoConsent: Boolean($("photoConsent")?.checked),
+    applicantUid: currentUser.uid,
+    applicantEmail: currentUser.email || "",
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp()
+  };
+
+  try {
+    setButtonLoading(button, true, "Submit Application");
+
+    await setDoc(
+      doc(db, "applications", currentUser.uid),
+      data
+    );
+
+    showMessage(
+      "applicationMessage",
+      "তোমার Application সফলভাবে জমা হয়েছে। Admin Review করার পর জানানো হবে।",
+      "success"
+    );
+
+    form.reset();
+
+  } catch (error) {
+    showError(error, "applicationMessage");
+  } finally {
+    setButtonLoading(button, false, "Submit Application");
+  }
 }
-async function rejectPlayer(uid){try{await updateDoc(doc(db,'applications',uid),{status:'rejected',updatedAt:serverTimestamp()});toast('Application rejected.');await renderAdmin('applications');}catch(e){toast(friendlyError(e));}}
+
+if ($("applicationForm")) {
+  $("applicationForm").addEventListener("submit", submitApplication);
+}
+
+/* =====================================================
+   LOAD PLAYER APPLICATION STATUS
+===================================================== */
+
+async function getMyApplication() {
+  if (!currentUser) return null;
+
+  const snap = await getDoc(
+    doc(db, "applications", currentUser.uid)
+  );
+
+  return snap.exists() ? snap.data() : null;
+}
+
+/* =====================================================
+   PUBLIC PLAYERS
+===================================================== */
+
+async function getApprovedPlayers() {
+  const q = query(
+    collection(db, "players"),
+    where("approved", "==", true)
+  );
+
+  const snapshot = await getDocs(q);
+
+  return snapshot.docs.map((item) => ({
+    id: item.id,
+    ...item.data()
+  }));
+}
+
+function playerCard(player) {
+  const nickname = escapeHTML(player.nickname || "Unknown Player");
+  const role = escapeHTML(player.mainRole || "Player");
+  const squad = escapeHTML(player.preferredSquad || player.squad || "Unassigned");
+
+  const photo = player.photoURL
+    ? `<img class="player-photo" src="${escapeHTML(player.photoURL)}" alt="Player Photo">`
+    : `<div class="player-avatar">${nickname.charAt(0).toUpperCase()}</div>`;
+
+  return `
+    <article class="card player-card">
+      ${photo}
+      <h3 class="player-name">${nickname}</h3>
+      <p class="player-meta">${role}</p>
+      <p class="player-meta">${squad}</p>
+      <a class="btn btn-outline"
+         href="player-profile.html?id=${encodeURIComponent(player.id)}">
+         View Profile
+      </a>
+    </article>
+  `;
+}
+
+async function loadPlayers() {
+  const container = $("playerGrid");
+  if (!container) return;
+
+  try {
+    let players = await getApprovedPlayers();
+
+    const search = $("playerSearch");
+    const squadFilter = $("squadFilter");
+    const roleFilter = $("roleFilter");
+
+    function render() {
+      const term = search?.value.trim().toLowerCase() || "";
+      const squad = squadFilter?.value || "";
+      const role = roleFilter?.value || "";
+
+      const filtered = players.filter((player) => {
+        const name = (player.nickname || "").toLowerCase();
+        const playerSquad = player.preferredSquad || player.squad || "";
+
+        return (
+          name.includes(term) &&
+          (!squad || playerSquad === squad) &&
+          (!role || player.mainRole === role)
+        );
+      });
+
+      container.innerHTML = filtered.length
+        ? filtered.map(playerCard).join("")
+        : `<div class="empty-state">কোনো Player পাওয়া যায়নি।</div>`;
+    }
+
+    [search, squadFilter, roleFilter].forEach((element) => {
+      element?.addEventListener("input", render);
+      element?.addEventListener("change", render);
+    });
+
+    render();
+
+  } catch (error) {
+    showError(error);
+    container.innerHTML = `<div class="empty-state">Player লোড করা যায়নি।</div>`;
+  }
+}
+
+/* =====================================================
+   PLAYER PROFILE
+===================================================== */
+
+async function loadPlayerProfile() {
+  if (!$("profileDetails")) return;
+
+  const params = new URLSearchParams(location.search);
+  const playerId = params.get("id");
+
+  if (!playerId) {
+    showMessage("profileLoading", "Player ID পাওয়া যায়নি।", "error");
+    return;
+  }
+
+  try {
+    const snap = await getDoc(doc(db, "players", playerId));
+
+    if (!snap.exists() || snap.data().approved !== true) {
+      showMessage("profileLoading", "Player পাওয়া যায়নি।", "error");
+      return;
+    }
+
+    const player = snap.data();
+
+    setText("profileNickname", player.nickname);
+    setText("profileUid", player.uid);
+    setText("profileLevel", player.level);
+    setText("profileRank", player.rank);
+    setText("profileRole", player.mainRole);
+    setText("profileSecondRole", player.secondRole);
+    setText("profileSquad", player.preferredSquad || player.squad);
+    setText("profileAbout", player.about);
+
+    if (player.photoURL && $("profilePhoto")) {
+      $("profilePhoto").src = player.photoURL;
+      showElement("profilePhoto");
+      hideElement("profileAvatar");
+    } else {
+      setText(
+        "profileAvatar",
+        (player.nickname || "P").charAt(0).toUpperCase()
+      );
+    }
+
+    hideElement("profileLoading");
+    showElement("profileDetails");
+
+  } catch (error) {
+    showError(error);
+  }
+}
+
+/* =====================================================
+   SQUADS
+===================================================== */
+
+async function loadSquads() {
+  const containers = [
+    "squad01Members",
+    "squad02Members",
+    "squad03Members",
+    "squad04Members"
+  ];
+
+  if (!containers.some((id) => $(id))) return;
+
+  try {
+    const players = await getApprovedPlayers();
+
+    const squads = {
+      "Squad 01": [],
+      "Squad 02": [],
+      "Squad 03": [],
+      "Squad 04": []
+    };
+
+    players.forEach((player) => {
+      const squad = player.preferredSquad || player.squad;
+
+      if (squads[squad]) {
+        squads[squad].push(player);
+      }
+    });
+
+    Object.entries(squads).forEach(([name, members], index) => {
+      const container = $(containers[index]);
+      if (!container) return;
+
+      container.innerHTML = members.length
+        ? members.map(playerCard).join("")
+        : `<div class="empty-state">এই Squad-এ এখনো কোনো Player নেই।</div>`;
+    });
+
+  } catch (error) {
+    showError(error);
+  }
+}
+
+/* =====================================================
+   TOURNAMENTS
+===================================================== */
+
+async function getTournaments() {
+  const snapshot = await getDocs(
+    collection(db, "tournaments")
+  );
+
+  return snapshot.docs.map((item) => ({
+    id: item.id,
+    ...item.data()
+  }));
+}
+
+function tournamentCard(item) {
+  return `
+    <article class="card tournament-card">
+      ${item.posterURL ? `
+        <img class="tournament-poster"
+             src="${escapeHTML(item.posterURL)}"
+             alt="Tournament Poster">
+      ` : ""}
+
+      <span class="badge">${escapeHTML(item.status || "upcoming")}</span>
+
+      <h3>${escapeHTML(item.name || "Tournament")}</h3>
+
+      <p>${escapeHTML(item.description || "")}</p>
+
+      <div class="tournament-info">
+        <span class="badge">${escapeHTML(item.mode || "Squad")}</span>
+        <span class="badge">${escapeHTML(item.slots || "TBA")} Slots</span>
+      </div>
+
+      <p class="player-meta">
+        ${formatDate(item.date)}
+      </p>
+
+      <a class="btn btn-outline"
+         href="tournament-details.html?id=${encodeURIComponent(item.id)}">
+         Tournament Details
+      </a>
+    </article>
+  `;
+}
+
+async function loadTournaments() {
+  const container = $("tournamentList");
+  const resultsContainer = $("tournamentResults");
+
+  if (!container && !resultsContainer) return;
+
+  try {
+    let tournaments = await getTournaments();
+
+    function render() {
+      const mode = $("tournamentModeFilter")?.value || "";
+      const status = $("tournamentStatusFilter")?.value || "";
+
+      const filtered = tournaments.filter((item) => (
+        (!mode || item.mode === mode) &&
+        (!status || item.status === status)
+      ));
+
+      if (container) {
+        container.innerHTML = filtered.length
+          ? filtered.map(tournamentCard).join("")
+          : `<div class="empty-state">কোনো Tournament পাওয়া যায়নি।</div>`;
+      }
+
+      if (resultsContainer) {
+        const completed = tournaments.filter(
+          (item) => item.status === "completed"
+        );
+
+        resultsContainer.innerHTML = completed.length
+          ? completed.map(tournamentCard).join("")
+          : `<div class="empty-state">এখনো কোনো Tournament Result প্রকাশিত হয়নি।</div>`;
+      }
+    }
+
+    $("tournamentModeFilter")?.addEventListener("change", render);
+    $("tournamentStatusFilter")?.addEventListener("change", render);
+
+    render();
+
+  } catch (error) {
+    showError(error);
+  }
+}
+
+/* =====================================================
+   TOURNAMENT DETAILS
+===================================================== */
+
+async function loadTournamentDetails() {
+  if (!$("tournamentContent")) return;
+
+  const id = new URLSearchParams(location.search).get("id");
+
+  if (!id) {
+    showMessage("tournamentLoading", "Tournament ID পাওয়া যায়নি।", "error");
+    return;
+  }
+
+  try {
+    const snap = await getDoc(doc(db, "tournaments", id));
+
+    if (!snap.exists()) {
+      showMessage("tournamentLoading", "Tournament পাওয়া যায়নি।", "error");
+      return;
+    }
+
+    const item = snap.data();
+
+    setText("tournamentName", item.name);
+    setText("tournamentDescription", item.description);
+    setText("tournamentMode", item.mode);
+    setText("tournamentSlots", item.slots);
+    setText("tournamentRegistered", item.registeredCount ?? 0);
+    setText("tournamentDate", formatDate(item.date));
+    setText("tournamentTime", item.time);
+    setText("tournamentRules", item.rules);
+    setText("tournamentSchedule", item.schedule);
+    setText("tournamentResults", item.results);
+    setText("tournamentStatus", item.status);
+
+    if (item.posterURL && $("tournamentPoster")) {
+      $("tournamentPoster").src = item.posterURL;
+    }
+
+    const registerButton = $("registerTournamentBtn");
+
+    if (
+      registerButton &&
+      (item.status !== "open" || item.registrationOpen === false)
+    ) {
+      registerButton.disabled = true;
+      registerButton.textContent = "Registration Closed";
+    }
+
+    if (registerButton && item.status === "open") {
+      registerButton.onclick = () => {
+        location.href =
+          `register-tournament.html?id=${encodeURIComponent(id)}`;
+      };
+    }
+
+    hideElement("tournamentLoading");
+    showElement("tournamentContent");
+
+  } catch (error) {
+    showError(error);
+  }
+}
+
+/* =====================================================
+   TOURNAMENT REGISTRATION
+===================================================== */
+
+async function submitTournamentRegistration(event) {
+  event.preventDefault();
+
+  if (!currentUser) {
+    showMessage(
+      "registrationMessage",
+      "Registration করতে আগে Google Login করো।",
+      "error"
+    );
+    return;
+  }
+
+  const form = $("tournamentRegistrationForm");
+  const button = $("submitRegistration");
+
+  const tournamentId =
+    $("tournamentId")?.value ||
+    new URLSearchParams(location.search).get("id");
+
+  if (!tournamentId) {
+    showMessage(
+      "registrationMessage",
+      "Tournament ID পাওয়া যায়নি।",
+      "error"
+    );
+    return;
+  }
+
+  try {
+    const tournamentSnap = await getDoc(
+      doc(db, "tournaments", tournamentId)
+    );
+
+    if (!tournamentSnap.exists()) {
+      throw new Error("Tournament পাওয়া যায়নি।");
+    }
+
+    const tournament = tournamentSnap.data();
+
+    if (
+      tournament.status !== "open" ||
+      tournament.registrationOpen === false
+    ) {
+      throw new Error("এই Tournament-এর Registration বন্ধ।");
+    }
+
+    const mode = $("gameMode")?.value;
+    const teamName = $("teamName")?.value.trim() || "";
+
+    const registration = {
+      tournamentId,
+      userId: currentUser.uid,
+      userEmail: currentUser.email || "",
+      mode,
+      teamName,
+      captainNickname: $("captainNickname")?.value.trim(),
+      captainUid: $("captainUid")?.value.trim(),
+      member2Nickname: $("member2Nickname")?.value.trim() || "",
+      member2Uid: $("member2Uid")?.value.trim() || "",
+      member3Nickname: $("member3Nickname")?.value.trim() || "",
+      member3Uid: $("member3Uid")?.value.trim() || "",
+      member4Nickname: $("member4Nickname")?.value.trim() || "",
+      member4Uid: $("member4Uid")?.value.trim() || "",
+      contactInfo: $("contactInfo")?.value.trim() || "",
+      status: "pending",
+      createdAt: serverTimestamp()
+    };
+
+    if (!registration.captainNickname || !registration.captainUid) {
+      throw new Error("Captain-এর তথ্য পূরণ করো।");
+    }
+
+    if (!$("agreeRules")?.checked) {
+      throw new Error("Tournament Rules-এ সম্মতি দিতে হবে।");
+    }
+
+    setButtonLoading(button, true, "Submit Registration");
+
+    await addDoc(
+      collection(db, "registrations"),
+      registration
+    );
+
+    showMessage(
+      "registrationMessage",
+      "Registration জমা হয়েছে। Admin Review করার পর Status জানানো হবে।",
+      "success"
+    );
+
+    form?.reset();
+
+  } catch (error) {
+    showError(error, "registrationMessage");
+  } finally {
+    setButtonLoading(button, false, "Submit Registration");
+  }
+}
+
+if ($("tournamentRegistrationForm")) {
+  $("tournamentRegistrationForm").addEventListener(
+    "submit",
+    submitTournamentRegistration
+  );
+
+  const tournamentId = new URLSearchParams(location.search).get("id");
+
+  if (tournamentId && $("tournamentId")) {
+    $("tournamentId").value = tournamentId;
+  }
+}
+
+/* =====================================================
+   NOTICES
+===================================================== */
+
+async function loadNotices() {
+  const container = $("noticeList");
+  const pinnedContainer = $("noticePinned");
+
+  if (!container && !pinnedContainer) return;
+
+  try {
+    const snapshot = await getDocs(
+      collection(db, "notices")
+    );
+
+    const notices = snapshot.docs.map((item) => ({
+      id: item.id,
+      ...item.data()
+    }));
+
+    function render() {
+      const term = $("noticeSearch")?.value.trim().toLowerCase() || "";
+      const category = $("noticeCategoryFilter")?.value || "";
+
+      const filtered = notices.filter((notice) => (
+        (notice.title || "").toLowerCase().includes(term) &&
+        (!category || category === "all" || notice.category === category)
+      ));
+
+      const makeCard = (notice) => `
+        <article class="card notice-card">
+          <div class="notice-date">${formatDate(notice.createdAt)}</div>
+          <span class="badge">${escapeHTML(notice.category || "general")}</span>
+          <h3>${escapeHTML(notice.title || "Notice")}</h3>
+          <p>${escapeHTML(notice.message || "")}</p>
+        </article>
+      `;
+
+      if (container) {
+        container.innerHTML = filtered.length
+          ? filtered.map(makeCard).join("")
+          : `<div class="empty-state">কোনো Notice পাওয়া যায়নি।</div>`;
+      }
+
+      if (pinnedContainer) {
+        const pinned = notices.filter((notice) => notice.pinned === true);
+
+        pinnedContainer.innerHTML = pinned.length
+          ? pinned.map(makeCard).join("")
+          : "";
+      }
+    }
+
+    $("noticeSearch")?.addEventListener("input", render);
+    $("noticeCategoryFilter")?.addEventListener("change", render);
+
+    render();
+
+  } catch (error) {
+    showError(error);
+  }
+}
+
+/* =====================================================
+   PLAYER DASHBOARD
+===================================================== */
+
+async function loadDashboard() {
+  if (!currentUser) return;
+
+  try {
+    setText("dashboardProfileName", currentUser.displayName || "Player");
+    setText("dashboardNickname", currentUser.displayName || "Player");
+
+    if (currentUser.photoURL && $("dashboardAvatar")) {
+      $("dashboardAvatar").src = currentUser.photoURL;
+    }
+
+    const application = await getMyApplication();
+
+    if (!application) {
+      setText("applicationStatus", "No Application");
+      setText("applicationStatusText", "এখনো কোনো Application জমা দেওয়া হয়নি।");
+      return;
+    }
+
+    setText("applicationStatus", application.status);
+    setText(
+      "applicationStatusText",
+      application.status === "approved"
+        ? "তোমার Application Approved হয়েছে।"
+        : application.status === "rejected"
+          ? "তোমার Application Reject হয়েছে।"
+          : "তোমার Application এখনো Review হচ্ছে।"
+    );
+
+    setText("dashboardNickname", application.nickname);
+    setText("dashboardUid", application.uid);
+    setText("dashboardLevel", application.level);
+    setText("dashboardRank", application.rank);
+    setText("dashboardRole", application.mainRole);
+    setText("dashboardSquad", application.preferredSquad);
+    setText("dashboardSecondRole", application.secondRole);
+    setText("dashboardAbout", application.about);
+
+    hideElement("dashboardLoading");
+    showElement("dashboardContent");
+
+    const registrations = await getDocs(
+      query(
+        collection(db, "registrations"),
+        where("userId", "==", currentUser.uid)
+      )
+    );
+
+    const registrationContainer = $("myTournamentRegistrations");
+
+    if (registrationContainer) {
+      registrationContainer.innerHTML = registrations.empty
+        ? `<div class="empty-state">এখনো কোনো Tournament Registration নেই।</div>`
+        : registrations.docs.map((item) => {
+            const data = item.data();
+
+            return `
+              <div class="card">
+                <h3>${escapeHTML(data.teamName || data.captainNickname || "Registration")}</h3>
+                <p>Status: ${escapeHTML(data.status || "pending")}</p>
+              </div>
+            `;
+          }).join("");
+    }
+
+  } catch (error) {
+    showError(error, "dashboardMessage");
+  }
+}
+
+/* =====================================================
+   ADMIN COMMON ACCESS
+===================================================== */
+
+function adminCheck() {
+  if (!currentUser || !isAdmin) {
+    throw new Error("Admin Access Denied");
+  }
+}
+
+/* =====================================================
+   ADMIN DASHBOARD
+===================================================== */
+
+async function loadAdminDashboard() {
+  adminCheck();
+
+  const [
+    players,
+    applications,
+    tournaments,
+    registrations
+  ] = await Promise.all([
+    getDocs(collection(db, "players")),
+    getDocs(collection(db, "applications")),
+    getDocs(collection(db, "tournaments")),
+    getDocs(collection(db, "registrations"))
+  ]);
+
+  const pending = applications.docs.filter(
+    (item) => item.data().status === "pending"
+  ).length;
+
+  const active = tournaments.docs.filter(
+    (item) => item.data().status !== "completed"
+  ).length;
+
+  setText("totalPlayers", players.size);
+  setText("pendingApplications", pending);
+  setText("activeTournaments", active);
+  setText("totalRegistrations", registrations.size);
+
+  const activity = $("recentActivity");
+
+  if (activity) {
+    activity.innerHTML = `
+      <div class="card">
+        <p>মোট Player: ${players.size}</p>
+        <p>Pending Application: ${pending}</p>
+        <p>Active Tournament: ${active}</p>
+        <p>Total Registration: ${registrations.size}</p>
+      </div>
+    `;
+  }
+}
+
+/* =====================================================
+   ADMIN APPLICATION MANAGEMENT
+===================================================== */
+
+async function loadAdminApplications() {
+  adminCheck();
+
+  const container = $("adminApplicationList");
+  if (!container) return;
+
+  const snapshot = await getDocs(
+    collection(db, "applications")
+  );
+
+  const applications = snapshot.docs.map((item) => ({
+    id: item.id,
+    ...item.data()
+  }));
+
+  setText("totalApplications", applications.length);
+  setText(
+    "pendingApplications",
+    applications.filter((a) => a.status === "pending").length
+  );
+  setText(
+    "approvedApplications",
+    applications.filter((a) => a.status === "approved").length
+  );
+
+  function render() {
+    const term = $("applicationSearch")?.value.toLowerCase() || "";
+    const status = $("applicationStatusFilter")?.value || "";
+
+    const filtered = applications.filter((item) => (
+      (item.nickname || "").toLowerCase().includes(term) &&
+      (!status || item.status === status)
+    ));
+
+    setText("applicationCountLabel", filtered.length);
+
+    container.innerHTML = filtered.length
+      ? filtered.map((item) => `
+        <div class="card">
+          <h3>${escapeHTML(item.nickname)}</h3>
+          <p>UID: ${escapeHTML(item.uid)}</p>
+          <p>Level: ${escapeHTML(item.level)}</p>
+          <p>Rank: ${escapeHTML(item.rank)}</p>
+          <p>Role: ${escapeHTML(item.mainRole)}</p>
+          <p>Squad: ${escapeHTML(item.preferredSquad)}</p>
+          <p>Status: ${escapeHTML(item.status)}</p>
+
+          ${item.status === "pending" ? `
+            <button class="btn" data-approve="${escapeHTML(item.id)}">
+              Approve
+            </button>
+
+            <button class="btn btn-outline" data-reject="${escapeHTML(item.id)}">
+              Reject
+            </button>
+          ` : ""}
+        </div>
+      `).join("")
+      : `<div class="empty-state">কোনো Application নেই।</div>`;
+  }
+
+  $("applicationSearch")?.addEventListener("input", render);
+  $("applicationStatusFilter")?.addEventListener("change", render);
+
+  render();
+}
+
+async function approveApplication(userId) {
+  adminCheck();
+
+  const ref = doc(db, "applications", userId);
+  const snap = await getDoc(ref);
+
+  if (!snap.exists()) return;
+
+  const data = snap.data();
+
+  await setDoc(doc(db, "players", userId), {
+    nickname: data.nickname,
+    uid: data.uid,
+    level: data.level,
+    rank: data.rank,
+    mainRole: data.mainRole,
+    secondRole: data.secondRole || "",
+    preferredSquad: data.preferredSquad,
+    about: data.about || "",
+    approved: true,
+    photoURL: data.photoURL || "",
+    applicantUid: userId,
+    createdAt: serverTimestamp()
+  });
+
+  await updateDoc(ref, {
+    status: "approved",
+    updatedAt: serverTimestamp()
+  });
+
+  alert("Application Approved হয়েছে।");
+  await loadAdminApplications();
+}
+
+async function rejectApplication(userId) {
+  adminCheck();
+
+  await updateDoc(doc(db, "applications", userId), {
+    status: "rejected",
+    updatedAt: serverTimestamp()
+  });
+
+  alert("Application Reject করা হয়েছে।");
+  await loadAdminApplications();
+}
+
+/* =====================================================
+   ADMIN PLAYER MANAGEMENT
+===================================================== */
+
+async function loadAdminPlayers() {
+  adminCheck();
+
+  const container = $("adminPlayerList");
+  if (!container) return;
+
+  const snapshot = await getDocs(collection(db, "players"));
+
+  const players = snapshot.docs.map((item) => ({
+    id: item.id,
+    ...item.data()
+  }));
+
+  setText("totalPlayers", players.length);
+
+  function render() {
+    const term = $("playerSearch")?.value.toLowerCase() || "";
+    const squad = $("squadFilter")?.value || "";
+    const role = $("roleFilter")?.value || "";
+
+    const filtered = players.filter((player) => (
+      (player.nickname || "").toLowerCase().includes(term) &&
+      (!squad || player.preferredSquad === squad) &&
+      (!role || player.mainRole === role)
+    ));
+
+    setText("playerCountLabel", filtered.length);
+
+    container.innerHTML = filtered.length
+      ? filtered.map((player) => `
+        <div class="card">
+          <h3>${escapeHTML(player.nickname)}</h3>
+          <p>UID: ${escapeHTML(player.uid)}</p>
+          <p>Role: ${escapeHTML(player.mainRole)}</p>
+          <p>Squad: ${escapeHTML(player.preferredSquad)}</p>
+          <p>Status: ${player.approved ? "Approved" : "Not Approved"}</p>
+
+          <button class="btn btn-outline"
+                  data-delete-player="${escapeHTML(player.id)}">
+            Delete Player
+          </button>
+        </div>
+      `).join("")
+      : `<div class="empty-state">কোনো Player নেই।</div>`;
+  }
+
+  $("playerSearch")?.addEventListener("input", render);
+  $("squadFilter")?.addEventListener("change", render);
+  $("roleFilter")?.addEventListener("change", render);
+
+  render();
+}
+
+async function deletePlayer(id) {
+  adminCheck();
+
+  if (!confirm("এই Player-কে Delete করতে চাও?")) return;
+
+  await deleteDoc(doc(db, "players", id));
+
+  alert("Player Delete হয়েছে।");
+  await loadAdminPlayers();
+}
+
+/* =====================================================
+   ADMIN SQUADS
+===================================================== */
+
+async function loadAdminSquads() {
+  adminCheck();
+
+  const players = await getApprovedPlayers();
+
+  const squadNames = [
+    "Squad 01",
+    "Squad 02",
+    "Squad 03",
+    "Squad 04"
+  ];
+
+  let total = 0;
+
+  squadNames.forEach((name, index) => {
+    const members = players.filter(
+      (player) => (player.preferredSquad || player.squad) === name
+    );
+
+    total += members.length;
+
+    const container = $(`squad0${index + 1}Members`);
+
+    if (container) {
+      container.innerHTML = members.length
+        ? members.map(playerCard).join("")
+        : `<div class="empty-state">No Members</div>`;
+    }
+
+    setText(`squad0${index + 1}Count`, members.length);
+  });
+
+  setText("totalSquads", squadNames.length);
+  setText("totalSquadMembers", total);
+  setText("availableSquads", squadNames.length);
+}
+
+/* =====================================================
+   ADMIN TOURNAMENT MANAGEMENT
+===================================================== */
+
+async function loadAdminTournaments() {
+  adminCheck();
+
+  const container = $("adminTournamentList");
+  if (!container) return;
+
+  const tournaments = await getTournaments();
+
+  setText("totalTournaments", tournaments.length);
+  setText(
+    "upcomingTournaments",
+    tournaments.filter((t) => t.status === "upcoming").length
+  );
+  setText(
+    "openTournaments",
+    tournaments.filter((t) => t.status === "open").length
+  );
+  setText(
+    "completedTournaments",
+    tournaments.filter((t) => t.status === "completed").length
+  );
+
+  function render() {
+    const term = $("tournamentSearch")?.value.toLowerCase() || "";
+    const mode = $("tournamentModeFilter")?.value || "";
+    const status = $("tournamentStatusFilter")?.value || "";
+
+    const filtered = tournaments.filter((item) => (
+      (item.name || "").toLowerCase().includes(term) &&
+      (!mode || item.mode === mode) &&
+      (!status || item.status === status)
+    ));
+
+    container.innerHTML = filtered.length
+      ? filtered.map((item) => `
+        <div class="card">
+          <h3>${escapeHTML(item.name)}</h3>
+          <p>Mode: ${escapeHTML(item.mode)}</p>
+          <p>Status: ${escapeHTML(item.status)}</p>
+          <p>Date: ${formatDate(item.date)}</p>
+          <button class="btn btn-outline"
+                  data-delete-tournament="${escapeHTML(item.id)}">
+            Delete
+          </button>
+        </div>
+      `).join("")
+      : `<div class="empty-state">কোনো Tournament নেই।</div>`;
+  }
+
+  $("tournamentSearch")?.addEventListener("input", render);
+  $("tournamentModeFilter")?.addEventListener("change", render);
+  $("tournamentStatusFilter")?.addEventListener("change", render);
+
+  render();
+}
+
+async function createTournament() {
+  adminCheck();
+
+  const name = prompt("Tournament Name:");
+  if (!name) return;
+
+  const mode = prompt("Mode: Solo / Duo / Squad", "Squad");
+  if (!mode) return;
+
+  const date = prompt("Date (YYYY-MM-DD):", "");
+  const time = prompt("Time:", "");
+  const slots = Number(prompt("Total Slots:", "12"));
+
+  if (!Number.isFinite(slots) || slots < 1) {
+    alert("সঠিক Slot সংখ্যা দাও।");
+    return;
+  }
+
+  const description = prompt("Description:", "") || "";
+  const rules = prompt("Tournament Rules:", "") || "";
+
+  await addDoc(collection(db, "tournaments"), {
+    name,
+    mode,
+    date: date || "",
+    time: time || "",
+    slots,
+    description,
+    rules,
+    status: "upcoming",
+    registrationOpen: false,
+    registeredCount: 0,
+    createdAt: serverTimestamp(),
+    createdBy: currentUser.uid
+  });
+
+  alert("Tournament তৈরি হয়েছে।");
+  await loadAdminTournaments();
+}
+
+async function deleteTournament(id) {
+  adminCheck();
+
+  if (!confirm("এই Tournament Delete করতে চাও?")) return;
+
+  await deleteDoc(doc(db, "tournaments", id));
+
+  alert("Tournament Delete হয়েছে।");
+  await loadAdminTournaments();
+}
+
+/* =====================================================
+   ADMIN REGISTRATION MANAGEMENT
+===================================================== */
+
+async function loadAdminRegistrations() {
+  adminCheck();
+
+  const container = $("adminRegistrationList");
+  if (!container) return;
+
+  const snapshot = await getDocs(
+    collection(db, "registrations")
+  );
+
+  const registrations = snapshot.docs.map((item) => ({
+    id: item.id,
+    ...item.data()
+  }));
+
+  setText("totalRegistrations", registrations.length);
+
+  setText(
+    "pendingRegistrations",
+    registrations.filter((r) => r.status === "pending").length
+  );
+
+  setText(
+    "approvedRegistrations",
+    registrations.filter((r) => r.status === "approved").length
+  );
+
+  setText(
+    "rejectedRegistrations",
+    registrations.filter((r) => r.status === "rejected").length
+  );
+
+  function render() {
+    const term = $("registrationSearch")?.value.toLowerCase() || "";
+    const status = $("registrationStatusFilter")?.value || "";
+    const mode = $("registrationModeFilter")?.value || "";
+
+    const filtered = registrations.filter((item) => (
+      (item.captainNickname || "").toLowerCase().includes(term) &&
+      (!status || item.status === status) &&
+      (!mode || item.mode === mode)
+    ));
+
+    container.innerHTML = filtered.length
+      ? filtered.map((item) => `
+        <div class="card">
+          <h3>${escapeHTML(item.teamName || item.captainNickname)}</h3>
+          <p>Captain: ${escapeHTML(item.captainNickname)}</p>
+          <p>Captain UID: ${escapeHTML(item.captainUid)}</p>
+          <p>Mode: ${escapeHTML(item.mode)}</p>
+          <p>Status: ${escapeHTML(item.status)}</p>
+
+          ${item.status === "pending" ? `
+            <button class="btn"
+                    data-registration-approve="${escapeHTML(item.id)}">
+              Approve
+            </button>
+
+            <button class="btn btn-outline"
+                    data-registration-reject="${escapeHTML(item.id)}">
+              Reject
+            </button>
+          ` : ""}
+        </div>
+      `).join("")
+      : `<div class="empty-state">কোনো Registration নেই।</div>`;
+  }
+
+  $("registrationSearch")?.addEventListener("input", render);
+  $("registrationStatusFilter")?.addEventListener("change", render);
+  $("registrationModeFilter")?.addEventListener("change", render);
+
+  render();
+}
+
+async function updateRegistrationStatus(id, status) {
+  adminCheck();
+
+  await updateDoc(doc(db, "registrations", id), {
+    status,
+    reviewedAt: serverTimestamp(),
+    reviewedBy: currentUser.uid
+  });
+
+  alert("Registration Status Update হয়েছে।");
+  await loadAdminRegistrations();
+}
+
+/* =====================================================
+   ADMIN NOTICE MANAGEMENT
+===================================================== */
+
+async function loadAdminNotices() {
+  adminCheck();
+
+  const container = $("adminNoticeList");
+  if (!container) return;
+
+  const snapshot = await getDocs(collection(db, "notices"));
+
+  const notices = snapshot.docs.map((item) => ({
+    id: item.id,
+    ...item.data()
+  }));
+
+  setText("totalNotices", notices.length);
+  setText(
+    "pinnedNotices",
+    notices.filter((n) => n.pinned).length
+  );
+  setText(
+    "tournamentNotices",
+    notices.filter((n) => n.category === "tournament").length
+  );
+  setText(
+    "importantNotices",
+    notices.filter((n) => n.category === "important").length
+  );
+
+  function render() {
+    const term = $("noticeSearch")?.value.toLowerCase() || "";
+    const category = $("noticeCategoryFilter")?.value || "";
+
+    const filtered = notices.filter((item) => (
+      (item.title || "").toLowerCase().includes(term) &&
+      (!category || item.category === category)
+    ));
+
+    container.innerHTML = filtered.length
+      ? filtered.map((item) => `
+        <div class="card">
+          <h3>${escapeHTML(item.title)}</h3>
+          <p>${escapeHTML(item.category)}</p>
+          <p>${escapeHTML(item.message)}</p>
+          <p>${item.pinned ? "Pinned" : "Not Pinned"}</p>
+
+          <button class="btn btn-outline"
+                  data-delete-notice="${escapeHTML(item.id)}">
+            Delete Notice
+          </button>
+        </div>
+      `).join("")
+      : `<div class="empty-state">কোনো Notice নেই।</div>`;
+  }
+
+  $("noticeSearch")?.addEventListener("input", render);
+  $("noticeCategoryFilter")?.addEventListener("change", render);
+
+  render();
+}
+
+async function createNotice() {
+  adminCheck();
+
+  const title = prompt("Notice Title:");
+  if (!title) return;
+
+  const message = prompt("Notice Message:");
+  if (!message) return;
+
+  const category = prompt(
+    "Category: tournament / team / important / results / general",
+    "general"
+  ) || "general";
+
+  const pinned = confirm("এই Notice কি Pin করতে চাও?");
+
+  await addDoc(collection(db, "notices"), {
+    title,
+    message,
+    category,
+    pinned,
+    createdAt: serverTimestamp(),
+    createdBy: currentUser.uid
+  });
+
+  alert("Notice প্রকাশ করা হয়েছে।");
+  await loadAdminNotices();
+}
+
+async function deleteNotice(id) {
+  adminCheck();
+
+  if (!confirm("এই Notice Delete করতে চাও?")) return;
+
+  await deleteDoc(doc(db, "notices", id));
+
+  alert("Notice Delete হয়েছে।");
+  await loadAdminNotices();
+}
+
+/* =====================================================
+   ADMIN SETTINGS
+===================================================== */
+
+async function loadAdminSettings() {
+  adminCheck();
+
+  setText("settingsAdminEmail", currentUser.email);
+  setText("adminDisplayName", currentUser.displayName || "Admin");
+
+  if ($("websiteName")) {
+    $("websiteName").value = "Royal X Prime";
+  }
+
+  if ($("teamShortName")) {
+    $("teamShortName").value = "RXP";
+  }
+}
+
+/* =====================================================
+   ADMIN BUTTON EVENTS
+===================================================== */
+
+document.addEventListener("click", async (event) => {
+  const target = event.target.closest("button");
+  if (!target) return;
+
+  try {
+    if (target.dataset.approve) {
+      await approveApplication(target.dataset.approve);
+    }
+
+    if (target.dataset.reject) {
+      await rejectApplication(target.dataset.reject);
+    }
+
+    if (target.dataset.deletePlayer) {
+      await deletePlayer(target.dataset.deletePlayer);
+    }
+
+    if (target.dataset.deleteTournament) {
+      await deleteTournament(target.dataset.deleteTournament);
+    }
+
+    if (target.dataset.registrationApprove) {
+      await updateRegistrationStatus(
+        target.dataset.registrationApprove,
+        "approved"
+      );
+    }
+
+    if (target.dataset.registrationReject) {
+      await updateRegistrationStatus(
+        target.dataset.registrationReject,
+        "rejected"
+      );
+    }
+
+    if (target.dataset.deleteNotice) {
+      await deleteNotice(target.dataset.deleteNotice);
+    }
+
+    if (target.id === "createTournamentBtn") {
+      await createTournament();
+    }
+
+    if (target.id === "createNoticeBtn") {
+      await createNotice();
+    }
+
+  } catch (error) {
+    showError(error);
+  }
+});
+
+/* =====================================================
+   ADMIN PAGE ROUTER
+===================================================== */
+
+async function loadAdminPage() {
+  try {
+    if (page === "admin.html") {
+      await loadAdminDashboard();
+    }
+
+    if (page === "admin-players.html") {
+      await loadAdminPlayers();
+    }
+
+    if (page === "admin-applications.html") {
+      await loadAdminApplications();
+    }
+
+    if (page === "admin-squads.html") {
+      await loadAdminSquads();
+    }
+
+    if (page === "admin-tournaments.html") {
+      await loadAdminTournaments();
+    }
+
+    if (page === "admin-registrations.html") {
+      await loadAdminRegistrations();
+    }
+
+    if (page === "admin-notices.html") {
+      await loadAdminNotices();
+    }
+
+    if (page === "admin-settings.html") {
+      await loadAdminSettings();
+    }
+
+  } catch (error) {
+    showError(error);
+  }
+}
+
+/* =====================================================
+   PAGE INITIALIZATION
+===================================================== */
+
+async function initializeWebsite() {
+  removePublicAdminLinks();
+
+  // Public pages
+  if (page === "index.html" || page === "") {
+    await Promise.all([
+      loadPlayers(),
+      loadTournaments(),
+      loadNotices()
+    ]);
+  }
+
+  if (page === "players.html") {
+    await loadPlayers();
+  }
+
+  if (page === "player-profile.html") {
+    await loadPlayerProfile();
+  }
+
+  if (page === "squads.html") {
+    await loadSquads();
+  }
+
+  if (
+    page === "tournaments.html"
+  ) {
+    await loadTournaments();
+  }
+
+  if (page === "tournament-details.html") {
+    await loadTournamentDetails();
+  }
+
+  if (page === "notices.html") {
+    await loadNotices();
+  }
+
+  // Wait for Firebase Auth persistence
+  await authPersistence;
+
+  onAuthStateChanged(auth, async (user) => {
+    try {
+      await handleAuthState(user);
+    } catch (error) {
+      showError(error);
+    }
+  });
+}
+
+initializeWebsite().catch(showError);
