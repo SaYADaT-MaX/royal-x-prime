@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>Notices Management | Royal X Prime</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{--bg:#090909;--panel:#111;--border:#292929;--text:#f5f5f5;--muted:#999;--red:#e52b36;--gold:#e5b84b;--green:#36c98b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:Inter,sans-serif;min-height:100vh}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font-family:inherit}
+.admin-layout{display:flex;min-height:100vh}
+.sidebar{width:255px;background:#0d0d0d;border-right:1px solid var(--border);padding:25px 17px;position:fixed;top:0;bottom:0;left:0;z-index:100;display:flex;flex-direction:column;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px 27px;border-bottom:1px solid var(--border)}
+.brand-logo{width:43px;height:43px;border-radius:12px;background:linear-gradient(135deg,#f04444,#8d101a);display:grid;place-items:center;font-size:17px;font-weight:900}
+.brand-name{font-size:14px;font-weight:900;letter-spacing:1px}
+.brand-sub{font-size:9px;color:var(--gold);letter-spacing:2px;margin-top:4px}
+.menu-label{color:#777;font-size:10px;font-weight:800;letter-spacing:1.7px;margin:27px 10px 12px}
+.nav-link{display:flex;align-items:center;gap:12px;padding:12px 13px;margin-bottom:5px;border-radius:9px;color:#a7a7a7;font-size:12px;font-weight:600;transition:.2s}
+.nav-link:hover,.nav-link.active{background:rgba(229,43,54,.13);color:white}
+.nav-link.active{border-left:3px solid var(--red)}
+.nav-icon{width:22px;text-align:center;font-size:16px}
+.sidebar-bottom{margin-top:auto;padding-top:20px}
+.site-link{display:block;border:1px solid var(--border);padding:12px;text-align:center;border-radius:9px;color:var(--gold);font-size:11px;font-weight:700}
+.main{width:calc(100% - 255px);margin-left:255px;padding:28px 32px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}
+.page-title{font-size:25px;font-weight:900}
+.page-subtitle{font-size:11px;color:var(--muted);margin-top:7px}
+.admin-profile{display:flex;align-items:center;gap:11px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:9px 13px}
+.admin-avatar{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:#351216;color:#ff747b;font-weight:900}
+.admin-name{font-size:11px;font-weight:800}
+.admin-role{font-size:9px;color:var(--green);margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:25px}
+.stat-card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:17px}
+.stat-label{font-size:10px;color:var(--muted);font-weight:700}
+.stat-number{font-size:24px;font-weight:900;margin-top:10px}
+.stat-note{font-size:9px;color:#777;margin-top:5px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
+.section-head h2{font-size:16px;font-weight:800}
+.section-head p{font-size:10px;color:var(--muted);margin-top:6px}
+.primary-btn{background:var(--red);color:white;border:0;border-radius:8px;padding:11px 15px;font-size:10px;font-weight:800;cursor:pointer}
+.primary-btn:hover{background:#bd202a}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.filters input,.filters select{background:#151515;border:1px solid var(--border);color:white;padding:11px 12px;border-radius:8px;font-size:10px;outline:none;min-width:145px}
+.filters input{flex:1;min-width:180px}
+.notice-list{display:flex;flex-direction:column;gap:12px}
+.notice-card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:17px;display:flex;gap:14px;align-items:flex-start}
+.notice-icon{width:42px;height:42px;flex-shrink:0;border-radius:10px;background:#321719;display:grid;place-items:center;font-size:19px}
+.notice-content{flex:1;min-width:0}
+.notice-title{font-size:13px;font-weight:800}
+.notice-meta{font-size:9px;color:#888;margin-top:7px}
+.notice-description{font-size:10px;color:#aaa;line-height:1.7;margin-top:10px}
+.notice-actions{display:flex;gap:7px;margin-top:13px;flex-wrap:wrap}
+.action-btn{background:#252525;border:1px solid #383838;color:#ddd;padding:7px 10px;border-radius:6px;font-size:9px;cursor:pointer}
+.action-btn:hover{border-color:var(--gold);color:var(--gold)}
+.tag{display:inline-block;padding:5px 8px;border-radius:5px;font-size:8px;font-weight:800;background:#2c2717;color:#eac96b;margin-left:7px}
+.pinned{background:#321719;color:#ff858b}
+.empty-state{background:var(--panel);border:1px solid var(--border);border-radius:12px;text-align:center;padding:35px;color:#777;font-size:11px}
+.info-box{background:#17150f;border:1px solid #3a301c;border-radius:10px;padding:15px;margin-top:20px;color:#bda76d;font-size:10px;line-height:1.7}
+.footer{text-align:center;color:#555;font-size:9px;margin-top:30px}
+#adminAccessDenied{display:none;max-width:450px;margin:100px auto;text-align:center;padding:30px;background:var(--panel);border:1px solid var(--border);border-radius:15px}
+#adminAccessDenied h2{color:#ff666f;margin-bottom:12px}
+#adminAccessMessage{color:var(--muted);font-size:12px;line-height:1.7}
+#adminLayout{display:none}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){
+.sidebar{width:68px;padding:17px 8px}
+.brand{justify-content:center;padding:0 0 20px}
+.brand-text,.menu-label,.nav-text,.sidebar-bottom{display:none}
+.nav-link{justify-content:center;padding:13px 5px}
+.nav-icon{font-size:19px}
+.main{width:calc(100% - 68px);margin-left:68px;padding:19px 13px}
+.page-title{font-size:19px}
+.page-subtitle{font-size:9px}
+.admin-profile{padding:7px}
+.admin-profile-text{display:none}
+.stats{gap:9px}
+.stat-card{padding:13px}
+.stat-number{font-size:21px}
+.section-head{align-items:flex-start;flex-direction:column}
+.filters input,.filters select{width:100%}
+.notice-card{padding:13px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="adminAccessDenied">
+<h2>Access Restricted</h2>
+<p id="adminAccessMessage">Admin access is required to view this page.</p>
+</div>
+
+<div class="admin-layout" id="adminLayout">
+
+<aside class="sidebar">
+<div class="brand">
+<div class="brand-logo">RX</div>
+<div class="brand-text">
+<div class="brand-name">ROYAL X PRIME</div>
+<div class="brand-sub">ADMIN PANEL</div>
+</div>
+</div>
+
+<div class="menu-label">MAIN MENU</div>
+<a href="admin.html" class="nav-link"><span class="nav-icon">▦</span><span class="nav-text">Dashboard</span></a>
+<a href="admin-players.html" class="nav-link"><span class="nav-icon">♟</span><span class="nav-text">Players</span></a>
+<a href="admin-applications.html" class="nav-link"><span class="nav-icon">▤</span><span class="nav-text">Applications</span></a>
+<a href="admin-squads.html" class="nav-link"><span class="nav-icon">♜</span><span class="nav-text">Squads</span></a>
+<a href="admin-tournaments.html" class="nav-link"><span class="nav-icon">🏆</span><span class="nav-text">Tournaments</span></a>
+<a href="admin-registrations.html" class="nav-link"><span class="nav-icon">☷</span><span class="nav-text">Registrations</span></a>
+<a href="admin-notices.html" class="nav-link active"><span class="nav-icon">♧</span><span class="nav-text">Notices</span></a>
+<a href="admin-settings.html" class="nav-link"><span class="nav-icon">⚙</span><span class="nav-text">Settings</span></a>
+
+<div class="sidebar-bottom">
+<a href="index.html" class="site-link">↗ View Website</a>
+</div>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+<div>
+<h1 class="page-title">Notices Management</h1>
+<p class="page-subtitle">Publish announcements and important team updates</p>
+</div>
+<div class="admin-profile">
+<div class="admin-avatar">A</div>
+<div class="admin-profile-text">
+<div class="admin-name" id="adminEmail">Administrator</div>
+<div class="admin-role">● ADMINISTRATOR</div>
+</div>
+</div>
+</header>
+
+<section class="stats">
+<div class="stat-card">
+<div class="stat-label">TOTAL NOTICES</div>
+<div class="stat-number" id="totalNotices">--</div>
+<div class="stat-note">All published notices</div>
+</div>
+<div class="stat-card">
+<div class="stat-label">PINNED NOTICES</div>
+<div class="stat-number" id="pinnedNotices">--</div>
+<div class="stat-note">Highlighted announcements</div>
+</div>
+<div class="stat-card">
+<div class="stat-label">TOURNAMENT UPDATES</div>
+<div class="stat-number" id="tournamentNotices">--</div>
+<div class="stat-note">Tournament announcements</div>
+</div>
+<div class="stat-card">
+<div class="stat-label">IMPORTANT UPDATES</div>
+<div class="stat-number" id="importantNotices">--</div>
+<div class="stat-note">Important team messages</div>
+</div>
+</section>
+
+<section>
+<div class="section-head">
+<div>
+<h2>All Notices</h2>
+<p>Manage announcements shown on the public website.</p>
+</div>
+<button class="primary-btn" id="createNoticeBtn" type="button">＋ Create Notice</button>
+</div>
+
+<div class="filters">
+<input type="search" id="noticeSearch" placeholder="Search notice title...">
+<select id="noticeCategoryFilter">
+<option value="all">All Categories</option>
+<option value="tournament">Tournament</option>
+<option value="team">Team Update</option>
+<option value="important">Important</option>
+<option value="results">Results</option>
+<option value="general">General</option>
+</select>
+<select id="noticeStatusFilter">
+<option value="all">All Notices</option>
+<option value="pinned">Pinned Only</option>
+<option value="normal">Normal Notices</option>
+</select>
+</div>
+
+<div class="notice-list" id="adminNoticeList">
+<div class="empty-state">
+Notice information will appear after Firebase integration.
+</div>
+</div>
+</section>
+
+<div class="info-box">
+<strong>ADMIN NOTE:</strong> Notice creation, editing, deletion and pinning will be connected with Firebase later. Always verify tournament dates, match schedules and announcements before publishing.
+</div>
+
+<footer class="footer">
+ROYAL X PRIME © 2026 • NOTICE MANAGEMENT
+</footer>
+
+</main>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
