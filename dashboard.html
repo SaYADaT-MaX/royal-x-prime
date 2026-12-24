@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b0f">
+  <title>Player Dashboard | Royal X Prime</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">ROYAL <span>X</span> PRIME</a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+        ☰
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="players.html">Our Players</a>
+        <a href="squads.html">Squads</a>
+        <a href="tournaments.html">Tournaments</a>
+        <a href="notices.html">Notices</a>
+        <a href="apply.html">Apply Now</a>
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="admin.html" class="admin-nav-link">Admin Panel</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="page-hero">
+      <div class="container">
+        <span class="hero-tag">PLAYER CONTROL CENTER</span>
+        <h1>Player <span>Dashboard</span></h1>
+        <p>Manage your player profile and track your application status.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+
+        <div id="dashboardLoading" class="empty-state">
+          Loading your dashboard...
+        </div>
+
+        <div id="dashboardContent" hidden>
+
+          <div class="dashboard-welcome">
+            <div>
+              <span class="section-tag">WELCOME BACK</span>
+              <h2>Hello, <span id="dashboardNickname">Player</span></h2>
+              <p>Welcome to your Royal X Prime player account.</p>
+            </div>
+
+            <button
+              type="button"
+              id="logoutBtn"
+              class="btn btn-outline"
+            >
+              Logout
+            </button>
+          </div>
+
+          <div class="dashboard-grid">
+
+            <div class="dashboard-card">
+              <h3>Application Status</h3>
+              <div id="applicationStatus" class="status-badge">
+                Checking...
+              </div>
+              <p id="applicationStatusText">
+                Your application status will appear here.
+              </p>
+            </div>
+
+            <div class="dashboard-card">
+              <h3>Player UID</h3>
+              <div id="dashboardUid" class="dashboard-value">—</div>
+              <p>Your Free Fire account UID.</p>
+            </div>
+
+            <div class="dashboard-card">
+              <h3>Player Level</h3>
+              <div id="dashboardLevel" class="dashboard-value">—</div>
+              <p>Your registered player level.</p>
+            </div>
+
+            <div class="dashboard-card">
+              <h3>Current Rank</h3>
+              <div id="dashboardRank" class="dashboard-value">—</div>
+              <p>Your registered game rank.</p>
+            </div>
+
+            <div class="dashboard-card">
+              <h3>Main Role</h3>
+              <div id="dashboardRole" class="dashboard-value">—</div>
+              <p>Your primary playing role.</p>
+            </div>
+
+            <div class="dashboard-card">
+              <h3>Preferred Squad</h3>
+              <div id="dashboardSquad" class="dashboard-value">—</div>
+              <p>Your selected squad preference.</p>
+            </div>
+
+          </div>
+
+          <div class="dashboard-section">
+            <div class="section-heading">
+              <h2>My <span>Player Profile</span></h2>
+              <p>Your registered player information.</p>
+            </div>
+
+            <div class="profile-card">
+              <div class="profile-avatar" id="dashboardAvatar">
+                RXP
+              </div>
+
+              <div class="profile-details">
+                <h3 id="dashboardProfileName">Player Name</h3>
+                <p>Secondary Role: <strong id="dashboardSecondRole">—</strong></p>
+                <p>About: <span id="dashboardAbout">No information added.</span></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-section">
+            <div class="section-heading">
+              <h2>My <span>Tournament Registrations</span></h2>
+              <p>Track your tournament participation requests.</p>
+            </div>
+
+            <div id="myTournamentRegistrations" class="notice-list">
+              <div class="empty-state">
+                Your tournament registrations will appear here.
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-actions">
+            <a href="tournaments.html" class="btn btn-primary">
+              Explore Tournaments
+            </a>
+
+            <a href="notices.html" class="btn btn-outline">
+              View Notices
+            </a>
+
+            <a href="players.html" class="btn btn-outline">
+              Our Players
+            </a>
+          </div>
+
+        </div>
+
+        <div id="dashboardMessage" class="form-message" role="status"></div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <a href="index.html" class="logo">ROYAL <span>X</span> PRIME</a>
+        <p>Play Together. Rise Together.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="players.html">Players</a>
+        <a href="tournaments.html">Tournaments</a>
+        <a href="notices.html">Notices</a>
+        <a href="admin.html">Admin Panel</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 Royal X Prime. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
