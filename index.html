@@ -1,27 +1,393 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#09090c"><meta name="description" content="Royal X Prime — Free Fire esports team and player recruitment.">
-  <title>Royal X Prime | Esports</title><link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+
+  <title>Royal X Prime | Official Esports Team</title>
+
+  <meta name="description" content="Royal X Prime Official Free Fire Esports Team Website. Explore players, squads, tournaments and join our team.">
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
-<header class="topbar"><a class="brand" href="#home"><span class="brand-mark">R<span>X</span>P</span><span>ROYAL <b>X</b> PRIME<small>ESPORTS ORGANIZATION</small></span></a>
-<nav><a href="#players">Players</a><a href="#squads">Squads</a><a href="#tournaments">Tournaments</a><a href="#notices">Notices</a></nav>
-<div class="nav-actions"><button id="loginBtn" class="btn btn-outline">Google Login</button><button id="logoutBtn" class="btn btn-outline hidden">Logout</button><button id="menuBtn" class="menu-btn" aria-label="Open menu">☰</button></div></header>
-<main>
-<section id="home" class="hero"><div class="hero-glow"></div><div class="hero-copy"><p class="eyebrow">◆ FREE FIRE ESPORTS ◆</p><h1>RULE THE<br><em>BATTLE.</em></h1><p class="hero-lead">One team. Four squads. One royal standard.<br>Build your legacy with Royal X Prime.</p><div class="hero-actions"><button class="btn btn-red" data-open="apply">APPLY NOW <span>↗</span></button><a class="btn btn-outline" href="#players">MEET THE PLAYERS</a></div><div class="hero-meta"><span><b>04</b> SQUADS</span><span><b>04</b> CORE ROLES</span><span><b>RXP</b> ESPORTS</span></div></div><div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="crest"><div class="crown">♛</div><div class="crest-letters">R<span>X</span>P</div><div class="crest-name">ROYAL X PRIME</div></div><div class="hero-stamp">EST.<br><b>RXP</b></div></div><div class="hero-bottom">PLAY WITH PURPOSE <span>•</span> WIN WITH HONOUR <span>•</span> STAND AS ONE</div></section>
-<section class="section intro"><div><p class="eyebrow">THE ORGANIZATION</p><h2>MORE THAN A<br><em>TEAM.</em></h2></div><p class="muted">Royal X Prime is building a competitive Free Fire community through teamwork, discipline and skill. Find your role, join a squad and grow together.</p></section>
-<section id="squads" class="section"><div class="section-head"><div><p class="eyebrow">FIND YOUR PLACE</p><h2>OUR <em>SQUADS</em></h2></div><span class="section-count">01 — 04</span></div><div class="squad-grid" id="squadCards"><article class="squad-card"><span>SQUAD 01</span><b>PRIME</b><small>Core lineup</small></article><article class="squad-card"><span>SQUAD 02</span><b>ROYAL</b><small>Core lineup</small></article><article class="squad-card"><span>SQUAD 03</span><b>ELITE</b><small>Core lineup</small></article><article class="squad-card"><span>SQUAD 04</span><b>LEGACY</b><small>Core lineup</small></article></div></section>
-<section id="players" class="section dark-section"><div class="section-head"><div><p class="eyebrow">THE ROSTER</p><h2>OUR <em>PLAYERS</em></h2></div><span class="section-count" id="playerCount">0 APPROVED</span></div><div id="playerGrid" class="player-grid"><div class="empty-state">The roster is being assembled.<br><small>Approved players will appear here.</small></div></div></section>
-<section id="tournaments" class="section"><div class="section-head"><div><p class="eyebrow">COMPETE TOGETHER</p><h2>TOURNAMENTS</h2></div><span class="section-count">RXP EVENTS</span></div><div id="tournamentList" class="content-list"><div class="empty-state">Tournament updates will appear here.</div></div></section>
-<section id="notices" class="section dark-section"><div class="section-head"><div><p class="eyebrow">LATEST UPDATES</p><h2>TEAM <em>NOTICES</em></h2></div><span class="section-count">ANNOUNCEMENTS</span></div><div id="noticeList" class="content-list"><div class="empty-state">No notices published yet.</div></div></section>
-<section class="join-banner"><div><p class="eyebrow">YOUR NEXT MOVE</p><h2>READY TO JOIN<br><em>THE ROYAL SIDE?</em></h2></div><button class="btn btn-red" data-open="apply">APPLY TO RXP ↗</button></section>
-<footer><a class="brand" href="#home"><span class="brand-mark">R<span>X</span>P</span><span>ROYAL <b>X</b> PRIME<small>ESPORTS ORGANIZATION</small></span></a><p>© <span id="year"></span> ROYAL X PRIME. BUILT FOR THE SQUAD.</p><span class="footer-tag">PLAY FAIR. STAY ROYAL.</span></footer>
-</main>
-<div id="applyModal" class="modal hidden"><div class="modal-panel"><button class="close" data-close="apply">×</button><p class="eyebrow">JOIN THE ORGANIZATION</p><h2>PLAYER <em>APPLICATION</em></h2><p class="muted small">Sign in with Google first. Use your in-game nickname; your real name is not required.</p><form id="applicationForm"><label>In-game nickname *<input name="nickname" maxlength="24" required placeholder="Your FF nickname"></label><label>Free Fire UID *<input name="uid" inputmode="numeric" maxlength="20" required placeholder="Your player UID"></label><div class="form-row"><label>Player level *<input name="level" type="number" min="1" max="120" required placeholder="e.g. 55"></label><label>Current rank *<select name="rank" required><option value="">Select rank</option><option>Bronze</option><option>Silver</option><option>Gold</option><option>Platinum</option><option>Diamond</option><option>Heroic</option><option>Master</option><option>Grandmaster</option></select></label></div><div class="form-row"><label>Main role *<select name="mainRole" required><option value="">Choose role</option><option>Supporter</option><option>Bomber</option><option>Sniper</option><option>Rusher</option></select></label><label>Second role<select name="secondRole"><option value="">No second role</option><option>Supporter</option><option>Bomber</option><option>Sniper</option><option>Rusher</option></select></label></div><label>Preferred squad<select name="preferredSquad"><option value="Any squad">Any squad</option><option>Squad 1</option><option>Squad 2</option><option>Squad 3</option><option>Squad 4</option></select></label><label>Tell us about your gameplay<textarea name="about" maxlength="350" rows="3" placeholder="Your strengths, experience and play style"></textarea></label><label class="upload-label">Profile photo (optional)<input name="photo" type="file" accept="image/png,image/jpeg,image/webp"><small>Only upload a photo you have the right to share. It stays private until an admin approves your profile.</small></label><label class="consent"><input type="checkbox" name="photoConsent"> I agree that my selected profile photo may be shown publicly if my application is approved.</label><button class="btn btn-red full" type="submit">SUBMIT APPLICATION ↗</button><p id="applyMessage" class="form-message" aria-live="polite"></p></form></div></div>
-<div id="profileModal" class="modal hidden"><div class="modal-panel"><button class="close" data-close="profile">×</button><p class="eyebrow">PLAYER PORTAL</p><h2>MY <em>PROFILE</em></h2><div id="myProfile" class="profile-content">Sign in to view your application.</div></div></div>
-<div id="adminModal" class="modal hidden"><div class="modal-panel wide"><button class="close" data-close="admin">×</button><p class="eyebrow">RESTRICTED ACCESS</p><h2>RXP <em>ADMIN PANEL</em></h2><div id="adminContent">Admin access only.</div></div></div>
-<div id="toast" class="toast" role="status"></div>
-<script type="module" src="app.js"></script>
-</body></html>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container nav-container">
+
+      <a href="index.html" class="logo">
+        <span class="logo-icon">RX</span>
+        <span class="logo-text">
+          ROYAL X <strong>PRIME</strong>
+        </span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open Menu">
+        ☰
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="active">Home</a>
+        <a href="players.html">Our Players</a>
+        <a href="squads.html">Squads</a>
+        <a href="tournaments.html">Tournaments</a>
+        <a href="notices.html">Notices</a>
+        <a href="apply.html">Apply Now</a>
+        <a href="login.html">Player Login</a>
+        <a href="admin.html" class="admin-nav-link">Admin Panel</a>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <!-- HERO SECTION -->
+  <main>
+
+    <section class="hero">
+      <div class="hero-overlay"></div>
+
+      <div class="container hero-content">
+
+        <p class="hero-tag">OFFICIAL ESPORTS TEAM</p>
+
+        <h1>
+          ROYAL X <span>PRIME</span>
+        </h1>
+
+        <h2>PLAY TO WIN. FIGHT TO DOMINATE.</h2>
+
+        <p class="hero-description">
+          Welcome to Royal X Prime. Build your skills, join our squads,
+          compete in tournaments and become a part of our esports family.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="apply.html" class="btn btn-primary">
+            JOIN OUR TEAM
+          </a>
+
+          <a href="players.html" class="btn btn-secondary">
+            EXPLORE PLAYERS
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- QUICK STATS -->
+    <section class="stats-section">
+      <div class="container stats-grid">
+
+        <div class="stat-card">
+          <h2>04</h2>
+          <p>Squads</p>
+        </div>
+
+        <div class="stat-card">
+          <h2>FF</h2>
+          <p>Game</p>
+        </div>
+
+        <div class="stat-card">
+          <h2>RXP</h2>
+          <p>Our Identity</p>
+        </div>
+
+        <div class="stat-card">
+          <h2>∞</h2>
+          <p>Our Ambition</p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="section about-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <span>WHO WE ARE</span>
+          <h2>ABOUT <strong>ROYAL X PRIME</strong></h2>
+        </div>
+
+        <div class="about-content">
+          <p>
+            Royal X Prime is a Free Fire esports team focused on teamwork,
+            discipline, skill development and competitive gaming.
+            Our goal is to create a strong team where every player gets
+            an opportunity to improve and perform.
+          </p>
+
+          <p>
+            Join our community, represent your squad and take part in
+            our tournaments and team activities.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- SQUADS SECTION -->
+    <section class="section squads-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <span>OUR DIVISIONS</span>
+          <h2>OUR <strong>SQUADS</strong></h2>
+          <p>Four squads. One identity. One goal.</p>
+        </div>
+
+        <div class="squad-grid">
+
+          <div class="squad-card">
+            <div class="squad-number">01</div>
+            <h3>Squad 01</h3>
+            <p>Royal X Prime Division</p>
+          </div>
+
+          <div class="squad-card">
+            <div class="squad-number">02</div>
+            <h3>Squad 02</h3>
+            <p>Royal X Prime Division</p>
+          </div>
+
+          <div class="squad-card">
+            <div class="squad-number">03</div>
+            <h3>Squad 03</h3>
+            <p>Royal X Prime Division</p>
+          </div>
+
+          <div class="squad-card">
+            <div class="squad-number">04</div>
+            <h3>Squad 04</h3>
+            <p>Royal X Prime Division</p>
+          </div>
+
+        </div>
+
+        <div class="section-action">
+          <a href="squads.html" class="btn btn-secondary">
+            VIEW ALL SQUADS
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- PLAYER PREVIEW -->
+    <section class="section players-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <span>MEET THE TEAM</span>
+          <h2>OUR <strong>PLAYERS</strong></h2>
+          <p>Meet the players representing Royal X Prime.</p>
+        </div>
+
+        <div class="player-grid" id="playerGrid">
+
+          <div class="empty-state">
+            <p>Players will appear here after admin approval.</p>
+          </div>
+
+        </div>
+
+        <div class="section-action">
+          <a href="players.html" class="btn btn-primary">
+            VIEW ALL PLAYERS
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- PLAYER ROLES -->
+    <section class="section roles-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <span>TEAM POSITIONS</span>
+          <h2>PLAYER <strong>ROLES</strong></h2>
+        </div>
+
+        <div class="roles-grid">
+
+          <div class="role-card">
+            <h3>SUPPORTER</h3>
+            <p>Supports teammates and helps the squad.</p>
+          </div>
+
+          <div class="role-card">
+            <h3>BOMBER</h3>
+            <p>Specializes in tactical grenade usage.</p>
+          </div>
+
+          <div class="role-card">
+            <h3>SNIPER</h3>
+            <p>Provides long-range team support.</p>
+          </div>
+
+          <div class="role-card">
+            <h3>RUSHER</h3>
+            <p>Leads aggressive team pushes.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- TOURNAMENT PREVIEW -->
+    <section class="section tournament-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <span>COMPETE WITH US</span>
+          <h2>OUR <strong>TOURNAMENTS</strong></h2>
+          <p>Check upcoming tournaments and registration updates.</p>
+        </div>
+
+        <div class="tournament-list" id="tournamentList">
+
+          <div class="empty-state">
+            <p>No tournament announcements available right now.</p>
+          </div>
+
+        </div>
+
+        <div class="section-action">
+          <a href="tournaments.html" class="btn btn-primary">
+            EXPLORE TOURNAMENTS
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- NOTICE PREVIEW -->
+    <section class="section notices-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <span>LATEST UPDATES</span>
+          <h2>TEAM <strong>NOTICES</strong></h2>
+        </div>
+
+        <div class="notice-list" id="noticeList">
+
+          <div class="empty-state">
+            <p>No new notices available.</p>
+          </div>
+
+        </div>
+
+        <div class="section-action">
+          <a href="notices.html" class="btn btn-secondary">
+            VIEW ALL NOTICES
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- JOIN SECTION -->
+    <section class="join-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <span>YOUR JOURNEY STARTS HERE</span>
+          <h2>READY TO JOIN <strong>ROYAL X PRIME?</strong></h2>
+          <p>
+            Apply to become a player and get a chance to represent
+            Royal X Prime.
+          </p>
+        </div>
+
+        <a href="apply.html" class="btn btn-primary">
+          APPLY NOW
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+
+      <div class="footer-content">
+
+        <div class="footer-brand">
+          <h2>ROYAL X <span>PRIME</span></h2>
+          <p>Play to Win. Fight to Dominate.</p>
+        </div>
+
+        <div class="footer-links">
+          <h3>QUICK LINKS</h3>
+          <a href="index.html">Home</a>
+          <a href="players.html">Our Players</a>
+          <a href="squads.html">Squads</a>
+          <a href="tournaments.html">Tournaments</a>
+          <a href="notices.html">Notices</a>
+          <a href="apply.html">Apply Now</a>
+          <a href="login.html">Player Login</a>
+          <a href="admin.html">Admin Panel</a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          © <span id="currentYear">2026</span> Royal X Prime.
+          All Rights Reserved.
+        </p>
+        <p>Independent Free Fire Community</p>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- JAVASCRIPT -->
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navMenu");
+
+    if (menuToggle && navMenu) {
+      menuToggle.addEventListener("click", function () {
+        navMenu.classList.toggle("active");
+      });
+    }
+
+    document.querySelectorAll(".nav-menu a").forEach(function(link) {
+      link.addEventListener("click", function() {
+        navMenu.classList.remove("active");
+      });
+    });
+
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+  </script>
+
+  <script type="module" src="app.js"></script>
+
+</body>
+</html>
