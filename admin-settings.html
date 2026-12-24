@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>Admin Settings | Royal X Prime</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{--bg:#090909;--panel:#111;--border:#292929;--text:#f5f5f5;--muted:#999;--red:#e52b36;--gold:#e5b84b;--green:#36c98b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:Inter,sans-serif;min-height:100vh}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font-family:inherit}
+.admin-layout{display:flex;min-height:100vh}
+.sidebar{width:255px;background:#0d0d0d;border-right:1px solid var(--border);padding:25px 17px;position:fixed;top:0;bottom:0;left:0;z-index:100;display:flex;flex-direction:column;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px 27px;border-bottom:1px solid var(--border)}
+.brand-logo{width:43px;height:43px;border-radius:12px;background:linear-gradient(135deg,#f04444,#8d101a);display:grid;place-items:center;font-size:17px;font-weight:900}
+.brand-name{font-size:14px;font-weight:900;letter-spacing:1px}
+.brand-sub{font-size:9px;color:var(--gold);letter-spacing:2px;margin-top:4px}
+.menu-label{color:#777;font-size:10px;font-weight:800;letter-spacing:1.7px;margin:27px 10px 12px}
+.nav-link{display:flex;align-items:center;gap:12px;padding:12px 13px;margin-bottom:5px;border-radius:9px;color:#a7a7a7;font-size:12px;font-weight:600;transition:.2s}
+.nav-link:hover,.nav-link.active{background:rgba(229,43,54,.13);color:white}
+.nav-link.active{border-left:3px solid var(--red)}
+.nav-icon{width:22px;text-align:center;font-size:16px}
+.sidebar-bottom{margin-top:auto;padding-top:20px}
+.site-link{display:block;border:1px solid var(--border);padding:12px;text-align:center;border-radius:9px;color:var(--gold);font-size:11px;font-weight:700}
+.main{width:calc(100% - 255px);margin-left:255px;padding:28px 32px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}
+.page-title{font-size:25px;font-weight:900}
+.page-subtitle{font-size:11px;color:var(--muted);margin-top:7px}
+.admin-profile{display:flex;align-items:center;gap:11px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:9px 13px}
+.admin-avatar{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:#351216;color:#ff747b;font-weight:900}
+.admin-name{font-size:11px;font-weight:800}
+.admin-role{font-size:9px;color:var(--green);margin-top:4px}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.settings-card{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:20px}
+.card-head{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:15px;border-bottom:1px solid var(--border)}
+.card-icon{width:39px;height:39px;border-radius:10px;background:#321719;display:grid;place-items:center;font-size:18px}
+.card-head h2{font-size:13px;font-weight:800}
+.card-head p{font-size:9px;color:var(--muted);margin-top:5px}
+.field{margin-bottom:15px}
+.field label{display:block;font-size:10px;color:#aaa;font-weight:700;margin-bottom:8px}
+.field input,.field select,.field textarea{width:100%;background:#191919;border:1px solid #303030;border-radius:8px;padding:11px 12px;color:white;font-size:10px;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red)}
+.field textarea{min-height:75px;resize:vertical;line-height:1.6}
+.field input[readonly]{color:#888;cursor:not-allowed}
+.help{font-size:9px;color:#777;margin-top:6px;line-height:1.5}
+.save-btn{background:var(--red);border:0;border-radius:7px;padding:10px 15px;color:white;font-size:10px;font-weight:800;cursor:pointer}
+.save-btn:hover{background:#bd202a}
+.setting-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--border)}
+.setting-row:last-child{border-bottom:0}
+.setting-row strong{display:block;font-size:10px}
+.setting-row small{display:block;color:#888;font-size:9px;margin-top:5px;line-height:1.5}
+.switch{width:38px;height:21px;flex-shrink:0;appearance:none;background:#444;border-radius:20px;position:relative;cursor:pointer}
+.switch:checked{background:var(--red)}
+.switch:before{content:"";position:absolute;width:15px;height:15px;border-radius:50%;background:white;top:3px;left:3px;transition:.2s}
+.switch:checked:before{left:20px}
+.security-box{background:#17150f;border:1px solid #3a301c;border-radius:10px;padding:15px;color:#bda76d;font-size:10px;line-height:1.7;margin-top:17px}
+.full-width{grid-column:1/-1}
+.footer{text-align:center;color:#555;font-size:9px;margin-top:30px}
+#adminAccessDenied{display:none;max-width:450px;margin:100px auto;text-align:center;padding:30px;background:var(--panel);border:1px solid var(--border);border-radius:15px}
+#adminAccessDenied h2{color:#ff666f;margin-bottom:12px}
+#adminAccessMessage{color:var(--muted);font-size:12px;line-height:1.7}
+#adminLayout{display:none}
+@media(max-width:1000px){.settings-grid{grid-template-columns:1fr}}
+@media(max-width:700px){
+.sidebar{width:68px;padding:17px 8px}
+.brand{justify-content:center;padding:0 0 20px}
+.brand-text,.menu-label,.nav-text,.sidebar-bottom{display:none}
+.nav-link{justify-content:center;padding:13px 5px}
+.nav-icon{font-size:19px}
+.main{width:calc(100% - 68px);margin-left:68px;padding:19px 13px}
+.page-title{font-size:19px}
+.page-subtitle{font-size:9px}
+.admin-profile{padding:7px}
+.admin-profile-text{display:none}
+.settings-card{padding:15px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="adminAccessDenied">
+<h2>Access Restricted</h2>
+<p id="adminAccessMessage">Admin access is required to view this page.</p>
+</div>
+
+<div class="admin-layout" id="adminLayout">
+
+<aside class="sidebar">
+<div class="brand">
+<div class="brand-logo">RX</div>
+<div class="brand-text">
+<div class="brand-name">ROYAL X PRIME</div>
+<div class="brand-sub">ADMIN PANEL</div>
+</div>
+</div>
+
+<div class="menu-label">MAIN MENU</div>
+<a href="admin.html" class="nav-link"><span class="nav-icon">▦</span><span class="nav-text">Dashboard</span></a>
+<a href="admin-players.html" class="nav-link"><span class="nav-icon">♟</span><span class="nav-text">Players</span></a>
+<a href="admin-applications.html" class="nav-link"><span class="nav-icon">▤</span><span class="nav-text">Applications</span></a>
+<a href="admin-squads.html" class="nav-link"><span class="nav-icon">♜</span><span class="nav-text">Squads</span></a>
+<a href="admin-tournaments.html" class="nav-link"><span class="nav-icon">🏆</span><span class="nav-text">Tournaments</span></a>
+<a href="admin-registrations.html" class="nav-link"><span class="nav-icon">☷</span><span class="nav-text">Registrations</span></a>
+<a href="admin-notices.html" class="nav-link"><span class="nav-icon">♧</span><span class="nav-text">Notices</span></a>
+<a href="admin-settings.html" class="nav-link active"><span class="nav-icon">⚙</span><span class="nav-text">Settings</span></a>
+
+<div class="sidebar-bottom">
+<a href="index.html" class="site-link">↗ View Website</a>
+</div>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+<div>
+<h1 class="page-title">Admin Settings</h1>
+<p class="page-subtitle">Manage your website and administrator preferences</p>
+</div>
+<div class="admin-profile">
+<div class="admin-avatar">A</div>
+<div class="admin-profile-text">
+<div class="admin-name" id="adminEmail">Administrator</div>
+<div class="admin-role">● ADMINISTRATOR</div>
+</div>
+</div>
+</header>
+
+<div class="settings-grid">
+
+<section class="settings-card">
+<div class="card-head">
+<div class="card-icon">👤</div>
+<div>
+<h2>Administrator Profile</h2>
+<p>Admin account information</p>
+</div>
+</div>
+
+<div class="field">
+<label>Administrator Email</label>
+<input type="email" id="settingsAdminEmail" value="mdsayadathossainshafi@gmail.com" readonly>
+<p class="help">This is the authorized administrator account.</p>
+</div>
+
+<div class="field">
+<label>Admin Display Name</label>
+<input type="text" id="adminDisplayName" placeholder="Enter display name">
+</div>
+
+<div class="field">
+<label>Admin Role</label>
+<input type="text" value="Super Administrator" readonly>
+</div>
+
+<button class="save-btn" id="saveAdminProfile" type="button">Save Profile</button>
+</section>
+
+<section class="settings-card">
+<div class="card-head">
+<div class="card-icon">🌐</div>
+<div>
+<h2>Website Information</h2>
+<p>Basic Royal X Prime details</p>
+</div>
+</div>
+
+<div class="field">
+<label>Website Name</label>
+<input type="text" id="websiteName" value="Royal X Prime">
+</div>
+
+<div class="field">
+<label>Team Short Name</label>
+<input type="text" id="teamShortName" value="RXP">
+</div>
+
+<div class="field">
+<label>Website Description</label>
+<textarea id="websiteDescription" placeholder="Write a short website description...">Official website of Royal X Prime esports team.</textarea>
+</div>
+
+<button class="save-btn" id="saveWebsiteSettings" type="button">Save Website Settings</button>
+</section>
+
+<section class="settings-card">
+<div class="card-head">
+<div class="card-icon">🏆</div>
+<div>
+<h2>Tournament Defaults</h2>
+<p>Default tournament preferences</p>
+</div>
+</div>
+
+<div class="field">
+<label>Default Tournament Mode</label>
+<select id="defaultTournamentMode">
+<option value="squad">Squad</option>
+<option value="duo">Duo</option>
+<option value="solo">Solo</option>
+</select>
+</div>
+
+<div class="field">
+<label>Default Registration Status</label>
+<select id="defaultRegistrationStatus">
+<option value="closed">Closed</option>
+<option value="open">Open</option>
+</select>
+</div>
+
+<div class="field">
+<label>Default Tournament Entry Fee</label>
+<input type="text" value="Free Entry" readonly>
+<p class="help">Royal X Prime tournaments use free entry only.</p>
+</div>
+
+<button class="save-btn" id="saveTournamentDefaults" type="button">Save Tournament Defaults</button>
+</section>
+
+<section class="settings-card">
+<div class="card-head">
+<div class="card-icon">🔔</div>
+<div>
+<h2>Website Preferences</h2>
+<p>Display and announcement preferences</p>
+</div>
+</div>
+
+<div class="setting-row">
+<div>
+<strong>Show Public Notices</strong>
+<small>Display published notices on the website.</small>
+</div>
+<input class="switch" type="checkbox" id="showPublicNotices" checked>
+</div>
+
+<div class="setting-row">
+<div>
+<strong>Show Tournament Section</strong>
+<small>Display tournament information publicly.</small>
+</div>
+<input class="switch" type="checkbox" id="showTournamentSection" checked>
+</div>
+
+<div class="setting-row">
+<div>
+<strong>Show Player Profiles</strong>
+<small>Display approved player profiles publicly.</small>
+</div>
+<input class="switch" type="checkbox" id="showPlayerProfiles" checked>
+</div>
+
+<button class="save-btn" id="savePreferences" type="button" style="margin-top:16px">Save Preferences</button>
+</section>
+
+<section class="settings-card full-width">
+<div class="card-head">
+<div class="card-icon">🛡️</div>
+<div>
+<h2>Security & Access</h2>
+<p>Administrator access and data protection</p>
+</div>
+</div>
+
+<div class="setting-row">
+<div>
+<strong>Authorized Admin Account</strong>
+<small>mdsayadathossainshafi@gmail.com</small>
+</div>
+<span style="color:var(--green);font-size:9px;font-weight:800">AUTHORIZED</span>
+</div>
+
+<div class="setting-row">
+<div>
+<strong>Google Authentication</strong>
+<small>Admin sign-in will use Firebase Google Authentication.</small>
+</div>
+<span style="color:var(--gold);font-size:9px;font-weight:800">FIREBASE</span>
+</div>
+
+<div class="setting-row">
+<div>
+<strong>Private Tournament Room Details</strong>
+<small>Room ID and password must remain hidden from the public.</small>
+</div>
+<span style="color:var(--green);font-size:9px;font-weight:800">PRIVATE</span>
+</div>
+
+<div class="security-box">
+<strong>SECURITY REMINDER:</strong> Admin access must be checked through Firebase Authentication and Firestore Security Rules. Hiding the admin interface is not sufficient protection. Do not share private Firebase credentials or tournament room passwords.
+</div>
+</section>
+
+</div>
+
+<footer class="footer">
+ROYAL X PRIME © 2026 • ADMIN SETTINGS
+</footer>
+
+</main>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
