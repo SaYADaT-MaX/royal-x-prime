@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function admin() { return signedIn() && request.auth.token.email == 'mdsayadathossainshafi@gmail.com'; }
+    match /applications/{userId} {
+      allow create: if signedIn() && request.auth.uid == userId
+        && request.resource.data.applicantUid == userId
+        && request.resource.data.status == 'pending'
+        && request.resource.data.keys().hasOnly(['nickname','uid','level','rank','mainRole','secondRole','preferredSquad','about','status','photoConsent','applicantUid','applicantEmail','createdAt','updatedAt','photoPath']);
+      allow read: if admin() || (signedIn() && request.auth.uid == userId);
+      allow update: if admin() || (signedIn() && request.auth.uid == userId
+        && resource.data.status != 'approved'
+        && request.resource.data.applicantUid == userId
+        && request.resource.data.status == 'pending'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nickname','uid','level','rank','mainRole','secondRole','preferredSquad','about','photoConsent','photoPath','updatedAt']));
+      allow delete: if admin();
+    }
+    match /players/{userId} {
+      allow read: if resource.data.approved == true || admin() || (signedIn() && request.auth.uid == userId);
+      allow create, update, delete: if admin();
+    }
+    match /tournaments/{itemId} {
+      allow read: if true;
+      allow create, update, delete: if admin();
+    }
+    match /notices/{itemId} {
+      allow read: if true;
+      allow create, update, delete: if admin();
+    }
+  }
+}
