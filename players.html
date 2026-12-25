@@ -6,7 +6,6 @@
   <meta name="theme-color" content="#090909">
 
   <title>Our Players | Royal X Prime</title>
-
   <meta name="description" content="Meet the officially approved Free Fire players of Royal X Prime.">
 
   <link rel="stylesheet" href="style.css">
@@ -14,6 +13,122 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==================================
+       PLAYERS PAGE NAVIGATION
+    ================================== */
+
+    .header .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      position: relative;
+    }
+
+    .header .nav-menu {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 8px 15px;
+    }
+
+    .header .nav-menu a {
+      white-space: nowrap;
+      font-size: 13px;
+    }
+
+    .header .menu-toggle {
+      display: none;
+      cursor: pointer;
+    }
+
+    /* GOLDEN ADMIN LINK */
+    .header .nav-menu a.admin-nav-link,
+    .footer-links a.admin-nav-link {
+      color: #f2c14e !important;
+      font-weight: 700;
+      border: 1px solid rgba(242, 193, 78, 0.55);
+      border-radius: 6px;
+      padding: 9px 13px;
+      background: rgba(242, 193, 78, 0.08);
+      transition: 0.25s ease;
+    }
+
+    .header .nav-menu a.admin-nav-link:hover,
+    .footer-links a.admin-nav-link:hover {
+      color: #090909 !important;
+      background: #f2c14e;
+      border-color: #f2c14e;
+    }
+
+    /* MOBILE NAVIGATION */
+    @media (max-width: 900px) {
+      .header .nav-container {
+        flex-wrap: wrap;
+      }
+
+      .header .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        font-size: 23px;
+        border: 1px solid rgba(242, 193, 78, 0.4);
+        border-radius: 6px;
+        background: transparent;
+        color: #f2c14e;
+      }
+
+      .header .nav-menu {
+        display: none;
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        right: 0;
+        z-index: 9999;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        gap: 4px;
+        padding: 15px;
+        background: #101010;
+        border: 1px solid rgba(242, 193, 78, 0.3);
+        border-radius: 10px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+        max-height: 75vh;
+        overflow-y: auto;
+      }
+
+      .header .nav-menu.active {
+        display: flex;
+      }
+
+      .header .nav-menu a {
+        display: block;
+        width: 100%;
+        padding: 11px 13px;
+        border-radius: 5px;
+        font-size: 14px;
+        white-space: normal;
+      }
+
+      .header .nav-menu a.admin-nav-link {
+        margin-top: 6px;
+        text-align: center;
+      }
+    }
+
+    @media (min-width: 901px) {
+      .header .nav-menu {
+        display: flex !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -27,19 +142,31 @@
         <span class="logo-text">ROYAL X <strong>PRIME</strong></span>
       </a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Open Menu">
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Open Menu"
+        aria-expanded="false"
+        aria-controls="navMenu"
+      >
         ☰
       </button>
 
       <nav class="nav-menu" id="navMenu">
+
         <a href="index.html">Home</a>
-        <a href="players.html" class="active">Our Players</a>
+        <a href="players.html" class="active" aria-current="page">Our Players</a>
         <a href="squads.html">Squads</a>
         <a href="tournaments.html">Tournaments</a>
         <a href="notices.html">Notices</a>
         <a href="apply.html">Apply Now</a>
         <a href="login.html">Player Login</a>
-        <a href="admin.html" class="admin-nav-link">Admin Panel</a>
+
+        <a href="admin.html" class="rxp-admin-link admin-nav-link">
+          <span>✦</span> Admin Panel
+        </a>
+
       </nav>
 
     </div>
@@ -105,7 +232,6 @@
 
         </div>
 
-
         <!-- PLAYER GRID -->
         <div class="player-grid" id="playerGrid">
 
@@ -158,6 +284,7 @@
 
         <div class="footer-links">
           <h3>QUICK LINKS</h3>
+
           <a href="index.html">Home</a>
           <a href="players.html">Our Players</a>
           <a href="squads.html">Squads</a>
@@ -165,7 +292,10 @@
           <a href="notices.html">Notices</a>
           <a href="apply.html">Apply Now</a>
           <a href="login.html">Player Login</a>
-          <a href="admin.html">Admin Panel</a>
+
+          <a href="admin.html" class="admin-nav-link">
+            ✦ Admin Panel
+          </a>
         </div>
 
       </div>
@@ -179,22 +309,50 @@
   </footer>
 
 
-  <!-- MENU SCRIPT -->
+  <!-- MOBILE MENU SCRIPT -->
   <script>
     const menuToggle = document.getElementById("menuToggle");
     const navMenu = document.getElementById("navMenu");
 
     if (menuToggle && navMenu) {
+
       menuToggle.addEventListener("click", function () {
-        navMenu.classList.toggle("active");
+        const isOpen = navMenu.classList.toggle("active");
+
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.textContent = isOpen ? "✕" : "☰";
+        menuToggle.setAttribute(
+          "aria-label",
+          isOpen ? "Close Menu" : "Open Menu"
+        );
+      });
+
+      navMenu.querySelectorAll("a").forEach(function(link) {
+        link.addEventListener("click", function() {
+          navMenu.classList.remove("active");
+          menuToggle.setAttribute("aria-expanded", "false");
+          menuToggle.textContent = "☰";
+          menuToggle.setAttribute("aria-label", "Open Menu");
+        });
+      });
+
+      document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") {
+          navMenu.classList.remove("active");
+          menuToggle.setAttribute("aria-expanded", "false");
+          menuToggle.textContent = "☰";
+          menuToggle.setAttribute("aria-label", "Open Menu");
+        }
+      });
+
+      window.addEventListener("resize", function() {
+        if (window.innerWidth > 900) {
+          navMenu.classList.remove("active");
+          menuToggle.setAttribute("aria-expanded", "false");
+          menuToggle.textContent = "☰";
+        }
       });
     }
-
-    document.querySelectorAll(".nav-menu a").forEach(function(link) {
-      link.addEventListener("click", function() {
-        navMenu.classList.remove("active");
-      });
-    });
   </script>
 
   <!-- MAIN APP -->
