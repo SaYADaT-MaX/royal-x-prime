@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,7 +9,9 @@
   <link rel="stylesheet" href="style.css">
 
   <style>
-    /* NAVIGATION */
+    /* ==============================
+       NAVIGATION
+    ============================== */
     .header .nav-container {
       display: flex;
       align-items: center;
@@ -109,6 +112,298 @@
         display: flex !important;
       }
     }
+
+    /* ==============================
+       LOGIN PAGE DESIGN
+    ============================== */
+
+    .login-section {
+      padding-top: 65px;
+      padding-bottom: 85px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 510px;
+      margin: 0 auto;
+      padding: 38px;
+      background:
+        radial-gradient(
+          circle at top right,
+          rgba(180, 35, 50, 0.12),
+          transparent 38%
+        ),
+        linear-gradient(145deg, #15151b, #0c0c10);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 18px;
+      box-shadow: 0 20px 65px rgba(0,0,0,0.4);
+      overflow: hidden;
+    }
+
+    /* LOGIN LOGO */
+    .login-logo {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .login-emblem {
+      width: 76px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      border: 2px solid #c6283d;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #251016, #100d11);
+      color: #f2c14e;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      box-shadow: 0 0 28px rgba(198,40,61,0.2);
+    }
+
+    .login-logo h2 {
+      margin: 0 0 10px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(21px, 4vw, 27px);
+      line-height: 1.5;
+      color: #fff;
+    }
+
+    .login-logo h2 span {
+      color: #f2c14e;
+    }
+
+    .login-logo p {
+      margin: 0;
+      color: #aaa;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    /* PLAYER ACCOUNT */
+    .login-info {
+      padding: 19px 20px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-left: 3px solid #c6283d;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.025);
+    }
+
+    .login-info h3 {
+      margin: 0 0 9px;
+      color: #f2c14e;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+    }
+
+    .login-info p {
+      margin: 0;
+      color: #b9b9bf;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    /* GOOGLE LOGIN BUTTON */
+    .login-card .btn-google {
+      min-height: 53px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      transition: 0.25s ease;
+    }
+
+    .login-card .btn-google:hover {
+      transform: translateY(-2px);
+    }
+
+    .google-icon {
+      width: 25px;
+      height: 25px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #fff;
+      color: #4285f4;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    /* LOGIN MESSAGE */
+    #loginMessage {
+      margin-top: 15px;
+      line-height: 1.8;
+      font-size: 13px;
+    }
+
+    /* DIVIDER */
+    .login-divider {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin: 30px 0 22px;
+      color: #f2c14e;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .login-divider::before,
+    .login-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(242,193,78,0.4)
+      );
+    }
+
+    .login-divider::after {
+      background: linear-gradient(
+        90deg,
+        rgba(242,193,78,0.4),
+        transparent
+      );
+    }
+
+    /* LOGIN LINKS */
+    .login-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .login-links a {
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 14px 17px;
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.035);
+      color: #e8e8eb;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.7;
+      text-decoration: none;
+      transition: 0.25s ease;
+    }
+
+    .login-links a::after {
+      content: "↗";
+      flex-shrink: 0;
+      color: #f2c14e;
+      font-size: 17px;
+    }
+
+    .login-links a:hover {
+      border-color: rgba(242,193,78,0.45);
+      background: rgba(242,193,78,0.07);
+      transform: translateX(3px);
+    }
+
+    .login-links a:first-child {
+      border-left: 3px solid #c6283d;
+    }
+
+    .login-links a:nth-child(2) {
+      border-left: 3px solid #f2c14e;
+    }
+
+    .login-links a:nth-child(3) {
+      border-left: 3px solid #777;
+    }
+
+    /* ACCOUNT SECURITY */
+    .login-security-note {
+      margin-top: 28px;
+      padding: 18px;
+      border: 1px solid rgba(242,193,78,0.2);
+      border-radius: 11px;
+      background: rgba(242,193,78,0.045);
+    }
+
+    .login-security-note strong {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 10px;
+      color: #f2c14e;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+    }
+
+    .login-security-note strong::before {
+      content: "🔒";
+      font-size: 15px;
+    }
+
+    .login-security-note p {
+      margin: 0;
+      color: #bcbcc2;
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    /* ==============================
+       RESPONSIVE LOGIN DESIGN
+    ============================== */
+
+    @media (max-width: 600px) {
+      .login-section {
+        padding-top: 38px;
+        padding-bottom: 55px;
+      }
+
+      .login-card {
+        padding: 25px 19px;
+        border-radius: 14px;
+      }
+
+      .login-logo {
+        margin-bottom: 25px;
+      }
+
+      .login-emblem {
+        width: 66px;
+        height: 66px;
+        margin-bottom: 16px;
+        font-size: 19px;
+      }
+
+      .login-info {
+        padding: 16px;
+      }
+
+      .login-links {
+        gap: 10px;
+      }
+
+      .login-links a {
+        min-height: 50px;
+        padding: 12px 13px;
+        font-size: 12px;
+      }
+
+      .login-security-note {
+        margin-top: 23px;
+        padding: 15px;
+      }
+    }
   </style>
 </head>
 
@@ -149,6 +444,7 @@
 
   <main>
 
+    <!-- PAGE HERO -->
     <section class="page-hero">
       <div class="container">
         <span class="hero-tag">PLAYER ACCESS</span>
@@ -157,17 +453,20 @@
       </div>
     </section>
 
+    <!-- LOGIN SECTION -->
     <section class="section login-section">
       <div class="container">
 
         <div class="login-card">
 
+          <!-- WELCOME -->
           <div class="login-logo">
             <div class="login-emblem">RXP</div>
             <h2>Welcome to <span>RXP</span></h2>
             <p>Your team journey starts here.</p>
           </div>
 
+          <!-- PLAYER ACCOUNT -->
           <div class="login-info">
             <h3>Player Account</h3>
             <p>
@@ -176,6 +475,7 @@
             </p>
           </div>
 
+          <!-- GOOGLE LOGIN -->
           <button
             type="button"
             id="googleLoginBtn"
@@ -187,16 +487,19 @@
 
           <div id="loginMessage" class="form-message" role="status"></div>
 
+          <!-- PLAYER ACCESS -->
           <div class="login-divider">
             <span>PLAYER ACCESS</span>
           </div>
 
+          <!-- SEPARATE LINKS -->
           <div class="login-links">
-            <a href="apply.html">New player? Apply to join</a>
+            <a href="apply.html">New Player? Apply to Join</a>
             <a href="dashboard.html">Go to Player Dashboard</a>
             <a href="index.html">Back to Home</a>
           </div>
 
+          <!-- ACCOUNT SECURITY -->
           <div class="login-security-note">
             <strong>Account Security</strong>
             <p>
@@ -213,6 +516,7 @@
 
   </main>
 
+  <!-- FOOTER -->
   <footer class="footer">
 
     <div class="container footer-content">
@@ -244,6 +548,7 @@
 
   </footer>
 
+  <!-- NAVIGATION SCRIPT -->
   <script>
     const menuToggle = document.getElementById("menuToggle");
     const navMenu = document.getElementById("navMenu");
@@ -288,6 +593,7 @@
     }
   </script>
 
+  <!-- FIREBASE APP -->
   <script type="module" src="app.js"></script>
 
 </body>
