@@ -3,11 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b0b0f">
+  <meta name="theme-color" content="#090909">
   <title>Apply Now | Royal X Prime</title>
   <link rel="stylesheet" href="style.css">
 
   <style>
+    /* =========================================
+       ROYAL X PRIME — APPLY PAGE
+       Premium Black / Crimson / Gold
+    ========================================= */
+
     /* NAVIGATION */
     .header .nav-container {
       display: flex;
@@ -107,6 +112,624 @@
     @media (min-width: 901px) {
       .header .nav-menu {
         display: flex !important;
+      }
+    }
+
+    /* =========================================
+       APPLY PAGE HERO
+    ========================================= */
+
+    .page-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 95px 20px 85px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 100%, rgba(153, 20, 35, 0.22), transparent 60%),
+        linear-gradient(145deg, #111116, #080809 65%);
+      border-bottom: 1px solid rgba(210, 165, 72, 0.14);
+    }
+
+    .page-hero::before {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border: 1px solid rgba(210, 165, 72, 0.10);
+      border-radius: 50%;
+      top: -190px;
+      left: calc(50% - 160px);
+      pointer-events: none;
+    }
+
+    .page-hero .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-hero .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 16px;
+      margin-bottom: 22px;
+      border: 1px solid rgba(210, 165, 72, 0.35);
+      border-radius: 30px;
+      background: rgba(210, 165, 72, 0.07);
+      color: #e2bd69;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+    }
+
+    .page-hero .hero-tag::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #c9283c;
+      box-shadow: 0 0 12px rgba(201, 40, 60, 0.8);
+    }
+
+    .page-hero h1 {
+      margin: 0 auto 17px;
+      color: #fff;
+      font-size: clamp(32px, 6vw, 58px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -1.5px;
+    }
+
+    .page-hero h1 span {
+      color: #d6ad58;
+    }
+
+    .page-hero p {
+      max-width: 620px;
+      margin: 0 auto;
+      color: #aaaab4;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    /* =========================================
+       APPLICATION MAIN SECTION
+    ========================================= */
+
+    body > main > .section {
+      padding: 75px 0 90px;
+      background:
+        radial-gradient(ellipse at 10% 20%, rgba(125, 20, 35, 0.08), transparent 35%),
+        #09090c;
+    }
+
+    .section-heading {
+      margin-bottom: 42px;
+      text-align: center;
+    }
+
+    .section-heading .section-tag {
+      display: inline-block;
+      margin-bottom: 13px;
+      color: #d6ad58;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+    }
+
+    .section-heading h2 {
+      margin: 0 0 13px;
+      color: #fff;
+      font-size: clamp(27px, 4vw, 39px);
+      font-weight: 800;
+    }
+
+    .section-heading h2 span {
+      color: #d6ad58;
+    }
+
+    .section-heading p {
+      max-width: 600px;
+      margin: 0 auto;
+      color: #9999a4;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    /* =========================================
+       APPLICATION LAYOUT
+    ========================================= */
+
+    .application-wrapper {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.78fr) minmax(0, 1.5fr);
+      align-items: start;
+      gap: 25px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* =========================================
+       BEFORE YOU APPLY CARD
+    ========================================= */
+
+    .application-info {
+      position: relative;
+      overflow: hidden;
+      padding: 30px 25px;
+      border: 1px solid rgba(210, 165, 72, 0.22);
+      border-radius: 15px;
+      background:
+        linear-gradient(145deg, rgba(105, 20, 32, 0.16), transparent 55%),
+        linear-gradient(160deg, #17171c, #101014);
+      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.22);
+    }
+
+    .application-info::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 75px;
+      background: linear-gradient(#e2bd69, #a71931);
+      border-radius: 0 0 5px 0;
+    }
+
+    .application-info::after {
+      content: "RXP";
+      position: absolute;
+      right: -8px;
+      top: 30px;
+      color: rgba(255,255,255,0.025);
+      font-size: 76px;
+      font-weight: 900;
+      font-family: Orbitron, sans-serif;
+      pointer-events: none;
+    }
+
+    .application-info h3 {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 24px;
+      color: #fff;
+      font-size: 23px;
+      font-weight: 800;
+    }
+
+    .application-info h3::after {
+      content: "";
+      display: block;
+      width: 48px;
+      height: 3px;
+      margin-top: 12px;
+      border-radius: 5px;
+      background: linear-gradient(90deg, #c5263b, #d6ad58);
+    }
+
+    .application-info ul {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 17px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .application-info li {
+      position: relative;
+      padding-left: 29px;
+      color: #c3c3cc;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .application-info li::before {
+      content: "✓";
+      position: absolute;
+      top: 1px;
+      left: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 19px;
+      height: 19px;
+      border: 1px solid rgba(210, 165, 72, 0.35);
+      border-radius: 50%;
+      background: rgba(210, 165, 72, 0.09);
+      color: #e2bd69;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* IMPORTANT NOTE */
+
+    .application-note {
+      position: relative;
+      z-index: 1;
+      margin-top: 30px;
+      padding: 17px;
+      border: 1px solid rgba(205, 53, 66, 0.30);
+      border-radius: 10px;
+      background: rgba(151, 25, 42, 0.10);
+    }
+
+    .application-note strong {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 9px;
+      color: #e5bd69;
+      font-size: 13px;
+      letter-spacing: 0.6px;
+    }
+
+    .application-note strong::before {
+      content: "!";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 19px;
+      height: 19px;
+      border: 1px solid rgba(226, 189, 105, 0.5);
+      border-radius: 50%;
+      font-size: 12px;
+    }
+
+    .application-note p {
+      margin: 0;
+      color: #b7aeb0;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    /* =========================================
+       APPLICATION FORM CARD
+    ========================================= */
+
+    .application-form-container {
+      min-width: 0;
+      padding: 32px;
+      border: 1px solid rgba(210, 165, 72, 0.20);
+      border-radius: 16px;
+      background:
+        linear-gradient(145deg, rgba(130, 24, 39, 0.10), transparent 38%),
+        linear-gradient(155deg, #17171c, #101014);
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.30);
+    }
+
+    .application-form {
+      width: 100%;
+    }
+
+    .form-heading {
+      padding-bottom: 23px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid rgba(255,255,255,0.09);
+    }
+
+    .form-heading h3 {
+      margin: 0 0 8px;
+      color: #fff;
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .form-heading p {
+      margin: 0;
+      color: #9999a4;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* FORM GROUPS */
+
+    .application-form .form-group {
+      min-width: 0;
+      margin-bottom: 21px;
+    }
+
+    .application-form .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 17px;
+    }
+
+    .application-form .form-group > label:not(.checkbox-label) {
+      display: block;
+      margin-bottom: 9px;
+      color: #dedee4;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .application-form input:not([type="checkbox"]),
+    .application-form select,
+    .application-form textarea {
+      display: block;
+      width: 100%;
+      min-height: 49px;
+      padding: 13px 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      outline: none;
+      background: #0c0c10;
+      color: #f3f3f5;
+      font-family: inherit;
+      font-size: 13px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      box-sizing: border-box;
+    }
+
+    .application-form input::placeholder,
+    .application-form textarea::placeholder {
+      color: #666671;
+    }
+
+    .application-form select {
+      cursor: pointer;
+      color-scheme: dark;
+    }
+
+    .application-form textarea {
+      min-height: 115px;
+      resize: vertical;
+      line-height: 1.7;
+    }
+
+    .application-form input:not([type="checkbox"]):focus,
+    .application-form select:focus,
+    .application-form textarea:focus {
+      border-color: rgba(214, 173, 88, 0.75);
+      background: #111116;
+      box-shadow: 0 0 0 3px rgba(214, 173, 88, 0.09);
+    }
+
+    /* CHECKBOXES */
+
+    .application-form .form-group:has(.checkbox-label) {
+      margin-bottom: 14px;
+    }
+
+    .application-form .checkbox-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 13px 14px;
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 8px;
+      background: rgba(255,255,255,0.025);
+      color: #bdbdc7;
+      font-size: 12px;
+      line-height: 1.65;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .application-form .checkbox-label:hover {
+      border-color: rgba(214, 173, 88, 0.35);
+      background: rgba(214, 173, 88, 0.04);
+    }
+
+    .application-form .checkbox-label input[type="checkbox"] {
+      flex: 0 0 17px;
+      width: 17px;
+      height: 17px;
+      margin: 1px 0 0;
+      accent-color: #c5263b;
+      cursor: pointer;
+    }
+
+    /* SUBMIT BUTTON */
+
+    .application-form button[type="submit"] {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 54px;
+      margin-top: 23px;
+      padding: 14px 20px;
+      border: 1px solid #d6ad58;
+      border-radius: 8px;
+      background: linear-gradient(110deg, #9f192e, #c3273c);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(158, 25, 46, 0.22);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .application-form button[type="submit"]:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.12);
+      box-shadow: 0 12px 30px rgba(158, 25, 46, 0.32);
+    }
+
+    .application-form button[type="submit"]:active {
+      transform: translateY(0);
+    }
+
+    .application-form button[type="submit"]:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* FORM MESSAGE */
+
+    #applicationMessage {
+      margin-top: 16px;
+      line-height: 1.7;
+      font-size: 13px;
+    }
+
+    /* GOOGLE LOGIN REMINDER */
+
+    .form-login-note {
+      margin: 19px 0 0;
+      padding: 14px;
+      border: 1px solid rgba(210, 165, 72, 0.18);
+      border-radius: 8px;
+      background: rgba(210, 165, 72, 0.045);
+      color: #a9a9b3;
+      font-size: 12px;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .form-login-note a {
+      color: #e2bd69;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .form-login-note a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    /* =========================================
+       RESPONSIVE DESIGN
+    ========================================= */
+
+    @media (max-width: 900px) {
+      .application-wrapper {
+        grid-template-columns: 1fr;
+        max-width: 680px;
+      }
+
+      .application-info {
+        padding: 26px;
+      }
+
+      .application-info ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 18px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .page-hero {
+        padding: 72px 17px 65px;
+      }
+
+      .page-hero h1 {
+        font-size: 34px;
+        letter-spacing: -0.7px;
+      }
+
+      .page-hero p {
+        font-size: 13px;
+      }
+
+      body > main > .section {
+        padding: 55px 0 65px;
+      }
+
+      .section-heading {
+        margin-bottom: 30px;
+      }
+
+      .section-heading h2 {
+        font-size: 28px;
+      }
+
+      .section-heading p {
+        font-size: 12px;
+      }
+
+      .application-wrapper {
+        gap: 17px;
+      }
+
+      .application-info {
+        padding: 23px 19px;
+        border-radius: 12px;
+      }
+
+      .application-info h3 {
+        font-size: 21px;
+      }
+
+      .application-info ul {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .application-info li {
+        font-size: 12px;
+      }
+
+      .application-note {
+        margin-top: 23px;
+        padding: 14px;
+      }
+
+      .application-form-container {
+        padding: 22px 17px;
+        border-radius: 12px;
+      }
+
+      .form-heading {
+        padding-bottom: 18px;
+        margin-bottom: 21px;
+      }
+
+      .form-heading h3 {
+        font-size: 21px;
+      }
+
+      .form-heading p {
+        font-size: 12px;
+      }
+
+      .application-form .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .application-form .form-group {
+        margin-bottom: 18px;
+      }
+
+      .application-form input:not([type="checkbox"]),
+      .application-form select,
+      .application-form textarea {
+        min-height: 47px;
+        font-size: 12px;
+      }
+
+      .application-form textarea {
+        min-height: 105px;
+      }
+
+      .application-form .checkbox-label {
+        padding: 12px;
+        font-size: 11px;
+      }
+
+      .application-form button[type="submit"] {
+        min-height: 51px;
+        font-size: 12px;
+      }
+
+      .form-login-note {
+        font-size: 11px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .application-form *,
+      .application-info *,
+      .page-hero * {
+        transition: none !important;
       }
     }
   </style>
