@@ -4,14 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090909">
-
   <title>Royal X Prime | Official Website</title>
-
-  <meta name="description" content="Royal X Prime — an independent Free Fire gaming identity created by Md. Sayadat Hossain Shafi.">
+  <meta name="description" content="Royal X Prime — Free Fire gaming identity, players, squads, tournaments and team applications.">
   <meta name="author" content="Md. Sayadat Hossain Shafi">
 
   <link rel="stylesheet" href="style.css">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -20,36 +17,26 @@
 <body class="rxp-home">
 
   <!-- HEADER -->
-  <header class="rxp-header">
-    <div class="rxp-container rxp-nav-wrap">
+  <header class="rxp-header header">
+    <div class="rxp-container container rxp-nav-wrap nav-container">
 
-      <a href="index.html" class="rxp-brand" aria-label="Royal X Prime Home">
-        <span class="rxp-brand-mark">
+      <a href="index.html" class="rxp-brand logo" aria-label="Royal X Prime Home">
+        <span class="rxp-brand-mark logo-icon">
           <span>R</span><span>X</span><span>P</span>
         </span>
-
-        <span class="rxp-brand-name">
-          ROYAL X
-          <strong>PRIME</strong>
-        </span>
+        <span class="rxp-brand-name logo-text">ROYAL X <strong>PRIME</strong></span>
       </a>
 
-      <button
-        class="rxp-menu-toggle"
-        id="menuToggle"
-        type="button"
-        aria-label="Open navigation menu"
-        aria-expanded="false"
-        aria-controls="navMenu"
-      >
-        <span></span>
-        <span></span>
-        <span></span>
+      <button class="rxp-menu-toggle menu-toggle" id="menuToggle"
+        type="button" aria-label="Open navigation menu"
+        aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
       </button>
 
       <div class="rxp-menu-backdrop" id="menuBackdrop"></div>
 
-      <nav class="rxp-nav-menu" id="navMenu" aria-label="Main navigation">
+      <nav class="rxp-nav-menu nav-menu" id="navMenu" aria-label="Main navigation">
+
         <div class="rxp-mobile-menu-head">
           <span class="rxp-mobile-brand">RXP <strong>MENU</strong></span>
           <button type="button" id="menuClose" aria-label="Close menu">×</button>
@@ -58,57 +45,59 @@
         <a href="#home" class="rxp-nav-link active">Home</a>
         <a href="#about" class="rxp-nav-link">About</a>
         <a href="#creator" class="rxp-nav-link">Creator</a>
+        <a href="players.html" class="rxp-nav-link">Our Players</a>
+        <a href="squads.html" class="rxp-nav-link">Squads</a>
+        <a href="tournaments.html" class="rxp-nav-link">Tournaments</a>
+        <a href="notices.html" class="rxp-nav-link">Notices</a>
+        <a href="apply.html" class="rxp-nav-link">Apply Now</a>
+        <a href="login.html" class="rxp-nav-link">Player Login</a>
 
-        <a href="admin.html" class="rxp-admin-link">
-          <span class="rxp-admin-icon">✦</span>
-          Admin Panel
+        <a href="admin.html" class="rxp-admin-link admin-nav-link">
+          <span class="rxp-admin-icon">✦</span> Admin Panel
         </a>
-      </nav>
 
+      </nav>
     </div>
   </header>
 
-
   <main>
 
-    <!-- HERO -->
-    <section class="rxp-hero" id="home">
+    <!-- HERO SECTION -->
+    <section class="rxp-hero hero" id="home">
+
       <div class="rxp-hero-glow rxp-glow-one"></div>
       <div class="rxp-hero-glow rxp-glow-two"></div>
       <div class="rxp-hero-grid"></div>
 
-      <div class="rxp-container rxp-hero-layout">
+      <div class="rxp-container container rxp-hero-layout">
 
-        <div class="rxp-hero-content">
-          <div class="rxp-eyebrow">
+        <div class="rxp-hero-content hero-content">
+
+          <div class="rxp-eyebrow hero-tag">
             <span class="rxp-eyebrow-line"></span>
             INDEPENDENT GAMING IDENTITY
           </div>
 
-          <h1>
-            ROYAL X
-            <span>PRIME</span>
-          </h1>
+          <h1>ROYAL X <span>PRIME</span></h1>
 
           <p class="rxp-hero-subtitle">
-            PLAY TO WIN.
-            <strong>FIGHT TO DOMINATE.</strong>
+            PLAY TO WIN. <strong>FIGHT TO DOMINATE.</strong>
           </p>
 
-          <p class="rxp-hero-description">
+          <p class="rxp-hero-description hero-description">
             Welcome to Royal X Prime — a gaming identity built around
             passion, creativity, teamwork and the competitive spirit
-            of Free Fire.
+            of Free Fire. Explore our players, squads, tournaments
+            and team activities.
           </p>
 
-          <div class="rxp-hero-actions">
-            <a href="#creator" class="rxp-button rxp-button-primary">
-              EXPLORE MY PROFILE
-              <span>↗</span>
+          <div class="rxp-hero-actions hero-buttons">
+            <a href="apply.html" class="rxp-button rxp-button-primary btn btn-primary">
+              JOIN OUR TEAM <span>↗</span>
             </a>
 
-            <a href="#about" class="rxp-button rxp-button-outline">
-              DISCOVER RXP
+            <a href="players.html" class="rxp-button rxp-button-outline btn btn-secondary">
+              EXPLORE PLAYERS
             </a>
           </div>
 
@@ -116,14 +105,16 @@
             <span class="rxp-caption-dot"></span>
             BUILT WITH PASSION. POWERED BY IDENTITY.
           </div>
+
         </div>
 
-        <!-- ABSTRACT RXP EMBLEM: NO PERSONAL PHOTO -->
         <div class="rxp-hero-art" aria-label="Royal X Prime abstract emblem">
+
           <div class="rxp-art-orbit rxp-orbit-one"></div>
           <div class="rxp-art-orbit rxp-orbit-two"></div>
 
           <div class="rxp-art-card">
+
             <div class="rxp-art-topline">
               <span>EST. RXP</span>
               <span>OFFICIAL IDENTITY</span>
@@ -131,8 +122,7 @@
 
             <div class="rxp-emblem">
               <div class="rxp-emblem-shape">
-                <span>R</span>
-                <span>X</span>
+                <span>R</span><span>X</span>
               </div>
               <div class="rxp-emblem-star">✦</div>
             </div>
@@ -146,10 +136,12 @@
               <span>RXP</span>
               <span>PLAY WITH PURPOSE</span>
             </div>
+
           </div>
 
           <span class="rxp-art-decoration rxp-art-deco-one">01</span>
           <span class="rxp-art-decoration rxp-art-deco-two">RXP</span>
+
         </div>
 
       </div>
@@ -159,52 +151,55 @@
         <span class="rxp-hero-bottom-line"></span>
         <span>OFFICIAL WEBSITE</span>
       </div>
+
     </section>
 
+    <!-- IDENTITY STRIP -->
+    <section class="rxp-identity-strip stats-section">
 
-    <!-- BRAND IDENTITY -->
-    <section class="rxp-identity-strip">
-      <div class="rxp-container rxp-identity-inner">
-        <div class="rxp-identity-item">
-          <span class="rxp-identity-label">BRAND</span>
-          <strong>ROYAL X PRIME</strong>
+      <div class="rxp-container container rxp-identity-inner stats-grid">
+
+        <div class="rxp-identity-item stat-card">
+          <span class="rxp-identity-label">DIVISIONS</span>
+          <strong>04 SQUADS</strong>
         </div>
 
         <div class="rxp-identity-divider"></div>
 
-        <div class="rxp-identity-item">
+        <div class="rxp-identity-item stat-card">
           <span class="rxp-identity-label">SHORT NAME</span>
           <strong>RXP</strong>
         </div>
 
         <div class="rxp-identity-divider"></div>
 
-        <div class="rxp-identity-item">
+        <div class="rxp-identity-item stat-card">
           <span class="rxp-identity-label">GAME</span>
           <strong>FREE FIRE</strong>
         </div>
 
         <div class="rxp-identity-divider"></div>
 
-        <div class="rxp-identity-item">
-          <span class="rxp-identity-label">MOTTO</span>
+        <div class="rxp-identity-item stat-card">
+          <span class="rxp-identity-label">OUR MOTTO</span>
           <strong>PLAY TO WIN</strong>
         </div>
+
       </div>
     </section>
 
+    <!-- ABOUT SECTION -->
+    <section class="rxp-section rxp-about section about-section" id="about">
 
-    <!-- ABOUT -->
-    <section class="rxp-section rxp-about" id="about">
-      <div class="rxp-container">
+      <div class="rxp-container container">
 
-        <div class="rxp-section-heading">
+        <div class="rxp-section-heading section-heading">
           <span class="rxp-section-kicker">THE IDENTITY</span>
           <h2>MORE THAN A <strong>NAME.</strong></h2>
           <p>A name, a vision and a passion for gaming.</p>
         </div>
 
-        <div class="rxp-about-layout">
+        <div class="rxp-about-layout about-content">
 
           <div class="rxp-about-symbol">
             <div class="rxp-about-symbol-inner">
@@ -215,9 +210,13 @@
           </div>
 
           <div class="rxp-about-copy">
+
             <span class="rxp-mini-label">WHO WE ARE</span>
 
-            <h3>WELCOME TO<br><strong>ROYAL X PRIME</strong></h3>
+            <h3>
+              WELCOME TO<br>
+              <strong>ROYAL X PRIME</strong>
+            </h3>
 
             <p>
               Royal X Prime is an independent Free Fire gaming identity.
@@ -227,25 +226,192 @@
 
             <p>
               This website is the official digital space for the RXP
-              identity, its creator and its gaming profile.
+              identity, its players, squads, tournaments and creator.
             </p>
 
             <div class="rxp-about-signature">
               <span class="rxp-signature-line"></span>
               <span>ONE IDENTITY. ONE VISION.</span>
             </div>
+
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SQUADS SECTION -->
+    <section class="rxp-section section squads-section" id="squads">
+
+      <div class="rxp-container container">
+
+        <div class="rxp-section-heading section-heading">
+          <span class="rxp-section-kicker">OUR DIVISIONS</span>
+          <h2>FOUR SQUADS. <strong>ONE GOAL.</strong></h2>
+          <p>Choose your division and represent Royal X Prime.</p>
+        </div>
+
+        <div class="rxp-feature-grid squad-grid">
+
+          <a class="rxp-feature-card squad-card" href="squads.html">
+            <span class="rxp-feature-number squad-number">01</span>
+            <h3>Squad 01</h3>
+            <p>Royal X Prime Division</p>
+          </a>
+
+          <a class="rxp-feature-card squad-card" href="squads.html">
+            <span class="rxp-feature-number squad-number">02</span>
+            <h3>Squad 02</h3>
+            <p>Royal X Prime Division</p>
+          </a>
+
+          <a class="rxp-feature-card squad-card" href="squads.html">
+            <span class="rxp-feature-number squad-number">03</span>
+            <h3>Squad 03</h3>
+            <p>Royal X Prime Division</p>
+          </a>
+
+          <a class="rxp-feature-card squad-card" href="squads.html">
+            <span class="rxp-feature-number squad-number">04</span>
+            <h3>Squad 04</h3>
+            <p>Royal X Prime Division</p>
+          </a>
+
+        </div>
+
+        <div class="rxp-section-action section-action">
+          <a href="squads.html" class="rxp-button rxp-button-outline btn btn-secondary">
+            VIEW ALL SQUADS ↗
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PLAYERS SECTION -->
+    <section class="rxp-section section players-section" id="players">
+
+      <div class="rxp-container container">
+
+        <div class="rxp-section-heading section-heading">
+          <span class="rxp-section-kicker">MEET THE TEAM</span>
+          <h2>OUR <strong>PLAYERS.</strong></h2>
+          <p>Meet the players representing Royal X Prime.</p>
+        </div>
+
+        <div class="rxp-dynamic-grid player-grid" id="playerGrid">
+          <div class="empty-state">
+            <p>Players will appear here after admin approval.</p>
+          </div>
+        </div>
+
+        <div class="rxp-section-action section-action">
+          <a href="players.html" class="rxp-button rxp-button-primary btn btn-primary">
+            VIEW ALL PLAYERS ↗
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PLAYER ROLES -->
+    <section class="rxp-section section roles-section" id="roles">
+
+      <div class="rxp-container container">
+
+        <div class="rxp-section-heading section-heading">
+          <span class="rxp-section-kicker">TEAM POSITIONS</span>
+          <h2>PLAYER <strong>ROLES.</strong></h2>
+          <p>Every role contributes to the squad.</p>
+        </div>
+
+        <div class="rxp-feature-grid roles-grid">
+
+          <article class="rxp-feature-card role-card">
+            <span class="rxp-role-index">ROLE 01</span>
+            <h3>SUPPORTER</h3>
+            <p>Supports teammates and helps the squad work together.</p>
+          </article>
+
+          <article class="rxp-feature-card role-card">
+            <span class="rxp-role-index">ROLE 02</span>
+            <h3>BOMBER</h3>
+            <p>Contributes tactical utility and coordinated team play.</p>
+          </article>
+
+          <article class="rxp-feature-card role-card">
+            <span class="rxp-role-index">ROLE 03</span>
+            <h3>SNIPER</h3>
+            <p>Provides long-range support and team awareness.</p>
+          </article>
+
+          <article class="rxp-feature-card role-card">
+            <span class="rxp-role-index">ROLE 04</span>
+            <h3>RUSHER</h3>
+            <p>Leads coordinated pushes with the squad.</p>
+          </article>
 
         </div>
       </div>
     </section>
 
+    <!-- TOURNAMENT SECTION -->
+    <section class="rxp-section section tournament-section" id="tournaments">
 
-    <!-- CREATOR PROFILE -->
-    <section class="rxp-section rxp-creator" id="creator">
-      <div class="rxp-container">
+      <div class="rxp-container container">
 
-        <div class="rxp-section-heading">
+        <div class="rxp-section-heading section-heading">
+          <span class="rxp-section-kicker">COMPETE WITH US</span>
+          <h2>RXP <strong>TOURNAMENTS.</strong></h2>
+          <p>Check upcoming tournaments and registration updates.</p>
+        </div>
+
+        <div class="rxp-dynamic-list tournament-list" id="tournamentList">
+          <div class="empty-state">
+            <p>No tournament announcements available right now.</p>
+          </div>
+        </div>
+
+        <div class="rxp-section-action section-action">
+          <a href="tournaments.html" class="rxp-button rxp-button-primary btn btn-primary">
+            EXPLORE TOURNAMENTS ↗
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- NOTICES SECTION -->
+    <section class="rxp-section section notices-section" id="notices">
+
+      <div class="rxp-container container">
+
+        <div class="rxp-section-heading section-heading">
+          <span class="rxp-section-kicker">LATEST UPDATES</span>
+          <h2>TEAM <strong>NOTICES.</strong></h2>
+          <p>Important announcements and the latest RXP updates.</p>
+        </div>
+
+        <div class="rxp-dynamic-list notice-list" id="noticeList">
+          <div class="empty-state">
+            <p>No notices available right now.</p>
+          </div>
+        </div>
+
+        <div class="rxp-section-action section-action">
+          <a href="notices.html" class="rxp-button rxp-button-outline btn btn-secondary">
+            VIEW ALL NOTICES ↗
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CREATOR SECTION -->
+    <section class="rxp-section rxp-creator section" id="creator">
+
+      <div class="rxp-container container">
+
+        <div class="rxp-section-heading section-heading">
           <span class="rxp-section-kicker">BEHIND THE WEBSITE</span>
           <h2>MEET THE <strong>CREATOR.</strong></h2>
           <p>The person behind the Royal X Prime website.</p>
@@ -254,21 +420,21 @@
         <div class="rxp-creator-card">
 
           <div class="rxp-creator-visual">
+
             <div class="rxp-creator-visual-top">
               <span>CREATOR IDENTITY</span>
-              <span class="rxp-creator-status">
-                <i></i> RXP
-              </span>
+              <span class="rxp-creator-status"><i></i> RXP</span>
             </div>
 
-            <!-- Decorative graphic instead of a personal photograph -->
             <div class="rxp-creator-emblem">
               <div class="rxp-creator-emblem-ring"></div>
+
               <div class="rxp-creator-emblem-inner">
                 <span class="rxp-creator-emblem-r">R</span>
                 <span class="rxp-creator-emblem-x">X</span>
                 <span class="rxp-creator-emblem-p">P</span>
               </div>
+
               <span class="rxp-creator-emblem-star">✦</span>
             </div>
 
@@ -276,17 +442,19 @@
               <strong>THE MIND BEHIND RXP</strong>
               <span>DESIGN · BUILD · CREATE</span>
             </div>
+
           </div>
 
-
           <div class="rxp-creator-info">
+
             <span class="rxp-mini-label">WEBSITE CREATOR</span>
 
-            <h3>MD. SAYADAT<br><strong>HOSSAIN SHAFI</strong></h3>
+            <h3>
+              MD. SAYADAT<br>
+              <strong>HOSSAIN SHAFI</strong>
+            </h3>
 
-            <p class="rxp-creator-role">
-              Founder & Website Creator
-            </p>
+            <p class="rxp-creator-role">Founder &amp; Website Creator</p>
 
             <p class="rxp-creator-description">
               I created this website to give Royal X Prime its own
@@ -309,13 +477,7 @@
             <div class="rxp-profile-field rxp-uid-field">
               <span>PLAYER UID</span>
               <strong id="freeFireUid">11058084692</strong>
-
-              <button
-                type="button"
-                class="rxp-copy-button"
-                id="copyUidButton"
-                aria-label="Copy Free Fire UID"
-              >
+              <button type="button" class="rxp-copy-button" id="copyUidButton">
                 COPY
               </button>
             </div>
@@ -327,39 +489,58 @@
 
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- JOIN SECTION -->
+    <section class="rxp-join-section join-section" id="join">
+
+      <div class="rxp-container container rxp-join-inner">
+
+        <span class="rxp-section-kicker">YOUR JOURNEY STARTS HERE</span>
+
+        <h2>READY TO JOIN <strong>RXP?</strong></h2>
+
+        <p>
+          Apply to become a part of Royal X Prime.
+          Your profile will be shown publicly after admin approval.
+        </p>
+
+        <a href="apply.html" class="rxp-button rxp-button-primary btn btn-primary">
+          APPLY NOW ↗
+        </a>
 
       </div>
     </section>
 
-
     <!-- CREATOR CREDIT -->
     <section class="rxp-credit-section">
-      <div class="rxp-container rxp-credit-inner">
+
+      <div class="rxp-container container rxp-credit-inner">
+
         <div>
-          <span class="rxp-section-kicker">DESIGNED & DEVELOPED BY</span>
+          <span class="rxp-section-kicker">DESIGNED &amp; DEVELOPED BY</span>
           <h2>MD. SAYADAT HOSSAIN SHAFI</h2>
           <p>Creator of the Royal X Prime official website.</p>
         </div>
 
         <div class="rxp-credit-mark">RXP<span>®</span></div>
+
       </div>
     </section>
 
   </main>
 
-
   <!-- FOOTER -->
-  <footer class="rxp-footer">
-    <div class="rxp-container">
+  <footer class="rxp-footer footer">
+
+    <div class="rxp-container container">
 
       <div class="rxp-footer-main">
 
         <a href="#home" class="rxp-footer-brand">
           <span class="rxp-footer-mark">RXP</span>
-          <span>
-            ROYAL X
-            <strong>PRIME</strong>
-          </span>
+          <span>ROYAL X <strong>PRIME</strong></span>
         </a>
 
         <p class="rxp-footer-motto">
@@ -370,27 +551,26 @@
           <a href="#home">Home</a>
           <a href="#about">About</a>
           <a href="#creator">Creator</a>
-          <a href="admin.html">Admin Panel</a>
+          <a href="players.html">Players</a>
+          <a href="squads.html">Squads</a>
+          <a href="tournaments.html">Tournaments</a>
+          <a href="notices.html">Notices</a>
+          <a href="apply.html">Apply Now</a>
+          <a href="login.html">Player Login</a>
+          <a href="admin.html" class="admin-nav-link">Admin Panel</a>
         </div>
 
       </div>
 
       <div class="rxp-footer-bottom">
-        <p>
-          © <span id="currentYear">2026</span> Royal X Prime.
-          All Rights Reserved.
-        </p>
-
-        <p>
-          Created by <strong>Md. Sayadat Hossain Shafi</strong>
-        </p>
+        <p>© <span id="currentYear">2026</span> Royal X Prime. All Rights Reserved.</p>
+        <p>Created by <strong>Md. Sayadat Hossain Shafi</strong></p>
       </div>
 
     </div>
   </footer>
 
-
-  <!-- PAGE INTERACTIONS -->
+  <!-- MENU, UID COPY AND YEAR -->
   <script>
     const menuToggle = document.getElementById("menuToggle");
     const navMenu = document.getElementById("navMenu");
@@ -398,24 +578,30 @@
     const menuBackdrop = document.getElementById("menuBackdrop");
 
     function openRXPMenu() {
+      if (!navMenu || !menuBackdrop || !menuToggle) return;
+
       navMenu.classList.add("active");
       menuBackdrop.classList.add("active");
       menuToggle.classList.add("active");
+
       menuToggle.setAttribute("aria-expanded", "true");
       document.body.classList.add("rxp-menu-open");
     }
 
     function closeRXPMenu() {
+      if (!navMenu || !menuBackdrop || !menuToggle) return;
+
       navMenu.classList.remove("active");
       menuBackdrop.classList.remove("active");
       menuToggle.classList.remove("active");
+
       menuToggle.setAttribute("aria-expanded", "false");
       document.body.classList.remove("rxp-menu-open");
     }
 
-    if (menuToggle && navMenu) {
+    if (menuToggle) {
       menuToggle.addEventListener("click", function () {
-        if (navMenu.classList.contains("active")) {
+        if (navMenu && navMenu.classList.contains("active")) {
           closeRXPMenu();
         } else {
           openRXPMenu();
@@ -431,17 +617,16 @@
       menuBackdrop.addEventListener("click", closeRXPMenu);
     }
 
-    document.querySelectorAll(".rxp-nav-menu a").forEach(function (link) {
+    document.querySelectorAll(".rxp-nav-menu a").forEach(link => {
       link.addEventListener("click", closeRXPMenu);
     });
 
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") {
-        closeRXPMenu();
-      }
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeRXPMenu();
     });
 
     const yearElement = document.getElementById("currentYear");
+
     if (yearElement) {
       yearElement.textContent = new Date().getFullYear();
     }
@@ -451,22 +636,27 @@
 
     if (copyUidButton && uidElement) {
       copyUidButton.addEventListener("click", async function () {
+
         const uid = uidElement.textContent.trim();
 
         try {
           await navigator.clipboard.writeText(uid);
+
           copyUidButton.textContent = "COPIED";
-          setTimeout(function () {
+
+          setTimeout(() => {
             copyUidButton.textContent = "COPY";
           }, 1600);
+
         } catch (error) {
           copyUidButton.textContent = "SELECT UID";
         }
+
       });
     }
   </script>
 
-  <!-- FIREBASE / APP -->
+  <!-- FIREBASE APP -->
   <script type="module" src="app.js"></script>
 
 </body>
