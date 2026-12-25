@@ -2,7 +2,7 @@
    ROYAL X PRIME (RXP)
    Main JavaScript Application
    File: app.js
-   Updated: Admin visibility fix
+   Updated: Admin Settings Save Fix
 ===================================================== */
 
 import {
@@ -1494,19 +1494,155 @@ async function deleteNotice(id) {
    ADMIN SETTINGS
 ===================================================== */
 
+const SETTINGS_REF = () => doc(db, "settings", "general");
+
 async function loadAdminSettings() {
   adminCheck();
 
-  setText("settingsAdminEmail", currentUser.email);
-  setText("adminDisplayName", currentUser.displayName || "Admin");
-
-  if ($("websiteName")) {
-    $("websiteName").value = "Royal X Prime";
+  const emailInput = $("settingsAdminEmail");
+  if (emailInput) {
+    emailInput.value = currentUser.email || "";
   }
 
-  if ($("teamShortName")) {
-    $("teamShortName").value = "RXP";
+  try {
+    const settingsSnap = await getDoc(SETTINGS_REF());
+
+    const settings = settingsSnap.exists()
+      ? settingsSnap.data()
+      : {};
+
+    if ($("adminDisplayName")) {
+      $("adminDisplayName").value =
+        settings.adminDisplayName || currentUser.displayName || "Admin";
+    }
+
+    if ($("websiteName")) {
+      $("websiteName").value =
+        settings.websiteName || "Royal X Prime";
+    }
+
+    if ($("teamShortName")) {
+      $("teamShortName").value =
+        settings.teamShortName || "RXP";
+    }
+
+    if ($("websiteDescription")) {
+      $("websiteDescription").value =
+        settings.websiteDescription ||
+        "Official website of Royal X Prime esports team.";
+    }
+
+    if ($("defaultTournamentMode")) {
+      $("defaultTournamentMode").value =
+        settings.defaultTournamentMode || "squad";
+    }
+
+    if ($("defaultRegistrationStatus")) {
+      $("defaultRegistrationStatus").value =
+        settings.defaultRegistrationStatus || "closed";
+    }
+
+    if ($("showPublicNotices")) {
+      $("showPublicNotices").checked =
+        settings.showPublicNotices ?? true;
+    }
+
+    if ($("showTournamentSection")) {
+      $("showTournamentSection").checked =
+        settings.showTournamentSection ?? true;
+    }
+
+    if ($("showPlayerProfiles")) {
+      $("showPlayerProfiles").checked =
+        settings.showPlayerProfiles ?? true;
+    }
+
+  } catch (error) {
+    showError(error);
   }
+}
+
+/* SAVE ADMIN PROFILE */
+
+async function saveAdminProfile() {
+  adminCheck();
+
+  const adminDisplayName = $("adminDisplayName")?.value.trim();
+
+  if (!adminDisplayName) {
+    alert("Admin Display Name লিখতে হবে।");
+    return;
+  }
+
+  await setDoc(SETTINGS_REF(), {
+    adminDisplayName,
+    updatedAt: serverTimestamp(),
+    updatedBy: currentUser.uid
+  }, { merge: true });
+
+  alert("Admin Profile সংরক্ষণ হয়েছে।");
+}
+
+/* SAVE WEBSITE SETTINGS */
+
+async function saveWebsiteSettings() {
+  adminCheck();
+
+  const websiteName = $("websiteName")?.value.trim();
+  const teamShortName = $("teamShortName")?.value.trim();
+  const websiteDescription = $("websiteDescription")?.value.trim();
+
+  if (!websiteName || !teamShortName) {
+    alert("Website Name এবং Team Short Name পূরণ করো।");
+    return;
+  }
+
+  await setDoc(SETTINGS_REF(), {
+    websiteName,
+    teamShortName,
+    websiteDescription,
+    updatedAt: serverTimestamp(),
+    updatedBy: currentUser.uid
+  }, { merge: true });
+
+  alert("Website Settings সংরক্ষণ হয়েছে।");
+}
+
+/* SAVE TOURNAMENT DEFAULTS */
+
+async function saveTournamentDefaults() {
+  adminCheck();
+
+  const defaultTournamentMode =
+    $("defaultTournamentMode")?.value || "squad";
+
+  const defaultRegistrationStatus =
+    $("defaultRegistrationStatus")?.value || "closed";
+
+  await setDoc(SETTINGS_REF(), {
+    defaultTournamentMode,
+    defaultRegistrationStatus,
+    updatedAt: serverTimestamp(),
+    updatedBy: currentUser.uid
+  }, { merge: true });
+
+  alert("Tournament Defaults সংরক্ষণ হয়েছে।");
+}
+
+/* SAVE WEBSITE PREFERENCES */
+
+async function savePreferences() {
+  adminCheck();
+
+  await setDoc(SETTINGS_REF(), {
+    showPublicNotices: $("showPublicNotices")?.checked ?? true,
+    showTournamentSection: $("showTournamentSection")?.checked ?? true,
+    showPlayerProfiles: $("showPlayerProfiles")?.checked ?? true,
+    updatedAt: serverTimestamp(),
+    updatedBy: currentUser.uid
+  }, { merge: true });
+
+  alert("Website Preferences সংরক্ষণ হয়েছে।");
 }
 
 /* =====================================================
@@ -1544,6 +1680,24 @@ document.addEventListener("click", async (event) => {
 
     if (target.dataset.deleteNotice) {
       await deleteNotice(target.dataset.deleteNotice);
+    }
+
+    // ADMIN SETTINGS SAVE BUTTONS
+
+    if (target.id === "saveAdminProfile") {
+      await saveAdminProfile();
+    }
+
+    if (target.id === "saveWebsiteSettings") {
+      await saveWebsiteSettings();
+    }
+
+    if (target.id === "saveTournamentDefaults") {
+      await saveTournamentDefaults();
+    }
+
+    if (target.id === "savePreferences") {
+      await savePreferences();
     }
 
     if (target.id === "createTournamentBtn") {
