@@ -6,14 +6,130 @@
   <meta name="theme-color" content="#0b0b0f">
   <title>Apply Now | Royal X Prime</title>
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* NAVIGATION */
+    .header .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      position: relative;
+    }
+
+    .header .nav-menu {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 8px 15px;
+    }
+
+    .header .nav-menu a {
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .header .menu-toggle {
+      display: none;
+      cursor: pointer;
+    }
+
+    /* GOLD ADMIN PANEL */
+    .header .nav-menu a.admin-nav-link,
+    .footer-links a.admin-nav-link {
+      color: #f2c14e !important;
+      font-weight: 700;
+      border: 1px solid rgba(242, 193, 78, 0.55);
+      border-radius: 6px;
+      padding: 9px 13px;
+      background: rgba(242, 193, 78, 0.08);
+      transition: 0.25s ease;
+    }
+
+    .header .nav-menu a.admin-nav-link:hover,
+    .footer-links a.admin-nav-link:hover {
+      color: #090909 !important;
+      background: #f2c14e;
+      border-color: #f2c14e;
+    }
+
+    /* MOBILE NAVIGATION */
+    @media (max-width: 900px) {
+      .header .nav-container {
+        flex-wrap: wrap;
+      }
+
+      .header .menu-toggle {
+        display: block;
+        background: transparent;
+        border: 1px solid rgba(255,255,255,0.2);
+        color: #fff;
+        font-size: 25px;
+        padding: 5px 12px;
+        border-radius: 6px;
+      }
+
+      .header .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 999;
+        background: #0b0b0f;
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 8px;
+        padding: 15px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        max-height: 75vh;
+        overflow-y: auto;
+      }
+
+      .header .nav-menu.active {
+        display: flex;
+      }
+
+      .header .nav-menu a {
+        display: block;
+        padding: 12px 10px;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+      }
+
+      .header .nav-menu a.admin-nav-link {
+        text-align: center;
+        margin-top: 10px;
+      }
+    }
+
+    @media (min-width: 901px) {
+      .header .nav-menu {
+        display: flex !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
   <header class="header">
     <div class="container nav-container">
-      <a href="index.html" class="logo">ROYAL <span>X</span> PRIME</a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">RX</span>
+        <span class="logo-text">ROYAL X <strong>PRIME</strong></span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="navMenu"
+        type="button"
+      >
         ☰
       </button>
 
@@ -25,8 +141,9 @@
         <a href="notices.html">Notices</a>
         <a href="apply.html" class="active">Apply Now</a>
         <a href="login.html">Player Login</a>
-        <a href="admin.html" class="admin-nav-link">Admin Panel</a>
+        <a href="admin.html" class="rxp-admin-link admin-nav-link">✦ Admin Panel</a>
       </nav>
+
     </div>
   </header>
 
@@ -53,6 +170,7 @@
 
           <div class="application-info">
             <h3>Before You Apply</h3>
+
             <ul>
               <li>Use your correct Free Fire nickname.</li>
               <li>Enter your correct Player UID.</li>
@@ -63,7 +181,10 @@
 
             <div class="application-note">
               <strong>Important:</strong>
-              <p>Submitting an application does not guarantee selection. Your profile will be published only after Admin approval.</p>
+              <p>
+                Submitting an application does not guarantee selection.
+                Your profile will be published only after Admin approval.
+              </p>
             </div>
           </div>
 
@@ -213,7 +334,11 @@
                 Submit Application
               </button>
 
-              <div id="applicationMessage" class="form-message" role="status"></div>
+              <div
+                id="applicationMessage"
+                class="form-message"
+                role="status"
+              ></div>
 
               <p class="form-login-note">
                 You must sign in with your Google Account before submitting.
@@ -231,25 +356,81 @@
   </main>
 
   <footer class="footer">
+
     <div class="container footer-content">
+
       <div>
-        <a href="index.html" class="logo">ROYAL <span>X</span> PRIME</a>
+        <a href="index.html" class="logo">
+          <span class="logo-icon">RX</span>
+          <span class="logo-text">ROYAL X <strong>PRIME</strong></span>
+        </a>
         <p>Play Together. Rise Together.</p>
       </div>
 
       <div class="footer-links">
+        <a href="index.html">Home</a>
         <a href="players.html">Players</a>
+        <a href="squads.html">Squads</a>
         <a href="tournaments.html">Tournaments</a>
         <a href="notices.html">Notices</a>
-        <a href="admin.html">Admin Panel</a>
+        <a href="apply.html">Apply Now</a>
+        <a href="login.html">Player Login</a>
+        <a href="admin.html" class="admin-nav-link">✦ Admin Panel</a>
       </div>
+
     </div>
 
     <div class="container footer-bottom">
       <p>© 2026 Royal X Prime. All rights reserved.</p>
     </div>
+
   </footer>
 
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navMenu");
+
+    if (menuToggle && navMenu) {
+      menuToggle.addEventListener("click", function () {
+        const isOpen = navMenu.classList.toggle("active");
+
+        menuToggle.setAttribute("aria-expanded", isOpen);
+        menuToggle.setAttribute(
+          "aria-label",
+          isOpen ? "Close menu" : "Open menu"
+        );
+        menuToggle.textContent = isOpen ? "✕" : "☰";
+      });
+
+      navMenu.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          navMenu.classList.remove("active");
+          menuToggle.setAttribute("aria-expanded", "false");
+          menuToggle.setAttribute("aria-label", "Open menu");
+          menuToggle.textContent = "☰";
+        });
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          navMenu.classList.remove("active");
+          menuToggle.setAttribute("aria-expanded", "false");
+          menuToggle.setAttribute("aria-label", "Open menu");
+          menuToggle.textContent = "☰";
+        }
+      });
+
+      window.addEventListener("resize", function () {
+        if (window.innerWidth > 900) {
+          navMenu.classList.remove("active");
+          menuToggle.setAttribute("aria-expanded", "false");
+          menuToggle.textContent = "☰";
+        }
+      });
+    }
+  </script>
+
   <script type="module" src="app.js"></script>
+
 </body>
 </html>
