@@ -69,24 +69,18 @@ function setText(id, value) {
 }
 
 /* =====================================================
-   FIXED SHOW / HIDE FUNCTIONS
+   SHOW / HIDE FUNCTIONS
 ===================================================== */
 
 function showElement(id) {
   const element = $(id);
   if (!element) return;
 
-  // Remove HTML hidden attribute
   element.hidden = false;
   element.removeAttribute("hidden");
-
-  // Remove previous inline display:none
   element.style.removeProperty("display");
 
-  // Check actual CSS visibility
   if (window.getComputedStyle(element).display === "none") {
-
-    // Admin layout uses grid; other elements use block
     if (id === "adminLayout") {
       element.style.setProperty("display", "grid", "important");
     } else {
@@ -109,7 +103,9 @@ function formatDate(value) {
     ? value.toDate()
     : new Date(value);
 
-  if (Number.isNaN(date.getTime())) return "তারিখ নির্ধারিত হয়নি";
+  if (Number.isNaN(date.getTime())) {
+    return "তারিখ নির্ধারিত হয়নি";
+  }
 
   return date.toLocaleDateString("bn-BD", {
     day: "numeric",
@@ -182,18 +178,6 @@ document.addEventListener("click", (event) => {
     logout();
   }
 });
-
-/* =====================================================
-   PUBLIC NAVIGATION
-===================================================== */
-
-function removePublicAdminLinks() {
-  if (isAdminPage()) return;
-
-  document.querySelectorAll('a[href="admin.html"]').forEach((link) => {
-    link.remove();
-  });
-}
 
 /* =====================================================
    AUTH STATE
@@ -1623,7 +1607,8 @@ async function loadAdminPage() {
 ===================================================== */
 
 async function initializeWebsite() {
-  removePublicAdminLinks();
+
+  // Admin links are no longer removed from public pages.
 
   // Public pages
   if (page === "index.html" || page === "") {
