@@ -13,24 +13,755 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================
+       RXP PLAYER PROFILE - PAGE ONLY DESIGN
+    ========================================= */
+
+    body.rxp-profile {
+      margin: 0;
+      background: #090909;
+      color: #f5f5f5;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .rxp-profile * {
+      box-sizing: border-box;
+    }
+
+    .rxp-profile a {
+      text-decoration: none;
+    }
+
+    /* HEADER */
+
+    .rp-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(9, 9, 9, 0.97);
+      border-bottom: 1px solid rgba(255, 40, 40, 0.25);
+      backdrop-filter: blur(14px);
+    }
+
+    .rp-nav-container {
+      max-width: 1250px;
+      min-height: 76px;
+      margin: auto;
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .rp-logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+
+    .rp-logo-icon {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border: 2px solid #e32636;
+      border-radius: 9px;
+      color: #ff303f;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 15px;
+      box-shadow: 0 0 14px rgba(227, 38, 54, 0.2);
+    }
+
+    .rp-logo-text {
+      color: #fff;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .rp-logo-text strong {
+      color: #e32636;
+    }
+
+    .rp-nav-menu {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 7px;
+    }
+
+    .rp-nav-menu a {
+      color: #c9c9c9;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 10px 11px;
+      border-radius: 6px;
+      transition: 0.25s;
+      white-space: nowrap;
+    }
+
+    .rp-nav-menu a:hover {
+      color: #fff;
+      background: rgba(227, 38, 54, 0.12);
+    }
+
+    .rp-nav-menu .rp-admin-link {
+      margin-left: 7px;
+      padding: 10px 15px;
+      color: #090909;
+      background: linear-gradient(135deg, #f5d477, #d6a52c);
+      border: 1px solid #f7d98b;
+      font-weight: 800;
+      border-radius: 6px;
+      box-shadow: 0 3px 13px rgba(214, 165, 44, 0.18);
+    }
+
+    .rp-nav-menu .rp-admin-link:hover {
+      color: #000;
+      background: #ffe39b;
+      transform: translateY(-2px);
+    }
+
+    .rp-menu-toggle {
+      display: none;
+      width: 42px;
+      height: 40px;
+      border: 1px solid #383838;
+      border-radius: 7px;
+      background: #151515;
+      color: #fff;
+      font-size: 23px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .rp-hero {
+      position: relative;
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 65px 20px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at center, rgba(150, 15, 25, 0.24), transparent 65%),
+        linear-gradient(135deg, #151010, #090909 65%);
+      border-bottom: 1px solid rgba(227, 38, 54, 0.22);
+    }
+
+    .rp-hero::before {
+      content: "";
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      border: 1px solid rgba(227, 38, 54, 0.12);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 35px rgba(227, 38, 54, 0.025),
+        0 0 0 70px rgba(227, 38, 54, 0.02);
+    }
+
+    .rp-hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .rp-hero-tag {
+      color: #e7bd56;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      margin: 0 0 13px;
+    }
+
+    .rp-hero h1 {
+      margin: 0;
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(30px, 5vw, 55px);
+      font-weight: 900;
+      letter-spacing: 2px;
+      line-height: 1.25;
+    }
+
+    .rp-hero h1 span {
+      color: #e32636;
+    }
+
+    .rp-hero h2 {
+      margin: 12px 0 0;
+      color: #999;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      letter-spacing: 5px;
+    }
+
+    /* MAIN SECTION */
+
+    .rp-section {
+      padding: 65px 20px 75px;
+    }
+
+    .rp-container {
+      width: 100%;
+      max-width: 1050px;
+      margin: auto;
+    }
+
+    .rp-section-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .rp-section-heading span {
+      color: #e7bd56;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 4px;
+    }
+
+    .rp-section-heading h2 {
+      margin: 10px 0 0;
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(22px, 4vw, 31px);
+      letter-spacing: 1px;
+    }
+
+    .rp-section-heading h2 strong {
+      color: #e32636;
+    }
+
+    .rp-heading-line {
+      width: 65px;
+      height: 3px;
+      margin: 17px auto 0;
+      border-radius: 5px;
+      background: linear-gradient(90deg, #e32636, #e7bd56);
+    }
+
+    /* PROFILE CARD */
+
+    .rp-profile-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, #171717, #101010);
+      border: 1px solid #303030;
+      border-radius: 16px;
+      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .rp-profile-card::before {
+      content: "";
+      display: block;
+      height: 4px;
+      background: linear-gradient(90deg, #9e101c, #f04444, #d6a52c);
+    }
+
+    /* LOADING / EMPTY STATE */
+
+    .rp-empty-state {
+      padding: 65px 20px;
+      text-align: center;
+    }
+
+    .rp-empty-icon {
+      width: 75px;
+      height: 75px;
+      margin: 0 auto 20px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid rgba(227, 38, 54, 0.4);
+      background: rgba(227, 38, 54, 0.08);
+      color: #e32636;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 23px;
+      font-weight: 900;
+    }
+
+    .rp-empty-state h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 19px;
+      margin: 0 0 12px;
+    }
+
+    .rp-empty-state p {
+      max-width: 450px;
+      margin: 0 auto 25px;
+      color: #999;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    /* PROFILE DETAILS */
+
+    .rp-profile-details {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 35px;
+      padding: 38px;
+      align-items: start;
+    }
+
+    /* PLAYER IMAGE */
+
+    .rp-profile-image-area {
+      position: relative;
+      text-align: center;
+    }
+
+    .rp-profile-image {
+      width: 100%;
+      max-width: 250px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 2px solid #a91e2b;
+      background:
+        radial-gradient(circle at center, #292929, #111);
+      box-shadow:
+        0 0 25px rgba(227, 38, 54, 0.14),
+        0 0 0 7px rgba(227, 38, 54, 0.05);
+    }
+
+    .rp-profile-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .rp-profile-avatar {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      color: #e32636;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 65px;
+      font-weight: 900;
+      letter-spacing: -5px;
+    }
+
+    .rp-image-caption {
+      margin-top: 22px;
+      color: #777;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+    }
+
+    /* PLAYER INFO */
+
+    .rp-profile-info {
+      min-width: 0;
+    }
+
+    .rp-profile-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      color: #8de0a0;
+      background: rgba(57, 180, 88, 0.1);
+      border: 1px solid rgba(57, 180, 88, 0.28);
+      border-radius: 30px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .rp-status-dot {
+      width: 7px;
+      height: 7px;
+      background: #62d77b;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #62d77b;
+    }
+
+    .rp-profile-info h2 {
+      margin: 15px 0 6px;
+      color: #fff;
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(23px, 4vw, 34px);
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .rp-player-label {
+      color: #888;
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin-bottom: 25px;
+    }
+
+    /* INFORMATION GRID */
+
+    .rp-info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+    }
+
+    .rp-info-item {
+      min-width: 0;
+      padding: 14px 15px;
+      background: #1c1c1c;
+      border: 1px solid #303030;
+      border-radius: 8px;
+      transition: 0.25s;
+    }
+
+    .rp-info-item:hover {
+      border-color: rgba(227, 38, 54, 0.65);
+      background: #202020;
+    }
+
+    .rp-info-label {
+      display: block;
+      margin-bottom: 6px;
+      color: #858585;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .rp-info-value {
+      display: block;
+      color: #f2f2f2;
+      font-size: 13px;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    .rp-info-item.rp-highlight .rp-info-value {
+      color: #e7bd56;
+    }
+
+    /* ABOUT */
+
+    .rp-profile-about {
+      margin-top: 22px;
+      padding: 20px;
+      background: rgba(227, 38, 54, 0.055);
+      border: 1px solid rgba(227, 38, 54, 0.2);
+      border-left: 3px solid #e32636;
+      border-radius: 8px;
+    }
+
+    .rp-profile-about h3 {
+      margin: 0 0 12px;
+      color: #e7bd56;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+    }
+
+    .rp-profile-about p {
+      margin: 0;
+      color: #bdbdbd;
+      font-size: 13px;
+      line-height: 1.9;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    /* ACTION BUTTON */
+
+    .rp-section-action {
+      display: flex;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    .rp-back-button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 25px;
+      color: #fff;
+      background: #191919;
+      border: 1px solid #a51e2a;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      transition: 0.25s;
+    }
+
+    .rp-back-button:hover {
+      background: #b51f2c;
+      border-color: #e32636;
+      transform: translateY(-2px);
+    }
+
+    /* FOOTER */
+
+    .rp-footer {
+      background: #060606;
+      border-top: 1px solid #292929;
+      padding: 45px 20px 18px;
+    }
+
+    .rp-footer-container {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .rp-footer-content {
+      display: flex;
+      justify-content: space-between;
+      gap: 35px;
+      padding-bottom: 30px;
+    }
+
+    .rp-footer-brand h2 {
+      margin: 0 0 10px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 19px;
+    }
+
+    .rp-footer-brand h2 span {
+      color: #e32636;
+    }
+
+    .rp-footer-brand p {
+      color: #777;
+      font-size: 12px;
+      margin: 0;
+    }
+
+    .rp-footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .rp-footer-links h3 {
+      color: #e7bd56;
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin: 0 0 5px;
+    }
+
+    .rp-footer-links a {
+      color: #999;
+      font-size: 11px;
+      transition: 0.2s;
+    }
+
+    .rp-footer-links a:hover {
+      color: #e32636;
+    }
+
+    .rp-footer-bottom {
+      padding-top: 18px;
+      border-top: 1px solid #222;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .rp-footer-bottom p {
+      margin: 0;
+      color: #666;
+      font-size: 10px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 1050px) {
+      .rp-nav-container {
+        flex-wrap: wrap;
+      }
+
+      .rp-nav-menu {
+        gap: 2px;
+      }
+
+      .rp-nav-menu a {
+        padding: 9px 7px;
+        font-size: 10px;
+      }
+    }
+
+    @media (max-width: 850px) {
+      .rp-nav-container {
+        min-height: 70px;
+      }
+
+      .rp-menu-toggle {
+        display: block;
+      }
+
+      .rp-nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 14px 20px 20px;
+        background: #101010;
+        border-bottom: 1px solid #a51e2a;
+        box-shadow: 0 15px 25px rgba(0, 0, 0, 0.45);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+      }
+
+      .rp-nav-menu.active {
+        display: flex;
+      }
+
+      .rp-nav-menu a {
+        padding: 12px 14px;
+        font-size: 12px;
+      }
+
+      .rp-nav-menu .rp-admin-link {
+        margin: 8px 0 0;
+        text-align: center;
+      }
+
+      .rp-profile-details {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 28px;
+      }
+
+      .rp-profile-image {
+        max-width: 220px;
+      }
+
+      .rp-profile-info {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .rp-nav-container {
+        padding: 12px 16px;
+      }
+
+      .rp-logo-text {
+        font-size: 11px;
+      }
+
+      .rp-hero {
+        min-height: 220px;
+        padding: 50px 15px;
+      }
+
+      .rp-hero-tag {
+        font-size: 9px;
+        letter-spacing: 3px;
+      }
+
+      .rp-hero h2 {
+        font-size: 10px;
+        letter-spacing: 3px;
+      }
+
+      .rp-section {
+        padding: 45px 14px 55px;
+      }
+
+      .rp-section-heading {
+        margin-bottom: 25px;
+      }
+
+      .rp-profile-details {
+        padding: 22px 15px;
+        gap: 25px;
+      }
+
+      .rp-profile-image {
+        max-width: 190px;
+      }
+
+      .rp-profile-info h2 {
+        font-size: 23px;
+      }
+
+      .rp-info-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+      }
+
+      .rp-info-item {
+        padding: 12px 10px;
+      }
+
+      .rp-info-label {
+        font-size: 9px;
+      }
+
+      .rp-info-value {
+        font-size: 11px;
+      }
+
+      .rp-profile-about {
+        padding: 16px;
+      }
+
+      .rp-empty-state {
+        padding: 45px 15px;
+      }
+
+      .rp-footer-content {
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      .rp-footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 350px) {
+      .rp-info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 
-<body>
+<body class="rxp-profile">
 
   <!-- HEADER -->
-  <header class="header">
-    <div class="container nav-container">
+  <header class="rp-header">
+    <div class="rp-nav-container">
 
-      <a href="index.html" class="logo">
-        <span class="logo-icon">RX</span>
-        <span class="logo-text">ROYAL X <strong>PRIME</strong></span>
+      <a href="index.html" class="rp-logo">
+        <span class="rp-logo-icon">RX</span>
+        <span class="rp-logo-text">ROYAL X <strong>PRIME</strong></span>
       </a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Open Menu">
+      <button
+        class="rp-menu-toggle"
+        id="menuToggle"
+        aria-label="Open Menu"
+        aria-expanded="false"
+        type="button"
+      >
         ☰
       </button>
 
-      <nav class="nav-menu" id="navMenu">
+      <nav class="rp-nav-menu" id="navMenu">
         <a href="index.html">Home</a>
         <a href="players.html">Our Players</a>
         <a href="squads.html">Squads</a>
@@ -38,100 +769,139 @@
         <a href="notices.html">Notices</a>
         <a href="apply.html">Apply Now</a>
         <a href="login.html">Player Login</a>
-        <a href="admin.html" class="admin-nav-link">Admin Panel</a>
+        <a href="admin.html" class="rp-admin-link">ADMIN PANEL</a>
       </nav>
 
     </div>
   </header>
 
-
-  <!-- PROFILE HERO -->
-  <section class="hero page-hero">
-    <div class="hero-overlay"></div>
-
-    <div class="container hero-content">
-      <p class="hero-tag">OFFICIAL PLAYER PROFILE</p>
+  <!-- HERO -->
+  <section class="rp-hero">
+    <div class="rp-hero-content">
+      <p class="rp-hero-tag">OFFICIAL PLAYER PROFILE</p>
       <h1>PLAYER <span>PROFILE</span></h1>
       <h2>ROYAL X PRIME</h2>
     </div>
   </section>
 
-
-  <!-- PROFILE CONTENT -->
+  <!-- MAIN -->
   <main>
-    <section class="section">
-      <div class="container">
+    <section class="rp-section">
+      <div class="rp-container">
 
-        <div class="section-heading">
+        <div class="rp-section-heading">
           <span>TEAM MEMBER</span>
           <h2>PLAYER <strong>INFORMATION</strong></h2>
+          <div class="rp-heading-line"></div>
         </div>
 
-        <div class="profile-card" id="playerProfile">
+        <div class="rp-profile-card" id="playerProfile">
 
-          <div class="empty-state" id="profileLoading">
+          <!-- LOADING / EMPTY STATE -->
+          <div class="rp-empty-state" id="profileLoading">
+            <div class="rp-empty-icon">RX</div>
             <h3>PLAYER PROFILE</h3>
             <p>
               Select an approved player from the Our Players page
-              to view their profile.
+              to view their official Royal X Prime profile.
             </p>
 
-            <a href="players.html" class="btn btn-primary">
-              BACK TO PLAYERS
+            <a href="players.html" class="rp-back-button">
+              ← BACK TO PLAYERS
             </a>
           </div>
 
-          <div class="profile-details" id="profileDetails" hidden>
+          <!-- PLAYER DETAILS -->
+          <div class="rp-profile-details" id="profileDetails" hidden>
 
-            <div class="profile-image">
-              <img
-                id="profilePhoto"
-                src=""
-                alt="Player profile photo"
-                hidden
-              >
-              <div id="profileAvatar">RX</div>
+            <!-- PLAYER PHOTO -->
+            <div class="rp-profile-image-area">
+              <div class="rp-profile-image">
+
+                <img
+                  id="profilePhoto"
+                  src=""
+                  alt="Player profile photo"
+                  hidden
+                >
+
+                <div class="rp-profile-avatar" id="profileAvatar">
+                  RX
+                </div>
+
+              </div>
+
+              <p class="rp-image-caption">
+                ROYAL X PRIME MEMBER
+              </p>
             </div>
 
-            <div class="profile-info">
+            <!-- PLAYER INFORMATION -->
+            <div class="rp-profile-info">
 
-              <span class="profile-status">APPROVED PLAYER</span>
+              <span class="rp-profile-status">
+                <span class="rp-status-dot"></span>
+                APPROVED PLAYER
+              </span>
 
               <h2 id="profileNickname">Player</h2>
 
-              <p>
-                UID:
-                <strong id="profileUid">Not available</strong>
+              <p class="rp-player-label">
+                OFFICIAL TEAM MEMBER
               </p>
 
-              <p>
-                Level:
-                <strong id="profileLevel">Not available</strong>
-              </p>
+              <div class="rp-info-grid">
 
-              <p>
-                Rank:
-                <strong id="profileRank">Not available</strong>
-              </p>
+                <div class="rp-info-item rp-highlight">
+                  <span class="rp-info-label">Player UID</span>
+                  <strong class="rp-info-value" id="profileUid">
+                    Not available
+                  </strong>
+                </div>
 
-              <p>
-                Main Role:
-                <strong id="profileRole">Not available</strong>
-              </p>
+                <div class="rp-info-item">
+                  <span class="rp-info-label">Player Level</span>
+                  <strong class="rp-info-value" id="profileLevel">
+                    Not available
+                  </strong>
+                </div>
 
-              <p>
-                Secondary Role:
-                <strong id="profileSecondRole">Not available</strong>
-              </p>
+                <div class="rp-info-item">
+                  <span class="rp-info-label">Current Rank</span>
+                  <strong class="rp-info-value" id="profileRank">
+                    Not available
+                  </strong>
+                </div>
 
-              <p>
-                Squad:
-                <strong id="profileSquad">Not assigned</strong>
-              </p>
+                <div class="rp-info-item">
+                  <span class="rp-info-label">Main Role</span>
+                  <strong class="rp-info-value" id="profileRole">
+                    Not available
+                  </strong>
+                </div>
 
-              <div class="profile-about">
+                <div class="rp-info-item">
+                  <span class="rp-info-label">Secondary Role</span>
+                  <strong class="rp-info-value" id="profileSecondRole">
+                    Not available
+                  </strong>
+                </div>
+
+                <div class="rp-info-item rp-highlight">
+                  <span class="rp-info-label">Assigned Squad</span>
+                  <strong class="rp-info-value" id="profileSquad">
+                    Not assigned
+                  </strong>
+                </div>
+
+              </div>
+
+              <!-- ABOUT -->
+              <div class="rp-profile-about">
                 <h3>ABOUT PLAYER</h3>
-                <p id="profileAbout">No introduction available.</p>
+                <p id="profileAbout">
+                  No introduction available.
+                </p>
               </div>
 
             </div>
@@ -139,9 +909,10 @@
 
         </div>
 
-        <div class="section-action">
-          <a href="players.html" class="btn btn-secondary">
-            VIEW ALL PLAYERS
+        <!-- BACK BUTTON -->
+        <div class="rp-section-action">
+          <a href="players.html" class="rp-back-button">
+            ← VIEW ALL PLAYERS
           </a>
         </div>
 
@@ -149,19 +920,18 @@
     </section>
   </main>
 
-
   <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container">
+  <footer class="rp-footer">
+    <div class="rp-footer-container">
 
-      <div class="footer-content">
+      <div class="rp-footer-content">
 
-        <div class="footer-brand">
+        <div class="rp-footer-brand">
           <h2>ROYAL X <span>PRIME</span></h2>
           <p>Play to Win. Fight to Dominate.</p>
         </div>
 
-        <div class="footer-links">
+        <div class="rp-footer-links">
           <h3>QUICK LINKS</h3>
           <a href="index.html">Home</a>
           <a href="players.html">Our Players</a>
@@ -175,14 +945,13 @@
 
       </div>
 
-      <div class="footer-bottom">
+      <div class="rp-footer-bottom">
         <p>© 2026 Royal X Prime. All Rights Reserved.</p>
         <p>Independent Free Fire Community</p>
       </div>
 
     </div>
   </footer>
-
 
   <!-- MENU SCRIPT -->
   <script>
@@ -191,15 +960,19 @@
 
     if (menuToggle && navMenu) {
       menuToggle.addEventListener("click", function () {
-        navMenu.classList.toggle("active");
+        const isOpen = navMenu.classList.toggle("active");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.textContent = isOpen ? "✕" : "☰";
+      });
+
+      document.querySelectorAll("#navMenu a").forEach(function(link) {
+        link.addEventListener("click", function() {
+          navMenu.classList.remove("active");
+          menuToggle.setAttribute("aria-expanded", "false");
+          menuToggle.textContent = "☰";
+        });
       });
     }
-
-    document.querySelectorAll(".nav-menu a").forEach(function(link) {
-      link.addEventListener("click", function() {
-        navMenu.classList.remove("active");
-      });
-    });
   </script>
 
   <!-- FIREBASE / APP SCRIPT -->
