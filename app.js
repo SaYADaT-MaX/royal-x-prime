@@ -2,7 +2,7 @@
    ROYAL X PRIME (RXP)
    Main JavaScript Application
    File: app.js
-   Updated: Tournament Display & Admin Table Fix
+   Updated: Automatic Tournament Registration Control
 ===================================================== */
 
 import {
@@ -106,6 +106,103 @@ function formatDate(value) {
     month: "long",
     year: "numeric"
   });
+}
+
+/* =====================================================
+   TOURNAMENT DATE & TIME CONTROL
+===================================================== */
+
+function getTournamentStartDateTime(item) {
+  if (!item?.date || !item?.time) return null;
+
+  let year;
+  let month;
+  let day;
+
+  const dateText = String(item.date).trim();
+
+  const dateMatch = dateText.match(
+    /^(\d{4})-(\d{1,2})-(\d{1,2})$/
+  );
+
+  if (dateMatch) {
+    year = Number(dateMatch[1]);
+    month = Number(dateMatch[2]) - 1;
+    day = Number(dateMatch[3]);
+  } else {
+    const parsedDate = item.date?.toDate
+      ? item.date.toDate()
+      : new Date(item.date);
+
+    if (Number.isNaN(parsedDate.getTime())) return null;
+
+    year = parsedDate.getFullYear();
+    month = parsedDate.getMonth();
+    day = parsedDate.getDate();
+  }
+
+  const timeText = String(item.time).trim().toUpperCase();
+
+  const timeMatch = timeText.match(
+    /^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/
+  );
+
+  if (!timeMatch) return null;
+
+  let hours = Number(timeMatch[1]);
+  const minutes = Number(timeMatch[2]);
+  const period = timeMatch[3];
+
+  if (minutes > 59) return null;
+
+  if (period) {
+    if (hours < 1 || hours > 12) return null;
+
+    if (period === "AM" && hours === 12) {
+      hours = 0;
+    }
+
+    if (period === "PM" && hours !== 12) {
+      hours += 12;
+    }
+  } else if (hours > 23) {
+    return null;
+  }
+
+  const startDate = new Date(
+    year,
+    month,
+    day,
+    hours,
+    minutes,
+    0
+  );
+
+  if (
+    startDate.getFullYear() !== year ||
+    startDate.getMonth() !== month ||
+    startDate.getDate() !== day
+  ) {
+    return null;
+  }
+
+  return startDate;
+}
+
+function isTournamentRegistrationOpen(item) {
+  const status = normalizeTournamentStatus(item?.status);
+
+  if (
+    ["completed", "cancelled", "closed"].includes(status)
+  ) {
+    return false;
+  }
+
+  const startDate = getTournamentStartDateTime(item);
+
+  if (!startDate) return false;
+
+  return Date.now() < startDate.getTime();
 }
 
 function showError(error, messageId = null) {
@@ -508,13 +605,8 @@ async function loadSquads() {
 }
 
 /* =====================================================
-   TOURNAMENTS - FIXED
+   TOURNAMENTS
 ===================================================== */
-
-/*
-  Mode এবং Status-এর বড়/ছোট হাতের অক্ষর
-  আলাদা হলেও Filter সঠিকভাবে কাজ করবে।
-*/
 
 function normalizeTournamentMode(value) {
   const mode = String(value || "").trim().toLowerCase();
@@ -713,36 +805,70 @@ async function loadTournamentDetails() {
     setText("tournamentDate", formatDate(item.date));
     setText("tournamentTime", item.time);
     setText("tournamentRules", item.rules);
-    setText("tournamentSchedule", item.schedule);
-    setText("tournamentResults", item.results);
     setText("tournamentStatus", item.status);
 
     if (item.posterURL && $("tournamentPoster")) {
       $("tournamentPoster").src = item.posterURL;
+      $("tournamentPoster").hidden = false;
     }
 
     const registerButton = $("registerTournamentBtn");
 
-    if (
-      registerButton &&
-      (normalizeTournamentStatus(item.status) !== "open" ||
-        item.registrationOpen === false)
-    ) {
-      registerButton.disabled = true;
-      registerButton.textContent = "Registration Closed";
+    function updateRegistrationButton() {
+      if (!registerButton) return;
+
+      const isOpen = isTournamentRegistrationOpen(item);
+
+      if (isOpen) {
+        registerButton.textContent = "APPLY FOR THIS TOURNAMENT";
+        registerButton.classList.remove("registration-closed");
+        registerButton.setAttribute("aria-disabled", "false");
+
+        if (registerButton.tagName === "A") {
+          registerButton.href =
+            `register-tournament.html?id=${encodeURIComponent(id)}`;
+
+          registerButton.removeAttribute("tabindex");
+        } else {
+          registerButton.disabled = false;
+
+          registerButton.onclick = () => {
+            location.href =
+              `register-tournament.html?id=${encodeURIComponent(id)}`;
+          };
+        }
+
+        registerButton.style.pointerEvents = "auto";
+        registerButton.style.opacity = "1";
+
+      } else {
+        registerButton.textContent = "REGISTRATION CLOSED";
+        registerButton.classList.add("registration-closed");
+        registerButton.setAttribute("aria-disabled", "true");
+
+        if (registerButton.tagName === "A") {
+          registerButton.removeAttribute("href");
+          registerButton.setAttribute("tabindex", "-1");
+        } else {
+          registerButton.disabled = true;
+          registerButton.onclick = null;
+        }
+
+        registerButton.style.pointerEvents = "none";
+        registerButton.style.opacity = "0.55";
+      }
     }
 
-    if (
-      registerButton &&
-      normalizeTournamentStatus(item.status) === "open" &&
-      item.registrationOpen !== false
-    ) {
-      registerButton.disabled = false;
-      registerButton.onclick = () => {
-        location.href =
-          `register-tournament.html?id=${encodeURIComponent(id)}`;
-      };
+    updateRegistrationButton();
+
+    if (window.tournamentDetailsTimer) {
+      clearInterval(window.tournamentDetailsTimer);
     }
+
+    window.tournamentDetailsTimer = setInterval(
+      updateRegistrationButton,
+      1000
+    );
 
     hideElement("tournamentLoading");
     showElement("tournamentContent");
@@ -791,11 +917,10 @@ async function submitTournamentRegistration(event) {
 
     const tournament = tournamentSnap.data();
 
-    if (
-      normalizeTournamentStatus(tournament.status) !== "open" ||
-      tournament.registrationOpen === false
-    ) {
-      throw new Error("এই Tournament-এর Registration বন্ধ।");
+    if (!isTournamentRegistrationOpen(tournament)) {
+      throw new Error(
+        "এই Tournament-এর Registration বন্ধ। Tournament শুরু হওয়ার সময় পার হয়ে গেছে অথবা তারিখ ও সময় সঠিকভাবে দেওয়া নেই।"
+      );
     }
 
     const registration = {
@@ -1503,7 +1628,7 @@ async function loadAdminSquads() {
 }
 
 /* =====================================================
-   ADMIN TOURNAMENT MANAGEMENT - FIXED
+   ADMIN TOURNAMENT MANAGEMENT
 ===================================================== */
 
 async function loadAdminTournaments() {
@@ -1557,12 +1682,6 @@ async function loadAdminTournaments() {
           normalizeTournamentStatus(item.status) === status)
       ));
 
-      /*
-        গুরুত্বপূর্ণ:
-        adminTournamentList হলো TABLE-এর TBODY।
-        তাই এখানে DIV নয়, TR এবং TD ব্যবহার করতে হবে।
-      */
-
       container.innerHTML = filtered.length
         ? filtered.map((item) => `
           <tr>
@@ -1577,11 +1696,9 @@ async function loadAdminTournaments() {
             <td>${escapeHTML(item.slots ?? "TBA")}</td>
 
             <td>
-              ${item.registrationOpen === false
-                ? "Closed"
-                : item.registrationOpen === true
-                  ? "Open"
-                  : "Not Set"}
+              ${isTournamentRegistrationOpen(item)
+                ? "Open"
+                : "Closed"}
             </td>
 
             <td>
@@ -1657,7 +1774,7 @@ async function createTournament() {
   const date = prompt("Date (YYYY-MM-DD):", "");
   if (date === null) return;
 
-  const time = prompt("Time:", "");
+  const time = prompt("Time (HH:MM or HH:MM AM/PM):", "");
   if (time === null) return;
 
   const slotsInput = prompt("Total Slots:", "12");
@@ -1674,7 +1791,7 @@ async function createTournament() {
   const rules = prompt("Tournament Rules:", "") || "";
 
   try {
-    await addDoc(collection(db, "tournaments"), {
+    const newTournament = {
       name: name.trim(),
       mode,
       date: date.trim(),
@@ -1687,7 +1804,16 @@ async function createTournament() {
       registeredCount: 0,
       createdAt: serverTimestamp(),
       createdBy: currentUser.uid
-    });
+    };
+
+    if (!getTournamentStartDateTime(newTournament)) {
+      alert(
+        "সঠিক Date ও Time দিতে হবে। Date: YYYY-MM-DD এবং Time: 20:00 অথবা 08:00 PM"
+      );
+      return;
+    }
+
+    await addDoc(collection(db, "tournaments"), newTournament);
 
     alert("Tournament তৈরি হয়েছে।");
 
