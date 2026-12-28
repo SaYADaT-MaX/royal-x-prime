@@ -2,7 +2,7 @@
    ROYAL X PRIME (RXP)
    Main JavaScript Application
    File: app.js
-   Updated: Player Management & Filter Fix
+   Updated: Complete Player Management Fix
 ===================================================== */
 
 import {
@@ -42,6 +42,7 @@ const page = location.pathname.split("/").pop() || "index.html";
 
 let currentUser = null;
 let isAdmin = false;
+let adminPlayersCache = [];
 
 function escapeHTML(value = "") {
   return String(value).replace(/[&<>"']/g, (char) => ({
@@ -228,6 +229,7 @@ async function handleAuthState(user) {
     if (form) {
       form.addEventListener("submit", (event) => {
         event.preventDefault();
+
         showMessage(
           "applicationMessage",
           "Application জমা দিতে আগে Google Login করো।",
@@ -252,6 +254,7 @@ async function submitApplication(event) {
 
   const form = $("applicationForm");
   const button = $("submitApplication");
+
   if (!form) return;
 
   const nickname = $("nickname")?.value.trim();
@@ -397,9 +400,9 @@ async function loadPlayers() {
         : `<div class="empty-state">কোনো Player পাওয়া যায়নি।</div>`;
     }
 
-    search?.addEventListener("input", render);
-    squadFilter?.addEventListener("change", render);
-    roleFilter?.addEventListener("change", render);
+    if (search) search.oninput = render;
+    if (squadFilter) squadFilter.onchange = render;
+    if (roleFilter) roleFilter.onchange = render;
 
     render();
   } catch (error) {
@@ -454,7 +457,8 @@ async function loadPlayerProfile() {
     }
 
     hideElement("profileLoading");
-    showElement("profileDetails);
+    showElement("profileDetails");
+
   } catch (error) {
     showError(error);
   }
@@ -497,6 +501,7 @@ async function loadSquads() {
         ? members.map(playerCard).join("")
         : `<div class="empty-state">এই Squad-এ এখনো কোনো Player নেই।</div>`;
     });
+
   } catch (error) {
     showError(error);
   }
@@ -578,10 +583,14 @@ async function loadTournaments() {
       }
     }
 
-    $("tournamentModeFilter")?.addEventListener("change", render);
-    $("tournamentStatusFilter")?.addEventListener("change", render);
+    const modeFilter = $("tournamentModeFilter");
+    const statusFilter = $("tournamentStatusFilter");
+
+    if (modeFilter) modeFilter.onchange = render;
+    if (statusFilter) statusFilter.onchange = render;
 
     render();
+
   } catch (error) {
     showError(error);
   }
@@ -644,6 +653,7 @@ async function loadTournamentDetails() {
 
     hideElement("tournamentLoading");
     showElement("tournamentContent");
+
   } catch (error) {
     showError(error);
   }
@@ -731,6 +741,7 @@ async function submitTournamentRegistration(event) {
     );
 
     form?.reset();
+
   } catch (error) {
     showError(error, "registrationMessage");
   } finally {
@@ -799,10 +810,14 @@ async function loadNotices() {
       }
     }
 
-    $("noticeSearch")?.addEventListener("input", render);
-    $("noticeCategoryFilter")?.addEventListener("change", render);
+    const search = $("noticeSearch");
+    const categoryFilter = $("noticeCategoryFilter");
+
+    if (search) search.oninput = render;
+    if (categoryFilter) categoryFilter.onchange = render;
 
     render();
+
   } catch (error) {
     showError(error);
   }
@@ -883,6 +898,7 @@ async function loadDashboard() {
             `;
           }).join("");
     }
+
   } catch (error) {
     showError(error, "dashboardMessage");
   }
@@ -958,10 +974,12 @@ async function loadAdminApplications() {
   }));
 
   setText("totalApplications", applications.length);
+
   setText(
     "pendingApplications",
     applications.filter((a) => a.status === "pending").length
   );
+
   setText(
     "approvedApplications",
     applications.filter((a) => a.status === "approved").length
@@ -1002,8 +1020,11 @@ async function loadAdminApplications() {
       : `<div class="empty-state">কোনো Application নেই।</div>`;
   }
 
-  $("applicationSearch")?.addEventListener("input", render);
-  $("applicationStatusFilter")?.addEventListener("change", render);
+  const search = $("applicationSearch");
+  const statusFilter = $("applicationStatusFilter");
+
+  if (search) search.oninput = render;
+  if (statusFilter) statusFilter.onchange = render;
 
   render();
 }
@@ -1058,8 +1079,6 @@ async function rejectApplication(userId) {
    ADMIN PLAYER MANAGEMENT
 ===================================================== */
 
-let adminPlayersCache = [];
-
 async function loadAdminPlayers() {
   adminCheck();
 
@@ -1075,8 +1094,10 @@ async function loadAdminPlayers() {
     }));
 
     renderAdminPlayers();
+
   } catch (error) {
     showError(error);
+
     container.innerHTML = `
       <tr>
         <td colspan="7">Player List লোড করা যায়নি।</td>
@@ -1126,13 +1147,19 @@ function renderAdminPlayers() {
             <br>
             <small>UID: ${escapeHTML(player.uid || "N/A")}</small>
           </td>
+
           <td>${escapeHTML(player.level ?? "N/A")}</td>
           <td>${escapeHTML(player.rank || "N/A")}</td>
           <td>${escapeHTML(player.mainRole || "N/A")}</td>
-          <td>${escapeHTML(player.preferredSquad || player.squad || "Unassigned")}</td>
+
+          <td>
+            ${escapeHTML(player.preferredSquad || player.squad || "Unassigned")}
+          </td>
+
           <td>
             ${player.approved === true ? "Approved" : "Not Approved"}
           </td>
+
           <td>
             <button type="button"
                     class="btn"
@@ -1157,10 +1184,83 @@ function renderAdminPlayers() {
       `;
 }
 
+/* ADD PLAYER */
+
+async function addPlayer() {
+  adminCheck();
+
+  const nickname = prompt("Player Nickname:");
+  if (nickname === null) return;
+
+  const uid = prompt("Free Fire UID:");
+  if (uid === null) return;
+
+  const levelInput = prompt("Player Level:", "1");
+  if (levelInput === null) return;
+
+  const level = Number(levelInput);
+
+  if (
+    !nickname.trim() ||
+    !uid.trim() ||
+    !Number.isFinite(level) ||
+    level < 1 ||
+    level > 100
+  ) {
+    alert("সঠিক Nickname, UID এবং Level দিতে হবে।");
+    return;
+  }
+
+  const rank = prompt("Player Rank:", "");
+  if (rank === null) return;
+
+  const mainRole = prompt("Main Role:", "");
+  if (mainRole === null) return;
+
+  const secondRole = prompt("Second Role:", "");
+  if (secondRole === null) return;
+
+  const preferredSquad = prompt(
+    "Squad (Squad 01 / Squad 02 / Squad 03 / Squad 04):",
+    "Squad 01"
+  );
+
+  if (preferredSquad === null) return;
+
+  const about = prompt("About Player:", "");
+  if (about === null) return;
+
+  try {
+    await addDoc(collection(db, "players"), {
+      nickname: nickname.trim(),
+      uid: uid.trim(),
+      level,
+      rank: rank.trim(),
+      mainRole: mainRole.trim(),
+      secondRole: secondRole.trim(),
+      preferredSquad: preferredSquad.trim(),
+      about: about.trim(),
+      approved: true,
+      photoURL: "",
+      createdAt: serverTimestamp(),
+      createdBy: currentUser.uid
+    });
+
+    alert("নতুন Player সফলভাবে যুক্ত হয়েছে।");
+    await loadAdminPlayers();
+
+  } catch (error) {
+    showError(error);
+  }
+}
+
+/* EDIT PLAYER */
+
 async function editPlayer(id) {
   adminCheck();
 
   const player = adminPlayersCache.find((item) => item.id === id);
+
   if (!player) {
     alert("Player পাওয়া যায়নি।");
     return;
@@ -1177,8 +1277,13 @@ async function editPlayer(id) {
 
   const level = Number(levelInput);
 
-  if (!nickname.trim() || !uid.trim() ||
-      !Number.isFinite(level) || level < 1 || level > 100) {
+  if (
+    !nickname.trim() ||
+    !uid.trim() ||
+    !Number.isFinite(level) ||
+    level < 1 ||
+    level > 100
+  ) {
     alert("Nickname, UID এবং সঠিক Level দিতে হবে।");
     return;
   }
@@ -1219,10 +1324,13 @@ async function editPlayer(id) {
 
     alert("Player Information Update হয়েছে।");
     await loadAdminPlayers();
+
   } catch (error) {
     showError(error);
   }
 }
+
+/* DELETE PLAYER */
 
 async function deletePlayer(id) {
   adminCheck();
@@ -1238,15 +1346,25 @@ async function deletePlayer(id) {
 
     alert("Player Delete হয়েছে।");
     await loadAdminPlayers();
+
   } catch (error) {
     showError(error);
   }
 }
 
-/* Player search and filter listeners */
-$("playerSearch")?.addEventListener("input", renderAdminPlayers);
-$("squadFilter")?.addEventListener("change", renderAdminPlayers);
-$("roleFilter")?.addEventListener("change", renderAdminPlayers);
+/* PLAYER FILTER EVENTS */
+
+if ($("playerSearch")) {
+  $("playerSearch").oninput = renderAdminPlayers;
+}
+
+if ($("squadFilter")) {
+  $("squadFilter").onchange = renderAdminPlayers;
+}
+
+if ($("roleFilter")) {
+  $("roleFilter").onchange = renderAdminPlayers;
+}
 
 /* =====================================================
    ADMIN SQUADS
@@ -1302,14 +1420,17 @@ async function loadAdminTournaments() {
   const tournaments = await getTournaments();
 
   setText("totalTournaments", tournaments.length);
+
   setText(
     "upcomingTournaments",
     tournaments.filter((t) => t.status === "upcoming").length
   );
+
   setText(
     "openTournaments",
     tournaments.filter((t) => t.status === "open").length
   );
+
   setText(
     "completedTournaments",
     tournaments.filter((t) => t.status === "completed").length
@@ -1333,6 +1454,7 @@ async function loadAdminTournaments() {
           <p>Mode: ${escapeHTML(item.mode)}</p>
           <p>Status: ${escapeHTML(item.status)}</p>
           <p>Date: ${formatDate(item.date)}</p>
+
           <button class="btn btn-outline"
                   data-delete-tournament="${escapeHTML(item.id)}">
             Delete
@@ -1342,9 +1464,13 @@ async function loadAdminTournaments() {
       : `<div class="empty-state">কোনো Tournament নেই।</div>`;
   }
 
-  $("tournamentSearch")?.addEventListener("input", render);
-  $("tournamentModeFilter")?.addEventListener("change", render);
-  $("tournamentStatusFilter")?.addEventListener("change", render);
+  const search = $("tournamentSearch");
+  const modeFilter = $("tournamentModeFilter");
+  const statusFilter = $("tournamentStatusFilter");
+
+  if (search) search.oninput = render;
+  if (modeFilter) modeFilter.onchange = render;
+  if (statusFilter) statusFilter.onchange = render;
 
   render();
 }
@@ -1418,14 +1544,17 @@ async function loadAdminRegistrations() {
   }));
 
   setText("totalRegistrations", registrations.length);
+
   setText(
     "pendingRegistrations",
     registrations.filter((r) => r.status === "pending").length
   );
+
   setText(
     "approvedRegistrations",
     registrations.filter((r) => r.status === "approved").length
   );
+
   setText(
     "rejectedRegistrations",
     registrations.filter((r) => r.status === "rejected").length
@@ -1456,6 +1585,7 @@ async function loadAdminRegistrations() {
                     data-registration-approve="${escapeHTML(item.id)}">
               Approve
             </button>
+
             <button class="btn btn-outline"
                     data-registration-reject="${escapeHTML(item.id)}">
               Reject
@@ -1466,9 +1596,13 @@ async function loadAdminRegistrations() {
       : `<div class="empty-state">কোনো Registration নেই।</div>`;
   }
 
-  $("registrationSearch")?.addEventListener("input", render);
-  $("registrationStatusFilter")?.addEventListener("change", render);
-  $("registrationModeFilter")?.addEventListener("change", render);
+  const search = $("registrationSearch");
+  const statusFilter = $("registrationStatusFilter");
+  const modeFilter = $("registrationModeFilter");
+
+  if (search) search.oninput = render;
+  if (statusFilter) statusFilter.onchange = render;
+  if (modeFilter) modeFilter.onchange = render;
 
   render();
 }
@@ -1505,10 +1639,12 @@ async function loadAdminNotices() {
 
   setText("totalNotices", notices.length);
   setText("pinnedNotices", notices.filter((n) => n.pinned).length);
+
   setText(
     "tournamentNotices",
     notices.filter((n) => n.category === "tournament").length
   );
+
   setText(
     "importantNotices",
     notices.filter((n) => n.category === "important").length
@@ -1540,8 +1676,11 @@ async function loadAdminNotices() {
       : `<div class="empty-state">কোনো Notice নেই।</div>`;
   }
 
-  $("noticeSearch")?.addEventListener("input", render);
-  $("noticeCategoryFilter")?.addEventListener("change", render);
+  const search = $("noticeSearch");
+  const categoryFilter = $("noticeCategoryFilter");
+
+  if (search) search.oninput = render;
+  if (categoryFilter) categoryFilter.onchange = render;
 
   render();
 }
@@ -1651,6 +1790,7 @@ async function loadAdminSettings() {
       $("showPlayerProfiles").checked =
         settings.showPlayerProfiles ?? true;
     }
+
   } catch (error) {
     showError(error);
   }
@@ -1704,8 +1844,10 @@ async function saveTournamentDefaults() {
   await setDoc(SETTINGS_REF(), {
     defaultTournamentMode:
       $("defaultTournamentMode")?.value || "squad",
+
     defaultRegistrationStatus:
       $("defaultRegistrationStatus")?.value || "closed",
+
     updatedAt: serverTimestamp(),
     updatedBy: currentUser.uid
   }, { merge: true });
@@ -1750,6 +1892,10 @@ document.addEventListener("click", async (event) => {
 
     if (target.dataset.deletePlayer) {
       await deletePlayer(target.dataset.deletePlayer);
+    }
+
+    if (target.id === "addPlayerBtn") {
+      await addPlayer();
     }
 
     if (target.dataset.deleteTournament) {
@@ -1797,6 +1943,7 @@ document.addEventListener("click", async (event) => {
     if (target.id === "createNoticeBtn") {
       await createNotice();
     }
+
   } catch (error) {
     showError(error);
   }
@@ -1839,6 +1986,7 @@ async function loadAdminPage() {
     if (page === "admin-settings.html") {
       await loadAdminSettings();
     }
+
   } catch (error) {
     showError(error);
   }
