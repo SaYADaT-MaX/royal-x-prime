@@ -2,7 +2,7 @@
    ROYAL X PRIME (RXP)
    Main JavaScript Application
    File: app.js
-   Updated: Complete Player Management Fix
+   Updated: Tournament Display & Admin Table Fix
 ===================================================== */
 
 import {
@@ -508,34 +508,86 @@ async function loadSquads() {
 }
 
 /* =====================================================
-   TOURNAMENTS
+   TOURNAMENTS - FIXED
 ===================================================== */
+
+/*
+  Mode এবং Status-এর বড়/ছোট হাতের অক্ষর
+  আলাদা হলেও Filter সঠিকভাবে কাজ করবে।
+*/
+
+function normalizeTournamentMode(value) {
+  const mode = String(value || "").trim().toLowerCase();
+
+  const modes = {
+    solo: "solo",
+    duo: "duo",
+    squad: "squad"
+  };
+
+  return modes[mode] || mode;
+}
+
+function normalizeTournamentStatus(value) {
+  return String(value || "").trim().toLowerCase();
+}
+
+function displayTournamentMode(value) {
+  const mode = normalizeTournamentMode(value);
+
+  const modes = {
+    solo: "Solo",
+    duo: "Duo",
+    squad: "Squad"
+  };
+
+  return modes[mode] || (value || "Squad");
+}
 
 async function getTournaments() {
   const snapshot = await getDocs(collection(db, "tournaments"));
 
-  return snapshot.docs.map((item) => ({
-    id: item.id,
-    ...item.data()
-  }));
+  return snapshot.docs.map((item) => {
+    const data = item.data();
+
+    return {
+      id: item.id,
+      ...data,
+      name: data.name || data.tournamentName || data.title || "Tournament",
+      mode: displayTournamentMode(data.mode || data.gameMode || "Squad"),
+      status: normalizeTournamentStatus(data.status || "upcoming")
+    };
+  });
 }
 
 function tournamentCard(item) {
+  const slots = item.slots ?? "TBA";
+
   return `
     <article class="card tournament-card">
+
       ${item.posterURL ? `
         <img class="tournament-poster"
              src="${escapeHTML(item.posterURL)}"
              alt="Tournament Poster">
       ` : ""}
 
-      <span class="badge">${escapeHTML(item.status || "upcoming")}</span>
+      <span class="badge">
+        ${escapeHTML(item.status || "upcoming")}
+      </span>
+
       <h3>${escapeHTML(item.name || "Tournament")}</h3>
+
       <p>${escapeHTML(item.description || "")}</p>
 
       <div class="tournament-info">
-        <span class="badge">${escapeHTML(item.mode || "Squad")}</span>
-        <span class="badge">${escapeHTML(item.slots || "TBA")} Slots</span>
+        <span class="badge">
+          ${escapeHTML(displayTournamentMode(item.mode))}
+        </span>
+
+        <span class="badge">
+          ${escapeHTML(slots)} Slots
+        </span>
       </div>
 
       <p class="player-meta">${formatDate(item.date)}</p>
@@ -544,6 +596,7 @@ function tournamentCard(item) {
          href="tournament-details.html?id=${encodeURIComponent(item.id)}">
          Tournament Details
       </a>
+
     </article>
   `;
 }
@@ -558,28 +611,44 @@ async function loadTournaments() {
     const tournaments = await getTournaments();
 
     function render() {
-      const mode = $("tournamentModeFilter")?.value || "";
-      const status = $("tournamentStatusFilter")?.value || "";
+      const mode = normalizeTournamentMode(
+        $("tournamentModeFilter")?.value || ""
+      );
+
+      const status = normalizeTournamentStatus(
+        $("tournamentStatusFilter")?.value || ""
+      );
 
       const filtered = tournaments.filter((item) => (
-        (isAllFilter(mode) || item.mode === mode) &&
-        (isAllFilter(status) || item.status === status)
+        (isAllFilter(mode) ||
+          normalizeTournamentMode(item.mode) === mode) &&
+        (isAllFilter(status) ||
+          normalizeTournamentStatus(item.status) === status)
       ));
 
       if (container) {
         container.innerHTML = filtered.length
           ? filtered.map(tournamentCard).join("")
-          : `<div class="empty-state">কোনো Tournament পাওয়া যায়নি।</div>`;
+          : `
+            <div class="empty-state">
+              <h3>কোনো Tournament পাওয়া যায়নি।</h3>
+              <p>নতুন Tournament প্রকাশিত হলে এখানে দেখা যাবে।</p>
+            </div>
+          `;
       }
 
       if (resultsContainer) {
         const completed = tournaments.filter(
-          (item) => item.status === "completed"
+          (item) => normalizeTournamentStatus(item.status) === "completed"
         );
 
         resultsContainer.innerHTML = completed.length
           ? completed.map(tournamentCard).join("")
-          : `<div class="empty-state">এখনো কোনো Tournament Result প্রকাশিত হয়নি।</div>`;
+          : `
+            <div class="empty-state">
+              এখনো কোনো Tournament Result প্রকাশিত হয়নি।
+            </div>
+          `;
       }
     }
 
@@ -593,6 +662,22 @@ async function loadTournaments() {
 
   } catch (error) {
     showError(error);
+
+    if (container) {
+      container.innerHTML = `
+        <div class="empty-state">
+          Tournament লোড করা যায়নি। Firebase সংযোগ বা Permission পরীক্ষা করো।
+        </div>
+      `;
+    }
+
+    if (resultsContainer) {
+      resultsContainer.innerHTML = `
+        <div class="empty-state">
+          Tournament Result লোড করা যায়নি।
+        </div>
+      `;
+    }
   }
 }
 
@@ -620,9 +705,9 @@ async function loadTournamentDetails() {
 
     const item = snap.data();
 
-    setText("tournamentName", item.name);
+    setText("tournamentName", item.name || item.tournamentName || item.title);
     setText("tournamentDescription", item.description);
-    setText("tournamentMode", item.mode);
+    setText("tournamentMode", displayTournamentMode(item.mode));
     setText("tournamentSlots", item.slots);
     setText("tournamentRegistered", item.registeredCount ?? 0);
     setText("tournamentDate", formatDate(item.date));
@@ -638,13 +723,21 @@ async function loadTournamentDetails() {
 
     const registerButton = $("registerTournamentBtn");
 
-    if (registerButton &&
-        (item.status !== "open" || item.registrationOpen === false)) {
+    if (
+      registerButton &&
+      (normalizeTournamentStatus(item.status) !== "open" ||
+        item.registrationOpen === false)
+    ) {
       registerButton.disabled = true;
       registerButton.textContent = "Registration Closed";
     }
 
-    if (registerButton && item.status === "open") {
+    if (
+      registerButton &&
+      normalizeTournamentStatus(item.status) === "open" &&
+      item.registrationOpen !== false
+    ) {
+      registerButton.disabled = false;
       registerButton.onclick = () => {
         location.href =
           `register-tournament.html?id=${encodeURIComponent(id)}`;
@@ -698,8 +791,10 @@ async function submitTournamentRegistration(event) {
 
     const tournament = tournamentSnap.data();
 
-    if (tournament.status !== "open" ||
-        tournament.registrationOpen === false) {
+    if (
+      normalizeTournamentStatus(tournament.status) !== "open" ||
+      tournament.registrationOpen === false
+    ) {
       throw new Error("এই Tournament-এর Registration বন্ধ।");
     }
 
@@ -1408,7 +1503,7 @@ async function loadAdminSquads() {
 }
 
 /* =====================================================
-   ADMIN TOURNAMENT MANAGEMENT
+   ADMIN TOURNAMENT MANAGEMENT - FIXED
 ===================================================== */
 
 async function loadAdminTournaments() {
@@ -1417,76 +1512,158 @@ async function loadAdminTournaments() {
   const container = $("adminTournamentList");
   if (!container) return;
 
-  const tournaments = await getTournaments();
+  try {
+    const tournaments = await getTournaments();
 
-  setText("totalTournaments", tournaments.length);
+    setText("totalTournaments", tournaments.length);
 
-  setText(
-    "upcomingTournaments",
-    tournaments.filter((t) => t.status === "upcoming").length
-  );
+    setText(
+      "upcomingTournaments",
+      tournaments.filter(
+        (t) => normalizeTournamentStatus(t.status) === "upcoming"
+      ).length
+    );
 
-  setText(
-    "openTournaments",
-    tournaments.filter((t) => t.status === "open").length
-  );
+    setText(
+      "openTournaments",
+      tournaments.filter(
+        (t) => normalizeTournamentStatus(t.status) === "open"
+      ).length
+    );
 
-  setText(
-    "completedTournaments",
-    tournaments.filter((t) => t.status === "completed").length
-  );
+    setText(
+      "completedTournaments",
+      tournaments.filter(
+        (t) => normalizeTournamentStatus(t.status) === "completed"
+      ).length
+    );
 
-  function render() {
-    const term = $("tournamentSearch")?.value.toLowerCase() || "";
-    const mode = $("tournamentModeFilter")?.value || "";
-    const status = $("tournamentStatusFilter")?.value || "";
+    function render() {
+      const term = $("tournamentSearch")?.value.trim().toLowerCase() || "";
 
-    const filtered = tournaments.filter((item) => (
-      (item.name || "").toLowerCase().includes(term) &&
-      (isAllFilter(mode) || item.mode === mode) &&
-      (isAllFilter(status) || item.status === status)
-    ));
+      const mode = normalizeTournamentMode(
+        $("tournamentModeFilter")?.value || ""
+      );
 
-    container.innerHTML = filtered.length
-      ? filtered.map((item) => `
-        <div class="card">
-          <h3>${escapeHTML(item.name)}</h3>
-          <p>Mode: ${escapeHTML(item.mode)}</p>
-          <p>Status: ${escapeHTML(item.status)}</p>
-          <p>Date: ${formatDate(item.date)}</p>
+      const status = normalizeTournamentStatus(
+        $("tournamentStatusFilter")?.value || ""
+      );
 
-          <button class="btn btn-outline"
-                  data-delete-tournament="${escapeHTML(item.id)}">
-            Delete
-          </button>
-        </div>
-      `).join("")
-      : `<div class="empty-state">কোনো Tournament নেই।</div>`;
+      const filtered = tournaments.filter((item) => (
+        (item.name || "").toLowerCase().includes(term) &&
+        (isAllFilter(mode) ||
+          normalizeTournamentMode(item.mode) === mode) &&
+        (isAllFilter(status) ||
+          normalizeTournamentStatus(item.status) === status)
+      ));
+
+      /*
+        গুরুত্বপূর্ণ:
+        adminTournamentList হলো TABLE-এর TBODY।
+        তাই এখানে DIV নয়, TR এবং TD ব্যবহার করতে হবে।
+      */
+
+      container.innerHTML = filtered.length
+        ? filtered.map((item) => `
+          <tr>
+            <td>
+              <strong>${escapeHTML(item.name || "Tournament")}</strong>
+              <br>
+              <small>${escapeHTML(item.description || "")}</small>
+            </td>
+
+            <td>${escapeHTML(displayTournamentMode(item.mode))}</td>
+
+            <td>${escapeHTML(item.slots ?? "TBA")}</td>
+
+            <td>
+              ${item.registrationOpen === false
+                ? "Closed"
+                : item.registrationOpen === true
+                  ? "Open"
+                  : "Not Set"}
+            </td>
+
+            <td>
+              <span class="status status-${escapeHTML(item.status || "upcoming")}">
+                ${escapeHTML(item.status || "upcoming")}
+              </span>
+            </td>
+
+            <td>
+              <div class="actions">
+                <a class="action-btn"
+                   href="tournament-details.html?id=${encodeURIComponent(item.id)}">
+                  View
+                </a>
+
+                <button type="button"
+                        class="action-btn"
+                        data-delete-tournament="${escapeHTML(item.id)}">
+                  Delete
+                </button>
+              </div>
+            </td>
+          </tr>
+        `).join("")
+        : `
+          <tr>
+            <td colspan="6" class="empty-row">
+              কোনো Tournament পাওয়া যায়নি।
+            </td>
+          </tr>
+        `;
+    }
+
+    const search = $("tournamentSearch");
+    const modeFilter = $("tournamentModeFilter");
+    const statusFilter = $("tournamentStatusFilter");
+
+    if (search) search.oninput = render;
+    if (modeFilter) modeFilter.onchange = render;
+    if (statusFilter) statusFilter.onchange = render;
+
+    render();
+
+  } catch (error) {
+    showError(error);
+
+    container.innerHTML = `
+      <tr>
+        <td colspan="6" class="empty-row">
+          Tournament লোড করা যায়নি। Firebase Permission বা সংযোগ পরীক্ষা করো।
+        </td>
+      </tr>
+    `;
   }
-
-  const search = $("tournamentSearch");
-  const modeFilter = $("tournamentModeFilter");
-  const statusFilter = $("tournamentStatusFilter");
-
-  if (search) search.oninput = render;
-  if (modeFilter) modeFilter.onchange = render;
-  if (statusFilter) statusFilter.onchange = render;
-
-  render();
 }
 
 async function createTournament() {
   adminCheck();
 
   const name = prompt("Tournament Name:");
-  if (!name) return;
+  if (!name || !name.trim()) return;
 
-  const mode = prompt("Mode: Solo / Duo / Squad", "Squad");
-  if (!mode) return;
+  const modeInput = prompt("Mode: Solo / Duo / Squad", "Squad");
+  if (!modeInput) return;
+
+  const mode = displayTournamentMode(modeInput);
+
+  if (!["Solo", "Duo", "Squad"].includes(mode)) {
+    alert("Mode অবশ্যই Solo, Duo অথবা Squad হতে হবে।");
+    return;
+  }
 
   const date = prompt("Date (YYYY-MM-DD):", "");
+  if (date === null) return;
+
   const time = prompt("Time:", "");
-  const slots = Number(prompt("Total Slots:", "12"));
+  if (time === null) return;
+
+  const slotsInput = prompt("Total Slots:", "12");
+  if (slotsInput === null) return;
+
+  const slots = Number(slotsInput);
 
   if (!Number.isFinite(slots) || slots < 1) {
     alert("সঠিক Slot সংখ্যা দাও।");
@@ -1496,23 +1673,29 @@ async function createTournament() {
   const description = prompt("Description:", "") || "";
   const rules = prompt("Tournament Rules:", "") || "";
 
-  await addDoc(collection(db, "tournaments"), {
-    name,
-    mode,
-    date: date || "",
-    time: time || "",
-    slots,
-    description,
-    rules,
-    status: "upcoming",
-    registrationOpen: false,
-    registeredCount: 0,
-    createdAt: serverTimestamp(),
-    createdBy: currentUser.uid
-  });
+  try {
+    await addDoc(collection(db, "tournaments"), {
+      name: name.trim(),
+      mode,
+      date: date.trim(),
+      time: time.trim(),
+      slots,
+      description,
+      rules,
+      status: "upcoming",
+      registrationOpen: false,
+      registeredCount: 0,
+      createdAt: serverTimestamp(),
+      createdBy: currentUser.uid
+    });
 
-  alert("Tournament তৈরি হয়েছে।");
-  await loadAdminTournaments();
+    alert("Tournament তৈরি হয়েছে।");
+
+    await loadAdminTournaments();
+
+  } catch (error) {
+    showError(error);
+  }
 }
 
 async function deleteTournament(id) {
@@ -1520,10 +1703,16 @@ async function deleteTournament(id) {
 
   if (!confirm("এই Tournament Delete করতে চাও?")) return;
 
-  await deleteDoc(doc(db, "tournaments", id));
+  try {
+    await deleteDoc(doc(db, "tournaments", id));
 
-  alert("Tournament Delete হয়েছে।");
-  await loadAdminTournaments();
+    alert("Tournament Delete হয়েছে।");
+
+    await loadAdminTournaments();
+
+  } catch (error) {
+    showError(error);
+  }
 }
 
 /* =====================================================
