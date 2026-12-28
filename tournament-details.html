@@ -32,11 +32,7 @@
       overflow-x: hidden;
     }
 
-    /* NAVIGATION */
-
-    .header {
-      z-index: 1000;
-    }
+    .header { z-index: 1000; }
 
     .header .nav-container {
       display: flex;
@@ -73,11 +69,7 @@
       color: var(--td-gold);
     }
 
-    .menu-toggle {
-      cursor: pointer;
-    }
-
-    /* HERO */
+    .menu-toggle { cursor: pointer; }
 
     .page-hero {
       min-height: 300px;
@@ -108,9 +100,7 @@
       margin: 12px 0;
     }
 
-    .hero-content h1 span {
-      color: var(--td-red);
-    }
+    .hero-content h1 span { color: var(--td-red); }
 
     .hero-content h2 {
       font-size: 13px;
@@ -118,11 +108,7 @@
       color: #c7c7c7;
     }
 
-    /* MAIN SECTION */
-
-    .td-section {
-      padding: 65px 0 80px;
-    }
+    .td-section { padding: 65px 0 80px; }
 
     .td-heading {
       text-align: center;
@@ -142,11 +128,7 @@
       margin-top: 10px;
     }
 
-    .td-heading h2 strong {
-      color: var(--td-red);
-    }
-
-    /* MAIN TOURNAMENT CARD */
+    .td-heading h2 strong { color: var(--td-red); }
 
     #tournamentDetails {
       max-width: 950px;
@@ -174,8 +156,6 @@
       margin-bottom: 20px;
     }
 
-    /* POSTER */
-
     .td-poster-wrap {
       width: 100%;
       max-width: 720px;
@@ -186,9 +166,7 @@
       border: 1px solid rgba(229,185,63,0.25);
     }
 
-    .tournament-poster:has(img[hidden]) {
-      display: none;
-    }
+    .tournament-poster:has(img[hidden]) { display: none; }
 
     .tournament-poster img {
       display: block;
@@ -198,11 +176,7 @@
       background: #080808;
     }
 
-    .tournament-poster img[hidden] {
-      display: none;
-    }
-
-    /* TOURNAMENT TITLE */
+    .tournament-poster img[hidden] { display: none; }
 
     .td-info {
       text-align: center;
@@ -238,8 +212,6 @@
       font-size: 14px;
       line-height: 1.9;
     }
-
-    /* INFORMATION GRID */
 
     .td-details-grid {
       display: grid;
@@ -279,8 +251,6 @@
       line-height: 1.6;
     }
 
-    /* INFORMATION SECTIONS */
-
     .td-info-section {
       padding: 23px;
       margin-top: 20px;
@@ -307,19 +277,13 @@
       overflow-wrap: anywhere;
     }
 
-    .td-info-section p + p {
-      margin-top: 8px;
-    }
-
-    /* ROOM INFORMATION */
+    .td-info-section p + p { margin-top: 8px; }
 
     .td-room-text {
       color: var(--td-muted);
       font-size: 13px;
       line-height: 1.9;
     }
-
-    /* ACTION BUTTONS */
 
     .td-actions {
       display: flex;
@@ -347,7 +311,7 @@
 
     .td-apply-btn {
       background: var(--td-red);
-      color: white;
+      color: white !important;
       border: 1px solid var(--td-red);
       box-shadow: 0 5px 18px rgba(229,9,32,0.16);
     }
@@ -357,9 +321,19 @@
       transform: translateY(-2px);
     }
 
+    .td-apply-btn.is-closed {
+      background: #292929;
+      color: #999 !important;
+      border-color: #444;
+      box-shadow: none;
+      cursor: not-allowed;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
     .td-back-btn {
       background: transparent;
-      color: var(--td-gold);
+      color: var(--td-gold) !important;
       border: 1px solid var(--td-gold);
     }
 
@@ -368,11 +342,7 @@
       transform: translateY(-2px);
     }
 
-    /* FOOTER */
-
-    .footer {
-      border-top: 1px solid rgba(229,185,63,0.15);
-    }
+    .footer { border-top: 1px solid rgba(229,185,63,0.15); }
 
     .footer-content {
       display: grid;
@@ -386,9 +356,7 @@
       font-size: 22px;
     }
 
-    .footer-brand h2 span {
-      color: var(--td-red);
-    }
+    .footer-brand h2 span { color: var(--td-red); }
 
     .footer-brand p {
       color: var(--td-muted);
@@ -436,16 +404,9 @@
       font-size: 11px;
     }
 
-    /* RESPONSIVE */
-
     @media (max-width: 900px) {
-      .header .nav-container {
-        min-height: 68px;
-      }
-
-      .nav-menu {
-        gap: 4px;
-      }
+      .header .nav-container { min-height: 68px; }
+      .nav-menu { gap: 4px; }
 
       .nav-menu a {
         padding: 9px;
@@ -458,9 +419,7 @@
     }
 
     @media (max-width: 768px) {
-      .header .nav-container {
-        flex-wrap: wrap;
-      }
+      .header .nav-container { flex-wrap: wrap; }
 
       .nav-menu {
         display: none;
@@ -474,9 +433,7 @@
         border-radius: 10px;
       }
 
-      .nav-menu.active {
-        display: flex;
-      }
+      .nav-menu.active { display: flex; }
 
       .nav-menu a {
         display: block;
@@ -485,29 +442,13 @@
         font-size: 13px;
       }
 
-      .page-hero {
-        min-height: 240px;
-      }
+      .page-hero { min-height: 240px; }
+      .td-section { padding: 45px 0 55px; }
+      #tournamentDetails { padding: 18px; }
+      .td-details-grid { gap: 10px; }
 
-      .td-section {
-        padding: 45px 0 55px;
-      }
-
-      #tournamentDetails {
-        padding: 18px;
-      }
-
-      .td-details-grid {
-        gap: 10px;
-      }
-
-      .td-detail-card {
-        padding: 17px 10px;
-      }
-
-      .td-info-section {
-        padding: 18px;
-      }
+      .td-detail-card { padding: 17px 10px; }
+      .td-info-section { padding: 18px; }
 
       .footer-content {
         grid-template-columns: 1fr;
@@ -536,18 +477,14 @@
         gap: 9px;
       }
 
-      .td-detail-card {
-        padding: 15px 7px;
-      }
+      .td-detail-card { padding: 15px 7px; }
 
       .td-detail-card h3 {
         font-size: 9px;
         letter-spacing: 0.4px;
       }
 
-      .td-detail-card p {
-        font-size: 12px;
-      }
+      .td-detail-card p { font-size: 12px; }
 
       .td-actions {
         flex-direction: column;
@@ -559,9 +496,7 @@
         min-width: 0;
       }
 
-      .footer-links {
-        gap: 11px;
-      }
+      .footer-links { gap: 11px; }
 
       .footer-bottom {
         flex-direction: column;
@@ -573,7 +508,6 @@
 
 <body>
 
-  <!-- HEADER -->
   <header class="header">
     <div class="container nav-container">
 
@@ -600,8 +534,6 @@
     </div>
   </header>
 
-
-  <!-- HERO -->
   <section class="hero page-hero">
     <div class="hero-overlay"></div>
 
@@ -612,10 +544,7 @@
     </div>
   </section>
 
-
-  <!-- MAIN CONTENT -->
   <main>
-
     <section class="section td-section">
       <div class="container">
 
@@ -628,44 +557,25 @@
 
           <div class="empty-state" id="tournamentLoading">
             <h3>LOADING TOURNAMENT</h3>
-            <p>
-              Tournament information will appear here when published.
-            </p>
+            <p>Tournament information will appear here when published.</p>
 
             <a href="tournaments.html" class="btn btn-secondary">
               BACK TO TOURNAMENTS
             </a>
           </div>
 
-
           <div id="tournamentContent" hidden>
 
-            <!-- POSTER -->
             <div class="tournament-poster td-poster-wrap">
-              <img
-                id="tournamentPoster"
-                src=""
-                alt="Tournament Poster"
-                hidden
-              >
+              <img id="tournamentPoster" src="" alt="Tournament Poster" hidden>
             </div>
 
-
-            <!-- TITLE -->
             <div class="tournament-info td-info">
-              <span class="profile-status" id="tournamentStatus">
-                STATUS
-              </span>
-
+              <span class="profile-status" id="tournamentStatus">UPCOMING</span>
               <h2 id="tournamentName">Tournament Name</h2>
-
-              <p id="tournamentDescription">
-                Tournament description.
-              </p>
+              <p id="tournamentDescription">Tournament description.</p>
             </div>
 
-
-            <!-- DETAILS -->
             <div class="roles-grid td-details-grid">
 
               <div class="role-card td-detail-card">
@@ -700,8 +610,6 @@
 
             </div>
 
-
-            <!-- RULES -->
             <div class="profile-about td-info-section">
               <h3>TOURNAMENT RULES</h3>
               <div id="tournamentRules">
@@ -709,8 +617,6 @@
               </div>
             </div>
 
-
-            <!-- ROOM INFORMATION -->
             <div class="profile-about td-info-section">
               <h3>ROOM INFORMATION</h3>
               <p class="td-room-text">
@@ -719,35 +625,28 @@
               </p>
             </div>
 
-
-            <!-- REGISTRATION ACTIONS -->
             <div class="td-actions">
 
               <a
                 href="register-tournament.html"
-                class="btn btn-primary td-apply-btn"
+                class="btn td-apply-btn"
                 id="registerTournamentBtn"
-              >
-                APPLY FOR THIS TOURNAMENT
-              </a>
+                aria-label="Apply for this tournament"
+              >APPLY NOW</a>
 
-              <a href="tournaments.html" class="btn btn-secondary td-back-btn">
+              <a href="tournaments.html" class="btn td-back-btn">
                 BACK TO ALL TOURNAMENTS
               </a>
 
             </div>
 
           </div>
-
         </article>
 
       </div>
     </section>
-
   </main>
 
-
-  <!-- FOOTER -->
   <footer class="footer">
     <div class="container">
 
@@ -780,8 +679,6 @@
     </div>
   </footer>
 
-
-  <!-- MENU SCRIPT -->
   <script>
     const menuToggle = document.getElementById("menuToggle");
     const navMenu = document.getElementById("navMenu");
@@ -797,9 +694,17 @@
         });
       });
     }
+
+    // Initial button label is APPLY NOW.
+    // app.js may change it to REGISTRATION CLOSED when the event has passed.
+    const applyButton = document.getElementById("registerTournamentBtn");
+
+    if (applyButton) {
+      applyButton.textContent = "APPLY NOW";
+      applyButton.classList.remove("is-closed");
+    }
   </script>
 
-  <!-- MAIN APP -->
   <script type="module" src="app.js"></script>
 
 </body>
