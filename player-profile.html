@@ -15,10 +15,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    /* =========================================
-       RXP PLAYER PROFILE - PAGE ONLY DESIGN
-    ========================================= */
-
     body.rxp-profile {
       margin: 0;
       background: #090909;
@@ -27,15 +23,8 @@
       overflow-x: hidden;
     }
 
-    .rxp-profile * {
-      box-sizing: border-box;
-    }
-
-    .rxp-profile a {
-      text-decoration: none;
-    }
-
-    /* HEADER */
+    .rxp-profile * { box-sizing: border-box; }
+    .rxp-profile a { text-decoration: none; }
 
     .rp-header {
       position: sticky;
@@ -87,9 +76,7 @@
       white-space: nowrap;
     }
 
-    .rp-logo-text strong {
-      color: #e32636;
-    }
+    .rp-logo-text strong { color: #e32636; }
 
     .rp-nav-menu {
       display: flex;
@@ -142,8 +129,6 @@
       cursor: pointer;
     }
 
-    /* HERO */
-
     .rp-hero {
       position: relative;
       min-height: 260px;
@@ -171,10 +156,7 @@
         0 0 0 70px rgba(227, 38, 54, 0.02);
     }
 
-    .rp-hero-content {
-      position: relative;
-      z-index: 1;
-    }
+    .rp-hero-content { position: relative; z-index: 1; }
 
     .rp-hero-tag {
       color: #e7bd56;
@@ -193,9 +175,7 @@
       line-height: 1.25;
     }
 
-    .rp-hero h1 span {
-      color: #e32636;
-    }
+    .rp-hero h1 span { color: #e32636; }
 
     .rp-hero h2 {
       margin: 12px 0 0;
@@ -205,11 +185,7 @@
       letter-spacing: 5px;
     }
 
-    /* MAIN SECTION */
-
-    .rp-section {
-      padding: 65px 20px 75px;
-    }
+    .rp-section { padding: 65px 20px 75px; }
 
     .rp-container {
       width: 100%;
@@ -236,9 +212,7 @@
       letter-spacing: 1px;
     }
 
-    .rp-section-heading h2 strong {
-      color: #e32636;
-    }
+    .rp-section-heading h2 strong { color: #e32636; }
 
     .rp-heading-line {
       width: 65px;
@@ -247,8 +221,6 @@
       border-radius: 5px;
       background: linear-gradient(90deg, #e32636, #e7bd56);
     }
-
-    /* PROFILE CARD */
 
     .rp-profile-card {
       position: relative;
@@ -265,8 +237,6 @@
       height: 4px;
       background: linear-gradient(90deg, #9e101c, #f04444, #d6a52c);
     }
-
-    /* LOADING / EMPTY STATE */
 
     .rp-empty-state {
       padding: 65px 20px;
@@ -302,8 +272,6 @@
       line-height: 1.8;
     }
 
-    /* PROFILE DETAILS */
-
     .rp-profile-details {
       display: grid;
       grid-template-columns: 290px 1fr;
@@ -311,8 +279,6 @@
       padding: 38px;
       align-items: start;
     }
-
-    /* PLAYER IMAGE */
 
     .rp-profile-image-area {
       position: relative;
@@ -327,8 +293,7 @@
       overflow: hidden;
       border-radius: 14px;
       border: 2px solid #a91e2b;
-      background:
-        radial-gradient(circle at center, #292929, #111);
+      background: radial-gradient(circle at center, #292929, #111);
       box-shadow:
         0 0 25px rgba(227, 38, 54, 0.14),
         0 0 0 7px rgba(227, 38, 54, 0.05);
@@ -361,11 +326,7 @@
       letter-spacing: 2px;
     }
 
-    /* PLAYER INFO */
-
-    .rp-profile-info {
-      min-width: 0;
-    }
+    .rp-profile-info { min-width: 0; }
 
     .rp-profile-status {
       display: inline-flex;
@@ -405,8 +366,6 @@
       margin-bottom: 25px;
     }
 
-    /* INFORMATION GRID */
-
     .rp-info-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -445,11 +404,7 @@
       overflow-wrap: anywhere;
     }
 
-    .rp-info-item.rp-highlight .rp-info-value {
-      color: #e7bd56;
-    }
-
-    /* ABOUT */
+    .rp-info-item.rp-highlight .rp-info-value { color: #e7bd56; }
 
     .rp-profile-about {
       margin-top: 22px;
@@ -476,8 +431,6 @@
       overflow-wrap: anywhere;
       white-space: pre-wrap;
     }
-
-    /* ACTION BUTTON */
 
     .rp-section-action {
       display: flex;
@@ -507,8 +460,6 @@
       transform: translateY(-2px);
     }
 
-    /* FOOTER */
-
     .rp-footer {
       background: #060606;
       border-top: 1px solid #292929;
@@ -533,9 +484,7 @@
       font-size: 19px;
     }
 
-    .rp-footer-brand h2 span {
-      color: #e32636;
-    }
+    .rp-footer-brand h2 span { color: #e32636; }
 
     .rp-footer-brand p {
       color: #777;
@@ -562,9 +511,7 @@
       transition: 0.2s;
     }
 
-    .rp-footer-links a:hover {
-      color: #e32636;
-    }
+    .rp-footer-links a:hover { color: #e32636; }
 
     .rp-footer-bottom {
       padding-top: 18px;
@@ -581,17 +528,9 @@
       font-size: 10px;
     }
 
-    /* RESPONSIVE */
-
     @media (max-width: 1050px) {
-      .rp-nav-container {
-        flex-wrap: wrap;
-      }
-
-      .rp-nav-menu {
-        gap: 2px;
-      }
-
+      .rp-nav-container { flex-wrap: wrap; }
+      .rp-nav-menu { gap: 2px; }
       .rp-nav-menu a {
         padding: 9px 7px;
         font-size: 10px;
@@ -599,13 +538,8 @@
     }
 
     @media (max-width: 850px) {
-      .rp-nav-container {
-        min-height: 70px;
-      }
-
-      .rp-menu-toggle {
-        display: block;
-      }
+      .rp-nav-container { min-height: 70px; }
+      .rp-menu-toggle { display: block; }
 
       .rp-nav-menu {
         display: none;
@@ -622,9 +556,7 @@
         gap: 5px;
       }
 
-      .rp-nav-menu.active {
-        display: flex;
-      }
+      .rp-nav-menu.active { display: flex; }
 
       .rp-nav-menu a {
         padding: 12px 14px;
@@ -642,23 +574,13 @@
         padding: 28px;
       }
 
-      .rp-profile-image {
-        max-width: 220px;
-      }
-
-      .rp-profile-info {
-        width: 100%;
-      }
+      .rp-profile-image { max-width: 220px; }
+      .rp-profile-info { width: 100%; }
     }
 
     @media (max-width: 520px) {
-      .rp-nav-container {
-        padding: 12px 16px;
-      }
-
-      .rp-logo-text {
-        font-size: 11px;
-      }
+      .rp-nav-container { padding: 12px 16px; }
+      .rp-logo-text { font-size: 11px; }
 
       .rp-hero {
         min-height: 220px;
@@ -675,51 +597,27 @@
         letter-spacing: 3px;
       }
 
-      .rp-section {
-        padding: 45px 14px 55px;
-      }
-
-      .rp-section-heading {
-        margin-bottom: 25px;
-      }
+      .rp-section { padding: 45px 14px 55px; }
+      .rp-section-heading { margin-bottom: 25px; }
 
       .rp-profile-details {
         padding: 22px 15px;
         gap: 25px;
       }
 
-      .rp-profile-image {
-        max-width: 190px;
-      }
-
-      .rp-profile-info h2 {
-        font-size: 23px;
-      }
+      .rp-profile-image { max-width: 190px; }
+      .rp-profile-info h2 { font-size: 23px; }
 
       .rp-info-grid {
         grid-template-columns: 1fr 1fr;
         gap: 9px;
       }
 
-      .rp-info-item {
-        padding: 12px 10px;
-      }
-
-      .rp-info-label {
-        font-size: 9px;
-      }
-
-      .rp-info-value {
-        font-size: 11px;
-      }
-
-      .rp-profile-about {
-        padding: 16px;
-      }
-
-      .rp-empty-state {
-        padding: 45px 15px;
-      }
+      .rp-info-item { padding: 12px 10px; }
+      .rp-info-label { font-size: 9px; }
+      .rp-info-value { font-size: 11px; }
+      .rp-profile-about { padding: 16px; }
+      .rp-empty-state { padding: 45px 15px; }
 
       .rp-footer-content {
         flex-direction: column;
@@ -733,16 +631,13 @@
     }
 
     @media (max-width: 350px) {
-      .rp-info-grid {
-        grid-template-columns: 1fr;
-      }
+      .rp-info-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 
 <body class="rxp-profile">
 
-  <!-- HEADER -->
   <header class="rp-header">
     <div class="rp-nav-container">
 
@@ -775,7 +670,6 @@
     </div>
   </header>
 
-  <!-- HERO -->
   <section class="rp-hero">
     <div class="rp-hero-content">
       <p class="rp-hero-tag">OFFICIAL PLAYER PROFILE</p>
@@ -784,7 +678,6 @@
     </div>
   </section>
 
-  <!-- MAIN -->
   <main>
     <section class="rp-section">
       <div class="rp-container">
@@ -797,7 +690,6 @@
 
         <div class="rp-profile-card" id="playerProfile">
 
-          <!-- LOADING / EMPTY STATE -->
           <div class="rp-empty-state" id="profileLoading">
             <div class="rp-empty-icon">RX</div>
             <h3>PLAYER PROFILE</h3>
@@ -811,10 +703,8 @@
             </a>
           </div>
 
-          <!-- PLAYER DETAILS -->
           <div class="rp-profile-details" id="profileDetails" hidden>
 
-            <!-- PLAYER PHOTO -->
             <div class="rp-profile-image-area">
               <div class="rp-profile-image">
 
@@ -836,7 +726,6 @@
               </p>
             </div>
 
-            <!-- PLAYER INFORMATION -->
             <div class="rp-profile-info">
 
               <span class="rp-profile-status">
@@ -855,20 +744,6 @@
                 <div class="rp-info-item rp-highlight">
                   <span class="rp-info-label">Player UID</span>
                   <strong class="rp-info-value" id="profileUid">
-                    Not available
-                  </strong>
-                </div>
-
-                <div class="rp-info-item">
-                  <span class="rp-info-label">Player Level</span>
-                  <strong class="rp-info-value" id="profileLevel">
-                    Not available
-                  </strong>
-                </div>
-
-                <div class="rp-info-item">
-                  <span class="rp-info-label">Current Rank</span>
-                  <strong class="rp-info-value" id="profileRank">
                     Not available
                   </strong>
                 </div>
@@ -896,7 +771,6 @@
 
               </div>
 
-              <!-- ABOUT -->
               <div class="rp-profile-about">
                 <h3>ABOUT PLAYER</h3>
                 <p id="profileAbout">
@@ -909,7 +783,6 @@
 
         </div>
 
-        <!-- BACK BUTTON -->
         <div class="rp-section-action">
           <a href="players.html" class="rp-back-button">
             ← VIEW ALL PLAYERS
@@ -920,7 +793,6 @@
     </section>
   </main>
 
-  <!-- FOOTER -->
   <footer class="rp-footer">
     <div class="rp-footer-container">
 
@@ -953,7 +825,6 @@
     </div>
   </footer>
 
-  <!-- MENU SCRIPT -->
   <script>
     const menuToggle = document.getElementById("menuToggle");
     const navMenu = document.getElementById("navMenu");
@@ -975,7 +846,6 @@
     }
   </script>
 
-  <!-- FIREBASE / APP SCRIPT -->
   <script type="module" src="app.js"></script>
 
 </body>
