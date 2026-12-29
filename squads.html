@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,7 +6,7 @@
   <meta name="theme-color" content="#090909">
 
   <title>Our Squads | Royal X Prime</title>
-  <meta name="description" content="Explore the four squads of Royal X Prime esports team.">
+  <meta name="description" content="Explore the approved squads and members of Royal X Prime.">
 
   <link rel="stylesheet" href="style.css">
 
@@ -16,9 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    /* ==================================
-       SQUADS PAGE NAVIGATION
-    ================================== */
+    /* NAVIGATION */
 
     .header .nav-container {
       display: flex;
@@ -46,7 +43,8 @@
       cursor: pointer;
     }
 
-    /* GOLDEN ADMIN PANEL */
+    /* ADMIN BUTTON */
+
     .header .nav-menu a.admin-nav-link,
     .footer-links a.admin-nav-link {
       color: #f2c14e !important;
@@ -65,7 +63,128 @@
       border-color: #f2c14e;
     }
 
+    /* DYNAMIC SQUADS */
+
+    .squad-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      margin-top: 35px;
+    }
+
+    .squad-card {
+      position: relative;
+      padding: 25px;
+      border: 1px solid rgba(242, 193, 78, 0.25);
+      border-radius: 12px;
+      background: linear-gradient(145deg, #171717, #0c0c0c);
+      overflow: hidden;
+      transition: 0.3s ease;
+    }
+
+    .squad-card:hover {
+      transform: translateY(-5px);
+      border-color: #f2c14e;
+      box-shadow: 0 10px 30px rgba(242, 193, 78, 0.08);
+    }
+
+    .squad-number {
+      color: #f2c14e;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .squad-card h3 {
+      color: #fff;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 21px;
+      margin-bottom: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    .squad-subtitle {
+      color: #f2c14e;
+      font-size: 11px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .squad-description {
+      color: #aaa;
+      font-size: 13px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+      overflow-wrap: anywhere;
+    }
+
+    .squad-members {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 15px;
+      margin: 15px 0 20px;
+    }
+
+    .squad-members h4 {
+      color: #f2c14e;
+      font-size: 12px;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    .squad-member {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .squad-member:last-child {
+      border-bottom: none;
+    }
+
+    .squad-member-name {
+      color: #eee;
+      font-size: 12px;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    .squad-member-role {
+      color: #f2c14e;
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    .squad-loading,
+    .squad-empty,
+    .squad-error {
+      grid-column: 1 / -1;
+      padding: 35px 20px;
+      text-align: center;
+      border: 1px dashed rgba(242,193,78,0.35);
+      border-radius: 10px;
+      color: #aaa;
+      background: #111;
+      line-height: 1.8;
+    }
+
+    .squad-error {
+      color: #ff7777;
+      border-color: rgba(255,80,80,0.3);
+    }
+
+    .squad-card .btn {
+      display: inline-block;
+      text-align: center;
+      width: 100%;
+    }
+
     /* MOBILE NAVIGATION */
+
     @media (max-width: 900px) {
       .header .nav-container {
         flex-wrap: wrap;
@@ -155,7 +274,6 @@
       </button>
 
       <nav class="nav-menu" id="navMenu">
-
         <a href="index.html">Home</a>
         <a href="players.html">Our Players</a>
         <a href="squads.html" class="active" aria-current="page">Squads</a>
@@ -167,12 +285,10 @@
         <a href="admin.html" class="rxp-admin-link admin-nav-link">
           <span>✦</span> Admin Panel
         </a>
-
       </nav>
 
     </div>
   </header>
-
 
   <!-- HERO -->
   <section class="hero page-hero">
@@ -181,97 +297,43 @@
     <div class="container hero-content">
       <p class="hero-tag">OUR TEAM DIVISIONS</p>
       <h1>OUR <span>SQUADS</span></h1>
-      <h2>FOUR SQUADS. ONE FAMILY.</h2>
+      <h2>ONE COMMUNITY. ONE FAMILY.</h2>
 
       <p class="hero-description">
-        Discover the squads representing Royal X Prime.
+        Discover the official squads representing Royal X Prime.
       </p>
     </div>
   </section>
 
-
-  <!-- MAIN CONTENT -->
   <main>
 
+    <!-- DYNAMIC SQUADS -->
     <section class="section squads-section">
       <div class="container">
 
         <div class="section-heading">
           <span>TEAM DIVISIONS</span>
-          <h2>CHOOSE YOUR <strong>SQUAD</strong></h2>
+          <h2>OUR <strong>TEAMS</strong></h2>
           <p>
-            Explore our team divisions and their approved members.
+            Explore our approved squads and their members.
           </p>
         </div>
 
-        <!-- SQUAD GRID -->
-        <div class="squad-grid">
+        <!--
+          Squad cards will be loaded from Firestore by app.js.
+          Only approved squads should appear here.
+        -->
 
-          <!-- SQUAD 01 -->
-          <article class="squad-card">
-            <div class="squad-number">01</div>
-            <h3>Squad 01</h3>
-            <p class="squad-subtitle">ROYAL X PRIME</p>
+        <div class="squad-grid" id="squadGrid">
 
-            <div class="squad-members" id="squad01Members">
-              <p>Approved members will appear here.</p>
-            </div>
-
-            <a href="players.html?squad=Squad%2001" class="btn btn-secondary">
-              VIEW PLAYERS
-            </a>
-          </article>
-
-          <!-- SQUAD 02 -->
-          <article class="squad-card">
-            <div class="squad-number">02</div>
-            <h3>Squad 02</h3>
-            <p class="squad-subtitle">ROYAL X PRIME</p>
-
-            <div class="squad-members" id="squad02Members">
-              <p>Approved members will appear here.</p>
-            </div>
-
-            <a href="players.html?squad=Squad%2002" class="btn btn-secondary">
-              VIEW PLAYERS
-            </a>
-          </article>
-
-          <!-- SQUAD 03 -->
-          <article class="squad-card">
-            <div class="squad-number">03</div>
-            <h3>Squad 03</h3>
-            <p class="squad-subtitle">ROYAL X PRIME</p>
-
-            <div class="squad-members" id="squad03Members">
-              <p>Approved members will appear here.</p>
-            </div>
-
-            <a href="players.html?squad=Squad%2003" class="btn btn-secondary">
-              VIEW PLAYERS
-            </a>
-          </article>
-
-          <!-- SQUAD 04 -->
-          <article class="squad-card">
-            <div class="squad-number">04</div>
-            <h3>Squad 04</h3>
-            <p class="squad-subtitle">ROYAL X PRIME</p>
-
-            <div class="squad-members" id="squad04Members">
-              <p>Approved members will appear here.</p>
-            </div>
-
-            <a href="players.html?squad=Squad%2004" class="btn btn-secondary">
-              VIEW PLAYERS
-            </a>
-          </article>
+          <div class="squad-loading">
+            Loading squads...
+          </div>
 
         </div>
 
       </div>
     </section>
-
 
     <!-- PLAYER ROLES -->
     <section class="section roles-section">
@@ -310,16 +372,15 @@
       </div>
     </section>
 
-
     <!-- JOIN -->
     <section class="join-section">
       <div class="container">
 
         <div class="section-heading">
           <span>JOIN OUR COMMUNITY</span>
-          <h2>FIND YOUR <strong>PLACE</strong></h2>
+          <h2>BUILD YOUR <strong>SQUAD</strong></h2>
           <p>
-            Apply to join Royal X Prime and get considered for a squad.
+            Apply as a squad captain and submit your complete five-player team.
           </p>
         </div>
 
@@ -331,7 +392,6 @@
     </section>
 
   </main>
-
 
   <!-- FOOTER -->
   <footer class="footer">
@@ -370,8 +430,7 @@
     </div>
   </footer>
 
-
-  <!-- MOBILE MENU SCRIPT -->
+  <!-- MOBILE MENU -->
   <script>
     const menuToggle = document.getElementById("menuToggle");
     const navMenu = document.getElementById("navMenu");
