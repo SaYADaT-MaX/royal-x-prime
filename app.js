@@ -2,7 +2,7 @@
    ROYAL X PRIME (RXP)
    Main JavaScript Application
    File: app.js
-   Updated: Tournament Status & Results Management FIX
+   Updated: Dynamic Squads & Squad Applications
 ===================================================== */
 
 import {
@@ -30,7 +30,8 @@ import {
   deleteDoc,
   query,
   where,
-  serverTimestamp
+  serverTimestamp,
+  writeBatch
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 /* =====================================================
@@ -43,6 +44,8 @@ const page = location.pathname.split("/").pop() || "index.html";
 let currentUser = null;
 let isAdmin = false;
 let adminPlayersCache = [];
+let adminSquadApplicationsCache = [];
+let adminSquadsCache = [];
 
 function escapeHTML(value = "") {
   return String(value).replace(/[&<>"']/g, (char) => ({
@@ -114,7 +117,7 @@ function showError(error, messageId = null) {
   let message = "একটি সমস্যা হয়েছে। আবার চেষ্টা করো।";
 
   if (error?.code === "permission-denied") {
-    message = "Firebase Permission Denied.";
+    message = "Firebase Permission Denied. Firestore Rules পরীক্ষা করতে হবে।";
   } else if (error?.code === "auth/popup-closed-by-user") {
     message = "Login বাতিল করা হয়েছে।";
   } else if (error?.code === "auth/unauthorized-domain") {
@@ -256,18 +259,8 @@ function normalizeTournamentStatus(value) {
     : "upcoming";
 }
 
-/*
-  IMPORTANT FIX:
-  "all" filter-কে কখনো "upcoming" বানানো যাবে না।
-  Public এবং Admin Tournament Filter দুটোতেই এই
-  function ব্যবহার করা হবে।
-*/
-
 function normalizeTournamentStatusFilter(value) {
-  if (isAllFilter(value)) {
-    return "all";
-  }
-
+  if (isAllFilter(value)) return "all";
   return normalizeTournamentStatus(value);
 }
 
@@ -328,6 +321,36 @@ document.addEventListener("click", (event) => {
 });
 
 /* =====================================================
+   SAVE LOGIN ACCOUNT
+===================================================== */
+
+async function saveLoginAccount(user) {
+  if (!user) return;
+
+  try {
+    const userRef = doc(db, "users", user.uid);
+    const userSnap = await getDoc(userRef);
+
+    const userData = {
+      uid: user.uid,
+      email: user.email || "",
+      displayName: user.displayName || "",
+      photoURL: user.photoURL || "",
+      lastLoginAt: serverTimestamp()
+    };
+
+    if (!userSnap.exists()) {
+      userData.firstLoginAt = serverTimestamp();
+    }
+
+    await setDoc(userRef, userData, { merge: true });
+
+  } catch (error) {
+    console.error("User account save error:", error);
+  }
+}
+
+/* =====================================================
    AUTH STATE
 ===================================================== */
 
@@ -339,6 +362,17 @@ async function handleAuthState(user) {
     user.email &&
     user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()
   );
+
+  if (user) {
+    await saveLoginAccount(user);
+  }
+
+  // Captain email auto-fill
+  const captainEmailInput = $("squadPlayer1Email");
+
+  if (captainEmailInput) {
+    captainEmailInput.value = user?.email || "";
+  }
 
   if (isAdminPage()) {
     if (!user || !isAdmin) {
@@ -391,6 +425,20 @@ async function handleAuthState(user) {
         );
       }, { once: true });
     }
+
+    const squadForm = $("squadApplicationForm");
+
+    if (squadForm) {
+      squadForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        showMessage(
+          "squadApplicationMessage",
+          "Squad Application জমা দিতে আগে Google Login করো।",
+          "error"
+        );
+      }, { once: true });
+    }
   }
 }
 
@@ -413,31 +461,24 @@ async function submitApplication(event) {
 
   const nickname = $("nickname")?.value.trim();
   const uid = $("uid")?.value.trim();
-  const level = Number($("level")?.value);
-  const rank = $("rank")?.value;
   const mainRole = $("mainRole")?.value;
   const secondRole = $("secondRole")?.value || "";
-  const preferredSquad = $("preferredSquad")?.value;
   const about = $("about")?.value.trim() || "";
 
-  if (!nickname || !uid || !level || !rank || !mainRole || !preferredSquad) {
-    showMessage("applicationMessage", "সব প্রয়োজনীয় তথ্য পূরণ করো।", "error");
-    return;
-  }
-
-  if (!Number.isFinite(level) || level < 1 || level > 100) {
-    showMessage("applicationMessage", "সঠিক Player Level দাও।", "error");
+  if (!nickname || !uid || !mainRole) {
+    showMessage(
+      "applicationMessage",
+      "Nickname, UID এবং Main Role পূরণ করো।",
+      "error"
+    );
     return;
   }
 
   const data = {
     nickname,
     uid,
-    level,
-    rank,
     mainRole,
     secondRole,
-    preferredSquad,
     about,
     status: "pending",
     photoConsent: Boolean($("photoConsent")?.checked),
@@ -459,6 +500,7 @@ async function submitApplication(event) {
     );
 
     form.reset();
+
   } catch (error) {
     showError(error, "applicationMessage");
   } finally {
@@ -475,6 +517,169 @@ async function getMyApplication() {
 
   const snap = await getDoc(doc(db, "applications", currentUser.uid));
   return snap.exists() ? snap.data() : null;
+}
+
+/* =====================================================
+   SQUAD APPLICATION SUBMISSION
+===================================================== */
+
+function getSquadMemberFromForm(number) {
+  const nickname = $(`squadPlayer${number}Nickname`)?.value.trim() || "";
+  const uid = $(`squadPlayer${number}Uid`)?.value.trim() || "";
+  const mainRole = $(`squadPlayer${number}MainRole`)?.value || "";
+  const secondRole = $(`squadPlayer${number}SecondRole`)?.value || "";
+  const email = number === 1
+    ? currentUser?.email || ""
+    : $(`squadPlayer${number}Email`)?.value.trim() || "";
+
+  const positions = {
+    1: "Captain",
+    2: "Main Member",
+    3: "Main Member",
+    4: "Main Member",
+    5: "Substitute"
+  };
+
+  return {
+    nickname,
+    uid,
+    email,
+    mainRole,
+    secondRole,
+    position: positions[number]
+  };
+}
+
+async function submitSquadApplication(event) {
+  event.preventDefault();
+
+  if (!currentUser) {
+    showMessage(
+      "squadApplicationMessage",
+      "Squad Application জমা দিতে আগে Google Login করো।",
+      "error"
+    );
+    return;
+  }
+
+  const form = $("squadApplicationForm");
+  const button = $("submitSquadApplication");
+
+  if (!form) return;
+
+  const squadName = $("squadName")?.value.trim() || "";
+  const description = $("squadDescription")?.value.trim() || "";
+  const primaryContact = $("primaryContact")?.value.trim() || "";
+  const secondaryContact = $("secondaryContact")?.value.trim() || "";
+
+  if (!squadName || !description || !primaryContact) {
+    showMessage(
+      "squadApplicationMessage",
+      "Squad Name, Description এবং Primary Contact পূরণ করো।",
+      "error"
+    );
+    return;
+  }
+
+  if (!$("agreeSquadApplication")?.checked) {
+    showMessage(
+      "squadApplicationMessage",
+      "Squad Application-এর শর্তে সম্মতি দিতে হবে।",
+      "error"
+    );
+    return;
+  }
+
+  const members = [1, 2, 3, 4, 5].map(getSquadMemberFromForm);
+
+  const invalidMember = members.find((member) => (
+    !member.nickname ||
+    !member.uid ||
+    !member.email ||
+    !member.mainRole
+  ));
+
+  if (invalidMember) {
+    showMessage(
+      "squadApplicationMessage",
+      "পাঁচজন সদস্যের Nickname, UID, Email এবং Main Role পূরণ করতে হবে।",
+      "error"
+    );
+    return;
+  }
+
+  const uidList = members.map((member) => member.uid);
+
+  if (new Set(uidList).size !== uidList.length) {
+    showMessage(
+      "squadApplicationMessage",
+      "একই Free Fire UID একাধিক সদস্যের জন্য ব্যবহার করা যাবে না।",
+      "error"
+    );
+    return;
+  }
+
+  const emailList = members.map(
+    (member) => member.email.toLowerCase()
+  );
+
+  if (new Set(emailList).size !== emailList.length) {
+    showMessage(
+      "squadApplicationMessage",
+      "একই Email একাধিক সদস্যের জন্য ব্যবহার করা যাবে না।",
+      "error"
+    );
+    return;
+  }
+
+  const applicationData = {
+    squadName,
+    description,
+    primaryContact,
+    secondaryContact,
+
+    captainUid: currentUser.uid,
+    captainEmail: currentUser.email || "",
+
+    members,
+
+    status: "pending",
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp()
+  };
+
+  try {
+    setButtonLoading(button, true, "Submit Squad Application");
+
+    await addDoc(
+      collection(db, "squadApplications"),
+      applicationData
+    );
+
+    showMessage(
+      "squadApplicationMessage",
+      "Squad Application সফলভাবে জমা হয়েছে। Admin Review করার পর জানানো হবে।",
+      "success"
+    );
+
+    form.reset();
+
+    if ($("squadPlayer1Email")) {
+      $("squadPlayer1Email").value = currentUser.email || "";
+    }
+
+  } catch (error) {
+    showError(error, "squadApplicationMessage");
+  } finally {
+    setButtonLoading(button, false, "Submit Squad Application");
+  }
+}
+
+if ($("squadApplicationForm")) {
+  $("squadApplicationForm").addEventListener(
+    "submit",
+    submitSquadApplication
+  );
 }
 
 /* =====================================================
@@ -619,45 +824,99 @@ async function loadPlayerProfile() {
 }
 
 /* =====================================================
-   SQUADS
+   PUBLIC SQUADS - DYNAMIC FIRESTORE DATA
 ===================================================== */
 
 async function loadSquads() {
-  const containers = [
+  const container = $("squadGrid");
+
+  // Compatibility with older squad page
+  const oldContainers = [
     "squad01Members",
     "squad02Members",
     "squad03Members",
     "squad04Members"
   ];
 
-  if (!containers.some((id) => $(id))) return;
+  if (!container && !oldContainers.some((id) => $(id))) return;
 
   try {
+    const snapshot = await getDocs(collection(db, "squads"));
+
+    const squads = snapshot.docs.map((item) => ({
+      id: item.id,
+      ...item.data()
+    }));
+
+    const activeSquads = squads.filter(
+      (squad) => squad.status !== "inactive"
+    );
+
+    if (container) {
+      container.innerHTML = activeSquads.length
+        ? activeSquads.map((squad) => {
+            const members = Array.isArray(squad.members)
+              ? squad.members
+              : [];
+
+            return `
+              <article class="card squad-card">
+
+                <h3>${escapeHTML(squad.name || "RXP Squad")}</h3>
+
+                <p>${escapeHTML(squad.description || "")}</p>
+
+                <p class="player-meta">
+                  ${members.length} Members
+                </p>
+
+                <div class="squad-members">
+                  ${members.length
+                    ? members.map((member) => `
+                      <div class="squad-member">
+                        <strong>${escapeHTML(member.nickname || "Player")}</strong>
+                        <span>${escapeHTML(member.position || "Member")}</span>
+                        <span>${escapeHTML(member.mainRole || "Player")}</span>
+                      </div>
+                    `).join("")
+                    : `<div class="empty-state">No Members</div>`
+                  }
+                </div>
+
+              </article>
+            `;
+          }).join("")
+        : `<div class="empty-state">এখনো কোনো Squad অনুমোদিত হয়নি।</div>`;
+
+      return;
+    }
+
+    // Old page fallback
     const players = await getApprovedPlayers();
 
-    const squads = {
-      "Squad 01": [],
-      "Squad 02": [],
-      "Squad 03": [],
-      "Squad 04": []
-    };
+    oldContainers.forEach((id, index) => {
+      const element = $(id);
+      if (!element) return;
 
-    players.forEach((player) => {
-      const squad = player.preferredSquad || player.squad;
-      if (squads[squad]) squads[squad].push(player);
-    });
+      const squadName = `Squad 0${index + 1}`;
 
-    Object.entries(squads).forEach(([name, members], index) => {
-      const container = $(containers[index]);
-      if (!container) return;
+      const members = players.filter(
+        (player) =>
+          (player.preferredSquad || player.squad) === squadName
+      );
 
-      container.innerHTML = members.length
+      element.innerHTML = members.length
         ? members.map(playerCard).join("")
         : `<div class="empty-state">এই Squad-এ এখনো কোনো Player নেই।</div>`;
     });
 
   } catch (error) {
     showError(error);
+
+    if (container) {
+      container.innerHTML =
+        `<div class="empty-state">Squad লোড করা যায়নি।</div>`;
+    }
   }
 }
 
@@ -760,13 +1019,6 @@ async function loadTournaments() {
       const mode = normalizeTournamentMode(
         $("tournamentModeFilter")?.value || ""
       );
-
-      /*
-        FIX:
-        আগে normalizeTournamentStatus("all") করলে
-        সেটি "upcoming" হয়ে যাচ্ছিল।
-        এখন "all" আলাদাভাবে সংরক্ষিত থাকবে।
-      */
 
       const status = normalizeTournamentStatusFilter(
         $("tournamentStatusFilter")?.value || ""
@@ -1809,10 +2061,10 @@ async function loadAdminApplications() {
         <div class="card">
           <h3>${escapeHTML(item.nickname)}</h3>
           <p>UID: ${escapeHTML(item.uid)}</p>
-          <p>Level: ${escapeHTML(item.level)}</p>
-          <p>Rank: ${escapeHTML(item.rank)}</p>
+          ${item.level !== undefined ? `<p>Level: ${escapeHTML(item.level)}</p>` : ""}
+          ${item.rank ? `<p>Rank: ${escapeHTML(item.rank)}</p>` : ""}
           <p>Role: ${escapeHTML(item.mainRole)}</p>
-          <p>Squad: ${escapeHTML(item.preferredSquad)}</p>
+          ${item.preferredSquad ? `<p>Squad: ${escapeHTML(item.preferredSquad)}</p>` : ""}
           <p>Status: ${escapeHTML(item.status)}</p>
 
           ${item.status === "pending" ? `
@@ -1850,17 +2102,17 @@ async function approveApplication(userId) {
   await setDoc(doc(db, "players", userId), {
     nickname: data.nickname,
     uid: data.uid,
-    level: data.level,
-    rank: data.rank,
+    ...(data.level !== undefined ? { level: data.level } : {}),
+    ...(data.rank ? { rank: data.rank } : {}),
     mainRole: data.mainRole,
     secondRole: data.secondRole || "",
-    preferredSquad: data.preferredSquad,
+    ...(data.preferredSquad ? { preferredSquad: data.preferredSquad } : {}),
     about: data.about || "",
     approved: true,
     photoURL: data.photoURL || "",
     applicantUid: userId,
     createdAt: serverTimestamp()
-  });
+  }, { merge: true });
 
   await updateDoc(ref, {
     status: "approved",
@@ -2027,7 +2279,7 @@ async function addPlayer() {
   if (secondRole === null) return;
 
   const preferredSquad = prompt(
-    "Squad (Squad 01 / Squad 02 / Squad 03 / Squad 04):",
+    "Squad Name:",
     "Squad 01"
   );
 
@@ -2105,7 +2357,7 @@ async function editPlayer(id) {
   if (secondRole === null) return;
 
   const preferredSquad = prompt(
-    "Squad (Squad 01 / Squad 02 / Squad 03 / Squad 04):",
+    "Squad Name:",
     player.preferredSquad || player.squad || "Squad 01"
   );
   if (preferredSquad === null) return;
@@ -2167,44 +2419,338 @@ if ($("roleFilter")) {
 }
 
 /* =====================================================
-   ADMIN SQUADS
+   ADMIN SQUADS - DYNAMIC SYSTEM
 ===================================================== */
 
 async function loadAdminSquads() {
   adminCheck();
 
-  const players = await getApprovedPlayers();
+  const applicationContainer = $("adminSquadApplications");
+  const squadContainer = $("adminSquadList");
 
-  const squadNames = [
-    "Squad 01",
-    "Squad 02",
-    "Squad 03",
-    "Squad 04"
-  ];
+  try {
+    const [applicationSnapshot, squadSnapshot] = await Promise.all([
+      getDocs(collection(db, "squadApplications")),
+      getDocs(collection(db, "squads"))
+    ]);
 
-  let total = 0;
+    adminSquadApplicationsCache = applicationSnapshot.docs.map((item) => ({
+      id: item.id,
+      ...item.data()
+    }));
 
-  squadNames.forEach((name, index) => {
-    const members = players.filter(
-      (player) => (player.preferredSquad || player.squad) === name
+    adminSquadsCache = squadSnapshot.docs.map((item) => ({
+      id: item.id,
+      ...item.data()
+    }));
+
+    const pendingApplications = adminSquadApplicationsCache.filter(
+      (item) => item.status === "pending"
     );
 
-    total += members.length;
+    const approvedSquads = adminSquadsCache.filter(
+      (item) => item.status !== "inactive"
+    );
 
-    const container = $(`squad0${index + 1}Members`);
+    const totalMembers = approvedSquads.reduce(
+      (total, squad) => total +
+        (Array.isArray(squad.members) ? squad.members.length : 0),
+      0
+    );
 
-    if (container) {
-      container.innerHTML = members.length
-        ? members.map(playerCard).join("")
-        : `<div class="empty-state">No Members</div>`;
+    // Real Firestore counts, not fixed four squads
+    setText("totalSquads", approvedSquads.length);
+    setText("totalSquadMembers", totalMembers);
+    setText("pendingSquadApplications", pendingApplications.length);
+    setText("squadApplicationCount", pendingApplications.length);
+    setText("approvedSquadCount", approvedSquads.length);
+    setText("availableSquads", approvedSquads.length);
+
+    if (applicationContainer) {
+      applicationContainer.innerHTML = pendingApplications.length
+        ? pendingApplications.map((application) => `
+          <article class="card">
+
+            <h3>${escapeHTML(application.squadName || "Unnamed Squad")}</h3>
+
+            <p>${escapeHTML(application.description || "")}</p>
+
+            <p>
+              <strong>Captain UID:</strong>
+              ${escapeHTML(application.captainUid || "N/A")}
+            </p>
+
+            <p>
+              <strong>Captain Email:</strong>
+              ${escapeHTML(application.captainEmail || "N/A")}
+            </p>
+
+            <p>
+              <strong>Primary Contact:</strong>
+              ${escapeHTML(application.primaryContact || "N/A")}
+            </p>
+
+            <p>
+              <strong>Secondary Contact:</strong>
+              ${escapeHTML(application.secondaryContact || "N/A")}
+            </p>
+
+            <h4>Squad Members</h4>
+
+            ${(Array.isArray(application.members)
+              ? application.members
+              : []
+            ).map((member, index) => `
+              <div class="squad-member-admin">
+                <strong>
+                  ${index + 1}. ${escapeHTML(member.nickname || "Player")}
+                </strong>
+                <p>UID: ${escapeHTML(member.uid || "N/A")}</p>
+                <p>Email: ${escapeHTML(member.email || "N/A")}</p>
+                <p>Role: ${escapeHTML(member.mainRole || "N/A")}</p>
+                <p>Position: ${escapeHTML(member.position || "Member")}</p>
+              </div>
+            `).join("")}
+
+            <div class="actions">
+              <button type="button"
+                      class="btn"
+                      data-approve-squad="${escapeHTML(application.id)}">
+                Approve Squad
+              </button>
+
+              <button type="button"
+                      class="btn btn-outline"
+                      data-reject-squad="${escapeHTML(application.id)}">
+                Reject
+              </button>
+            </div>
+
+          </article>
+        `).join("")
+        : `<div class="empty-state">কোনো Pending Squad Application নেই।</div>`;
     }
 
-    setText(`squad0${index + 1}Count`, members.length);
-  });
+    if (squadContainer) {
+      squadContainer.innerHTML = approvedSquads.length
+        ? approvedSquads.map((squad) => `
+          <article class="card">
 
-  setText("totalSquads", squadNames.length);
-  setText("totalSquadMembers", total);
-  setText("availableSquads", squadNames.length);
+            <h3>${escapeHTML(squad.name || "RXP Squad")}</h3>
+
+            <p>${escapeHTML(squad.description || "")}</p>
+
+            <p>
+              <strong>Members:</strong>
+              ${Array.isArray(squad.members) ? squad.members.length : 0}
+            </p>
+
+            <p>
+              <strong>Status:</strong>
+              ${escapeHTML(squad.status || "active")}
+            </p>
+
+            <div class="squad-members-admin">
+              ${(Array.isArray(squad.members) ? squad.members : [])
+                .map((member) => `
+                  <div class="squad-member-admin">
+                    <strong>${escapeHTML(member.nickname || "Player")}</strong>
+                    <p>UID: ${escapeHTML(member.uid || "N/A")}</p>
+                    <p>Role: ${escapeHTML(member.mainRole || "N/A")}</p>
+                    <p>Position: ${escapeHTML(member.position || "Member")}</p>
+                  </div>
+                `).join("")}
+            </div>
+
+          </article>
+        `).join("")
+        : `<div class="empty-state">এখনো কোনো Active Squad নেই।</div>`;
+    }
+
+  } catch (error) {
+    showError(error);
+
+    if (applicationContainer) {
+      applicationContainer.innerHTML =
+        `<div class="empty-state">Squad Applications লোড করা যায়নি।</div>`;
+    }
+
+    if (squadContainer) {
+      squadContainer.innerHTML =
+        `<div class="empty-state">Squads লোড করা যায়নি।</div>`;
+    }
+  }
+}
+
+/* APPROVE SQUAD APPLICATION */
+
+async function approveSquadApplication(applicationId) {
+  adminCheck();
+
+  const application = adminSquadApplicationsCache.find(
+    (item) => item.id === applicationId
+  );
+
+  if (!application) {
+    alert("Squad Application পাওয়া যায়নি।");
+    return;
+  }
+
+  if (application.status !== "pending") {
+    alert("এই Application আগে Review করা হয়েছে।");
+    return;
+  }
+
+  const members = Array.isArray(application.members)
+    ? application.members
+    : [];
+
+  if (members.length !== 5) {
+    alert("Squad Approve করতে ঠিক পাঁচজন সদস্য থাকতে হবে।");
+    return;
+  }
+
+  const validMembers = members.every((member) => (
+    member.nickname &&
+    member.uid &&
+    member.mainRole &&
+    member.email
+  ));
+
+  if (!validMembers) {
+    alert("সব সদস্যের প্রয়োজনীয় তথ্য সম্পূর্ণ নেই।");
+    return;
+  }
+
+  const uidList = members.map((member) => String(member.uid).trim());
+
+  if (new Set(uidList).size !== 5) {
+    alert("একই Free Fire UID একাধিক সদস্যের জন্য রয়েছে।");
+    return;
+  }
+
+  if (!confirm(
+    `"${application.squadName}" Approve করে পাঁচজন Player যুক্ত করতে চাও?`
+  )) return;
+
+  try {
+    // Check existing player UID before creating records
+    for (const member of members) {
+      const existingQuery = query(
+        collection(db, "players"),
+        where("uid", "==", String(member.uid).trim())
+      );
+
+      const existingSnapshot = await getDocs(existingQuery);
+
+      if (!existingSnapshot.empty) {
+        throw new Error(
+          `UID ${member.uid} আগে থেকেই Player List-এ রয়েছে। Duplicate UID ঠিক করে তারপর Approve করো।`
+        );
+      }
+    }
+
+    const batch = writeBatch(db);
+
+    const squadRef = doc(collection(db, "squads"));
+
+    const publicMembers = members.map((member) => ({
+      nickname: String(member.nickname).trim(),
+      uid: String(member.uid).trim(),
+      mainRole: String(member.mainRole).trim(),
+      secondRole: String(member.secondRole || "").trim(),
+      position: String(member.position || "Member").trim()
+    }));
+
+    batch.set(squadRef, {
+      name: String(application.squadName).trim(),
+      description: String(application.description || "").trim(),
+      members: publicMembers,
+      status: "active",
+      applicationId,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+      createdBy: currentUser.uid
+    });
+
+    for (const member of members) {
+      const playerRef = doc(collection(db, "players"));
+
+      batch.set(playerRef, {
+        nickname: String(member.nickname).trim(),
+        uid: String(member.uid).trim(),
+        mainRole: String(member.mainRole).trim(),
+        secondRole: String(member.secondRole || "").trim(),
+        squad: String(application.squadName).trim(),
+        preferredSquad: String(application.squadName).trim(),
+        squadId: squadRef.id,
+        position: String(member.position || "Member").trim(),
+        about: "",
+        approved: true,
+        photoURL: "",
+        createdAt: serverTimestamp(),
+        createdBy: currentUser.uid
+      });
+    }
+
+    batch.update(
+      doc(db, "squadApplications", applicationId),
+      {
+        status: "approved",
+        squadId: squadRef.id,
+        reviewedAt: serverTimestamp(),
+        reviewedBy: currentUser.uid,
+        updatedAt: serverTimestamp()
+      }
+    );
+
+    await batch.commit();
+
+    alert("Squad Approved হয়েছে এবং পাঁচজন Player যুক্ত হয়েছে।");
+
+    await loadAdminSquads();
+
+  } catch (error) {
+    showError(error);
+  }
+}
+
+/* REJECT SQUAD APPLICATION */
+
+async function rejectSquadApplication(applicationId) {
+  adminCheck();
+
+  const application = adminSquadApplicationsCache.find(
+    (item) => item.id === applicationId
+  );
+
+  if (!application) {
+    alert("Squad Application পাওয়া যায়নি।");
+    return;
+  }
+
+  if (!confirm(
+    `"${application.squadName || "এই Squad"}" Application Reject করতে চাও?`
+  )) return;
+
+  try {
+    await updateDoc(
+      doc(db, "squadApplications", applicationId),
+      {
+        status: "rejected",
+        reviewedAt: serverTimestamp(),
+        reviewedBy: currentUser.uid,
+        updatedAt: serverTimestamp()
+      }
+    );
+
+    alert("Squad Application Reject করা হয়েছে।");
+
+    await loadAdminSquads();
+
+  } catch (error) {
+    showError(error);
+  }
 }
 
 /* =====================================================
@@ -2249,12 +2795,6 @@ async function loadAdminTournaments() {
       const mode = normalizeTournamentMode(
         $("tournamentModeFilter")?.value || ""
       );
-
-      /*
-        FIX:
-        Admin Status Filter-এর "all" মান
-        এখন "upcoming" হিসেবে গণ্য হবে না।
-      */
 
       const status = normalizeTournamentStatusFilter(
         $("tournamentStatusFilter")?.value || ""
@@ -2883,6 +3423,14 @@ document.addEventListener("click", async (event) => {
 
     if (target.dataset.reject) {
       await rejectApplication(target.dataset.reject);
+    }
+
+    if (target.dataset.approveSquad) {
+      await approveSquadApplication(target.dataset.approveSquad);
+    }
+
+    if (target.dataset.rejectSquad) {
+      await rejectSquadApplication(target.dataset.rejectSquad);
     }
 
     if (target.dataset.editPlayer) {
