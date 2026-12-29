@@ -1,1059 +1,509 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090909">
-  <title>Apply Now | Royal X Prime</title>
-  <link rel="stylesheet" href="style.css">
-
-  <style>
-    /* =========================================
-       ROYAL X PRIME — APPLY PAGE
-       Premium Black / Crimson / Gold
-    ========================================= */
-
-    /* NAVIGATION */
-    .header .nav-container {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      position: relative;
-    }
-
-    .header .nav-menu {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      flex-wrap: wrap;
-      gap: 8px 15px;
-    }
-
-    .header .nav-menu a {
-      font-size: 13px;
-      white-space: nowrap;
-    }
-
-    .header .menu-toggle {
-      display: none;
-      cursor: pointer;
-    }
-
-    /* GOLD ADMIN PANEL */
-    .header .nav-menu a.admin-nav-link,
-    .footer-links a.admin-nav-link {
-      color: #f2c14e !important;
-      font-weight: 700;
-      border: 1px solid rgba(242, 193, 78, 0.55);
-      border-radius: 6px;
-      padding: 9px 13px;
-      background: rgba(242, 193, 78, 0.08);
-      transition: 0.25s ease;
-    }
-
-    .header .nav-menu a.admin-nav-link:hover,
-    .footer-links a.admin-nav-link:hover {
-      color: #090909 !important;
-      background: #f2c14e;
-      border-color: #f2c14e;
-    }
-
-    /* MOBILE NAVIGATION */
-    @media (max-width: 900px) {
-      .header .nav-container {
-        flex-wrap: wrap;
-      }
-
-      .header .menu-toggle {
-        display: block;
-        background: transparent;
-        border: 1px solid rgba(255,255,255,0.2);
-        color: #fff;
-        font-size: 25px;
-        padding: 5px 12px;
-        border-radius: 6px;
-      }
-
-      .header .nav-menu {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        z-index: 999;
-        background: #0b0b0f;
-        border: 1px solid rgba(255,255,255,0.12);
-        border-radius: 8px;
-        padding: 15px;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        max-height: 75vh;
-        overflow-y: auto;
-      }
-
-      .header .nav-menu.active {
-        display: flex;
-      }
-
-      .header .nav-menu a {
-        display: block;
-        padding: 12px 10px;
-        border-bottom: 1px solid rgba(255,255,255,0.08);
-      }
-
-      .header .nav-menu a.admin-nav-link {
-        text-align: center;
-        margin-top: 10px;
-      }
-    }
-
-    @media (min-width: 901px) {
-      .header .nav-menu {
-        display: flex !important;
-      }
-    }
-
-    /* =========================================
-       APPLY PAGE HERO
-    ========================================= */
-
-    .page-hero {
-      position: relative;
-      overflow: hidden;
-      padding: 95px 20px 85px;
-      text-align: center;
-      background:
-        radial-gradient(ellipse at 50% 100%, rgba(153, 20, 35, 0.22), transparent 60%),
-        linear-gradient(145deg, #111116, #080809 65%);
-      border-bottom: 1px solid rgba(210, 165, 72, 0.14);
-    }
-
-    .page-hero::before {
-      content: "";
-      position: absolute;
-      width: 320px;
-      height: 320px;
-      border: 1px solid rgba(210, 165, 72, 0.10);
-      border-radius: 50%;
-      top: -190px;
-      left: calc(50% - 160px);
-      pointer-events: none;
-    }
-
-    .page-hero .container {
-      position: relative;
-      z-index: 1;
-    }
-
-    .page-hero .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 9px 16px;
-      margin-bottom: 22px;
-      border: 1px solid rgba(210, 165, 72, 0.35);
-      border-radius: 30px;
-      background: rgba(210, 165, 72, 0.07);
-      color: #e2bd69;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 2.5px;
-    }
-
-    .page-hero .hero-tag::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #c9283c;
-      box-shadow: 0 0 12px rgba(201, 40, 60, 0.8);
-    }
-
-    .page-hero h1 {
-      margin: 0 auto 17px;
-      color: #fff;
-      font-size: clamp(32px, 6vw, 58px);
-      font-weight: 800;
-      line-height: 1.2;
-      letter-spacing: -1.5px;
-    }
-
-    .page-hero h1 span {
-      color: #d6ad58;
-    }
-
-    .page-hero p {
-      max-width: 620px;
-      margin: 0 auto;
-      color: #aaaab4;
-      font-size: 15px;
-      line-height: 1.8;
-    }
-
-    /* =========================================
-       APPLICATION MAIN SECTION
-    ========================================= */
-
-    body > main > .section {
-      padding: 75px 0 90px;
-      background:
-        radial-gradient(ellipse at 10% 20%, rgba(125, 20, 35, 0.08), transparent 35%),
-        #09090c;
-    }
-
-    .section-heading {
-      margin-bottom: 42px;
-      text-align: center;
-    }
-
-    .section-heading .section-tag {
-      display: inline-block;
-      margin-bottom: 13px;
-      color: #d6ad58;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 2.5px;
-    }
-
-    .section-heading h2 {
-      margin: 0 0 13px;
-      color: #fff;
-      font-size: clamp(27px, 4vw, 39px);
-      font-weight: 800;
-    }
-
-    .section-heading h2 span {
-      color: #d6ad58;
-    }
-
-    .section-heading p {
-      max-width: 600px;
-      margin: 0 auto;
-      color: #9999a4;
-      font-size: 14px;
-      line-height: 1.8;
-    }
-
-    /* =========================================
-       APPLICATION LAYOUT
-    ========================================= */
-
-    .application-wrapper {
-      display: grid;
-      grid-template-columns: minmax(260px, 0.78fr) minmax(0, 1.5fr);
-      align-items: start;
-      gap: 25px;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    /* =========================================
-       BEFORE YOU APPLY CARD
-    ========================================= */
-
-    .application-info {
-      position: relative;
-      overflow: hidden;
-      padding: 30px 25px;
-      border: 1px solid rgba(210, 165, 72, 0.22);
-      border-radius: 15px;
-      background:
-        linear-gradient(145deg, rgba(105, 20, 32, 0.16), transparent 55%),
-        linear-gradient(160deg, #17171c, #101014);
-      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.22);
-    }
-
-    .application-info::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 4px;
-      height: 75px;
-      background: linear-gradient(#e2bd69, #a71931);
-      border-radius: 0 0 5px 0;
-    }
-
-    .application-info::after {
-      content: "RXP";
-      position: absolute;
-      right: -8px;
-      top: 30px;
-      color: rgba(255,255,255,0.025);
-      font-size: 76px;
-      font-weight: 900;
-      font-family: Orbitron, sans-serif;
-      pointer-events: none;
-    }
-
-    .application-info h3 {
-      position: relative;
-      z-index: 1;
-      margin: 0 0 24px;
-      color: #fff;
-      font-size: 23px;
-      font-weight: 800;
-    }
-
-    .application-info h3::after {
-      content: "";
-      display: block;
-      width: 48px;
-      height: 3px;
-      margin-top: 12px;
-      border-radius: 5px;
-      background: linear-gradient(90deg, #c5263b, #d6ad58);
-    }
-
-    .application-info ul {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      gap: 17px;
-      padding: 0;
-      margin: 0;
-      list-style: none;
-    }
-
-    .application-info li {
-      position: relative;
-      padding-left: 29px;
-      color: #c3c3cc;
-      font-size: 13px;
-      line-height: 1.65;
-    }
-
-    .application-info li::before {
-      content: "✓";
-      position: absolute;
-      top: 1px;
-      left: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 19px;
-      height: 19px;
-      border: 1px solid rgba(210, 165, 72, 0.35);
-      border-radius: 50%;
-      background: rgba(210, 165, 72, 0.09);
-      color: #e2bd69;
-      font-size: 11px;
-      font-weight: 800;
-    }
-
-    /* IMPORTANT NOTE */
-
-    .application-note {
-      position: relative;
-      z-index: 1;
-      margin-top: 30px;
-      padding: 17px;
-      border: 1px solid rgba(205, 53, 66, 0.30);
-      border-radius: 10px;
-      background: rgba(151, 25, 42, 0.10);
-    }
-
-    .application-note strong {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 9px;
-      color: #e5bd69;
-      font-size: 13px;
-      letter-spacing: 0.6px;
-    }
-
-    .application-note strong::before {
-      content: "!";
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 19px;
-      height: 19px;
-      border: 1px solid rgba(226, 189, 105, 0.5);
-      border-radius: 50%;
-      font-size: 12px;
-    }
-
-    .application-note p {
-      margin: 0;
-      color: #b7aeb0;
-      font-size: 12px;
-      line-height: 1.8;
-    }
-
-    /* =========================================
-       APPLICATION FORM CARD
-    ========================================= */
-
-    .application-form-container {
-      min-width: 0;
-      padding: 32px;
-      border: 1px solid rgba(210, 165, 72, 0.20);
-      border-radius: 16px;
-      background:
-        linear-gradient(145deg, rgba(130, 24, 39, 0.10), transparent 38%),
-        linear-gradient(155deg, #17171c, #101014);
-      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.30);
-    }
-
-    .application-form {
-      width: 100%;
-    }
-
-    .form-heading {
-      padding-bottom: 23px;
-      margin-bottom: 26px;
-      border-bottom: 1px solid rgba(255,255,255,0.09);
-    }
-
-    .form-heading h3 {
-      margin: 0 0 8px;
-      color: #fff;
-      font-size: 24px;
-      font-weight: 800;
-    }
-
-    .form-heading p {
-      margin: 0;
-      color: #9999a4;
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    /* FORM GROUPS */
-
-    .application-form .form-group {
-      min-width: 0;
-      margin-bottom: 21px;
-    }
-
-    .application-form .form-row {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 17px;
-    }
-
-    .application-form .form-group > label:not(.checkbox-label) {
-      display: block;
-      margin-bottom: 9px;
-      color: #dedee4;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.3px;
-    }
-
-    .application-form input:not([type="checkbox"]),
-    .application-form select,
-    .application-form textarea {
-      display: block;
-      width: 100%;
-      min-height: 49px;
-      padding: 13px 14px;
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 8px;
-      outline: none;
-      background: #0c0c10;
-      color: #f3f3f5;
-      font-family: inherit;
-      font-size: 13px;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-      box-sizing: border-box;
-    }
-
-    .application-form input::placeholder,
-    .application-form textarea::placeholder {
-      color: #666671;
-    }
-
-    .application-form select {
-      cursor: pointer;
-      color-scheme: dark;
-    }
-
-    .application-form textarea {
-      min-height: 115px;
-      resize: vertical;
-      line-height: 1.7;
-    }
-
-    .application-form input:not([type="checkbox"]):focus,
-    .application-form select:focus,
-    .application-form textarea:focus {
-      border-color: rgba(214, 173, 88, 0.75);
-      background: #111116;
-      box-shadow: 0 0 0 3px rgba(214, 173, 88, 0.09);
-    }
-
-    /* CHECKBOXES */
-
-    .application-form .form-group:has(.checkbox-label) {
-      margin-bottom: 14px;
-    }
-
-    .application-form .checkbox-label {
-      display: flex;
-      align-items: flex-start;
-      gap: 11px;
-      padding: 13px 14px;
-      border: 1px solid rgba(255,255,255,0.09);
-      border-radius: 8px;
-      background: rgba(255,255,255,0.025);
-      color: #bdbdc7;
-      font-size: 12px;
-      line-height: 1.65;
-      cursor: pointer;
-      transition: 0.2s ease;
-    }
-
-    .application-form .checkbox-label:hover {
-      border-color: rgba(214, 173, 88, 0.35);
-      background: rgba(214, 173, 88, 0.04);
-    }
-
-    .application-form .checkbox-label input[type="checkbox"] {
-      flex: 0 0 17px;
-      width: 17px;
-      height: 17px;
-      margin: 1px 0 0;
-      accent-color: #c5263b;
-      cursor: pointer;
-    }
-
-    /* SUBMIT BUTTON */
-
-    .application-form button[type="submit"] {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      min-height: 54px;
-      margin-top: 23px;
-      padding: 14px 20px;
-      border: 1px solid #d6ad58;
-      border-radius: 8px;
-      background: linear-gradient(110deg, #9f192e, #c3273c);
-      color: #fff;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 8px 25px rgba(158, 25, 46, 0.22);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
-    }
-
-    .application-form button[type="submit"]:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.12);
-      box-shadow: 0 12px 30px rgba(158, 25, 46, 0.32);
-    }
-
-    .application-form button[type="submit"]:active {
-      transform: translateY(0);
-    }
-
-    .application-form button[type="submit"]:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    /* FORM MESSAGE */
-
-    #applicationMessage {
-      margin-top: 16px;
-      line-height: 1.7;
-      font-size: 13px;
-    }
-
-    /* GOOGLE LOGIN REMINDER */
-
-    .form-login-note {
-      margin: 19px 0 0;
-      padding: 14px;
-      border: 1px solid rgba(210, 165, 72, 0.18);
-      border-radius: 8px;
-      background: rgba(210, 165, 72, 0.045);
-      color: #a9a9b3;
-      font-size: 12px;
-      line-height: 1.8;
-      text-align: center;
-    }
-
-    .form-login-note a {
-      color: #e2bd69;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .form-login-note a:hover {
-      color: #fff;
-      text-decoration: underline;
-    }
-
-    /* =========================================
-       RESPONSIVE DESIGN
-    ========================================= */
-
-    @media (max-width: 900px) {
-      .application-wrapper {
-        grid-template-columns: 1fr;
-        max-width: 680px;
-      }
-
-      .application-info {
-        padding: 26px;
-      }
-
-      .application-info ul {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 18px;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .page-hero {
-        padding: 72px 17px 65px;
-      }
-
-      .page-hero h1 {
-        font-size: 34px;
-        letter-spacing: -0.7px;
-      }
-
-      .page-hero p {
-        font-size: 13px;
-      }
-
-      body > main > .section {
-        padding: 55px 0 65px;
-      }
-
-      .section-heading {
-        margin-bottom: 30px;
-      }
-
-      .section-heading h2 {
-        font-size: 28px;
-      }
-
-      .section-heading p {
-        font-size: 12px;
-      }
-
-      .application-wrapper {
-        gap: 17px;
-      }
-
-      .application-info {
-        padding: 23px 19px;
-        border-radius: 12px;
-      }
-
-      .application-info h3 {
-        font-size: 21px;
-      }
-
-      .application-info ul {
-        grid-template-columns: 1fr;
-        gap: 14px;
-      }
-
-      .application-info li {
-        font-size: 12px;
-      }
-
-      .application-note {
-        margin-top: 23px;
-        padding: 14px;
-      }
-
-      .application-form-container {
-        padding: 22px 17px;
-        border-radius: 12px;
-      }
-
-      .form-heading {
-        padding-bottom: 18px;
-        margin-bottom: 21px;
-      }
-
-      .form-heading h3 {
-        font-size: 21px;
-      }
-
-      .form-heading p {
-        font-size: 12px;
-      }
-
-      .application-form .form-row {
-        grid-template-columns: 1fr;
-        gap: 0;
-      }
-
-      .application-form .form-group {
-        margin-bottom: 18px;
-      }
-
-      .application-form input:not([type="checkbox"]),
-      .application-form select,
-      .application-form textarea {
-        min-height: 47px;
-        font-size: 12px;
-      }
-
-      .application-form textarea {
-        min-height: 105px;
-      }
-
-      .application-form .checkbox-label {
-        padding: 12px;
-        font-size: 11px;
-      }
-
-      .application-form button[type="submit"] {
-        min-height: 51px;
-        font-size: 12px;
-      }
-
-      .form-login-note {
-        font-size: 11px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .application-form *,
-      .application-info *,
-      .page-hero * {
-        transition: none !important;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>Apply Now | Royal X Prime</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.header .nav-container{display:flex;align-items:center;justify-content:space-between;gap:18px;position:relative}
+.header .nav-menu{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px 15px}
+.header .nav-menu a{font-size:13px;white-space:nowrap}
+.header .menu-toggle{display:none;cursor:pointer}
+.admin-nav-link{color:#f2c14e!important;font-weight:700;border:1px solid rgba(242,193,78,.55);border-radius:6px;padding:9px 13px;background:rgba(242,193,78,.08)}
+.admin-nav-link:hover{color:#090909!important;background:#f2c14e}
+@media(max-width:900px){
+.header .nav-container{flex-wrap:wrap}
+.header .menu-toggle{display:block;background:transparent;border:1px solid #444;color:#fff;font-size:25px;padding:5px 12px;border-radius:6px}
+.header .nav-menu{display:none;position:absolute;top:100%;left:0;right:0;z-index:999;background:#0b0b0f;border:1px solid #333;border-radius:8px;padding:15px;flex-direction:column;align-items:stretch;gap:0;max-height:75vh;overflow-y:auto}
+.header .nav-menu.active{display:flex}
+.header .nav-menu a{display:block;padding:12px 10px;border-bottom:1px solid #222}
+.header .nav-menu a.admin-nav-link{text-align:center;margin-top:10px}
+}
+@media(min-width:901px){.header .nav-menu{display:flex!important}}
+
+.page-hero{padding:85px 20px;text-align:center;background:radial-gradient(ellipse at 50% 100%,rgba(153,20,35,.22),transparent 60%),linear-gradient(145deg,#111116,#080809 65%);border-bottom:1px solid rgba(210,165,72,.14)}
+.hero-tag{display:inline-block;padding:9px 16px;margin-bottom:20px;border:1px solid rgba(210,165,72,.35);border-radius:30px;background:rgba(210,165,72,.07);color:#e2bd69;font-size:11px;font-weight:700;letter-spacing:2px}
+.page-hero h1{color:#fff;font-size:clamp(32px,6vw,55px);margin:0 0 15px}
+.page-hero h1 span,.section-heading h2 span{color:#d6ad58}
+.page-hero p{max-width:620px;margin:auto;color:#aaa;font-size:14px;line-height:1.8}
+body>main>.section{padding:65px 0 85px;background:radial-gradient(ellipse at 10% 20%,rgba(125,20,35,.08),transparent 35%),#09090c}
+.section-heading{text-align:center;margin-bottom:32px}
+.section-heading .section-tag{color:#d6ad58;font-size:11px;font-weight:700;letter-spacing:2px}
+.section-heading h2{color:#fff;font-size:clamp(27px,4vw,38px);margin:12px 0}
+.section-heading p{max-width:600px;margin:auto;color:#999;font-size:13px;line-height:1.8}
+
+.application-wrapper{display:grid;grid-template-columns:minmax(250px,.78fr) minmax(0,1.5fr);align-items:start;gap:24px;max-width:1100px;margin:auto}
+.application-info,.application-form-container{border:1px solid rgba(210,165,72,.2);border-radius:15px;background:linear-gradient(145deg,rgba(130,24,39,.1),transparent 38%),linear-gradient(155deg,#17171c,#101014);box-shadow:0 15px 45px #0005}
+.application-info{padding:28px 24px}
+.application-info h3{color:#fff;font-size:22px;margin:0 0 22px}
+.application-info ul{display:grid;gap:15px;padding:0;margin:0;list-style:none}
+.application-info li{padding-left:25px;position:relative;color:#c3c3cc;font-size:13px;line-height:1.65}
+.application-info li:before{content:"✓";position:absolute;left:0;color:#e2bd69;font-weight:bold}
+.application-note{margin-top:25px;padding:15px;border:1px solid #9b293b66;border-radius:9px;background:#97192a1a}
+.application-note strong{color:#e5bd69;font-size:13px}
+.application-note p{color:#bbb;font-size:12px;line-height:1.8;margin:8px 0 0}
+.application-form-container{min-width:0;padding:30px}
+.form-heading{padding-bottom:20px;margin-bottom:22px;border-bottom:1px solid #ffffff18}
+.form-heading h3{color:#fff;font-size:23px;margin:0 0 8px}
+.form-heading p{color:#999;font-size:13px;margin:0;line-height:1.6}
+.application-form{width:100%}
+.application-form .form-group{min-width:0;margin-bottom:18px}
+.application-form .form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.application-form .form-group>label:not(.checkbox-label){display:block;margin-bottom:8px;color:#dedee4;font-size:12px;font-weight:600}
+.application-form input:not([type=checkbox]),.application-form select,.application-form textarea{display:block;width:100%;min-height:47px;padding:12px 13px;border:1px solid #ffffff20;border-radius:8px;outline:none;background:#0c0c10;color:#f3f3f5;font-family:inherit;font-size:13px;box-sizing:border-box}
+.application-form input::placeholder,.application-form textarea::placeholder{color:#666}
+.application-form select{color-scheme:dark}
+.application-form textarea{min-height:105px;resize:vertical;line-height:1.7}
+.application-form input:focus,.application-form select:focus,.application-form textarea:focus{border-color:#d6ad58;box-shadow:0 0 0 3px #d6ad5818}
+.checkbox-label{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid #ffffff18;border-radius:8px;background:#ffffff08;color:#bdbdc7;font-size:12px;line-height:1.65;cursor:pointer}
+.checkbox-label input{width:17px;height:17px;flex:0 0 17px;margin:1px 0 0;accent-color:#c5263b}
+.application-form button[type=submit]{width:100%;min-height:52px;margin-top:18px;padding:13px;border:1px solid #d6ad58;border-radius:8px;background:linear-gradient(110deg,#9f192e,#c3273c);color:white;font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+.application-form button:disabled{opacity:.6;cursor:not-allowed}
+.form-message{margin-top:14px;font-size:13px;line-height:1.7}
+.form-login-note{margin:17px 0 0;padding:13px;border:1px solid #d2a54830;border-radius:8px;background:#d2a5480b;color:#aaa;font-size:12px;line-height:1.8;text-align:center}
+.form-login-note a{color:#e2bd69;font-weight:bold;text-decoration:none}
+.application-switch{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:500px;margin:0 auto 28px}
+.application-switch button{padding:15px 10px;border:1px solid #d6ad5850;border-radius:9px;background:#15151a;color:#ddd;font-weight:700;cursor:pointer}
+.application-switch button.active{background:linear-gradient(110deg,#94182c,#c3273c);border-color:#d6ad58;color:#fff}
+.application-panel[hidden]{display:none!important}
+.player-card{padding:18px;margin:20px 0;border:1px solid #d6ad5840;border-radius:10px;background:#0c0c10}
+.player-card h4{margin:0 0 17px;color:#e2bd69;font-size:15px}
+.player-card .form-row:last-child{margin-bottom:0}
+.form-help{color:#999;font-size:11px;line-height:1.6;margin-top:7px}
+.section-divider{height:1px;background:#ffffff18;margin:24px 0}
+@media(max-width:900px){.application-wrapper{grid-template-columns:1fr;max-width:680px}.application-info{padding:24px}}
+@media(max-width:600px){
+.page-hero{padding:65px 17px}
+.page-hero h1{font-size:33px}
+body>main>.section{padding:48px 0 60px}
+.application-wrapper{gap:16px}
+.application-info{padding:21px 18px}
+.application-form-container{padding:21px 16px}
+.application-form .form-row{grid-template-columns:1fr;gap:0}
+.application-switch{gap:8px}
+.application-switch button{font-size:12px;padding:13px 7px}
+.player-card{padding:14px}
+}
+</style>
 </head>
 
 <body>
 
-  <header class="header">
-    <div class="container nav-container">
+<header class="header">
+  <div class="container nav-container">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">RX</span>
+      <span class="logo-text">ROYAL X <strong>PRIME</strong></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu" type="button">☰</button>
+    <nav class="nav-menu" id="navMenu">
+      <a href="index.html">Home</a>
+      <a href="players.html">Our Players</a>
+      <a href="squads.html">Squads</a>
+      <a href="tournaments.html">Tournaments</a>
+      <a href="notices.html">Notices</a>
+      <a href="apply.html" class="active">Apply Now</a>
+      <a href="login.html">Player Login</a>
+      <a href="admin.html" class="admin-nav-link">✦ Admin Panel</a>
+    </nav>
+  </div>
+</header>
 
-      <a href="index.html" class="logo">
-        <span class="logo-icon">RX</span>
-        <span class="logo-text">ROYAL X <strong>PRIME</strong></span>
-      </a>
+<main>
+<section class="page-hero">
+  <div class="container">
+    <span class="hero-tag">JOIN OUR ROSTER</span>
+    <h1>Apply for <span>Royal X Prime</span></h1>
+    <p>Apply as an individual player or submit your complete five-player squad application.</p>
+  </div>
+</section>
 
-      <button
-        class="menu-toggle"
-        id="menuToggle"
-        aria-label="Open menu"
-        aria-expanded="false"
-        aria-controls="navMenu"
-        type="button"
-      >
-        ☰
-      </button>
+<section class="section">
+<div class="container">
 
-      <nav class="nav-menu" id="navMenu">
-        <a href="index.html">Home</a>
-        <a href="players.html">Our Players</a>
-        <a href="squads.html">Squads</a>
-        <a href="tournaments.html">Tournaments</a>
-        <a href="notices.html">Notices</a>
-        <a href="apply.html" class="active">Apply Now</a>
-        <a href="login.html">Player Login</a>
-        <a href="admin.html" class="rxp-admin-link admin-nav-link">✦ Admin Panel</a>
-      </nav>
+  <div class="section-heading">
+    <span class="section-tag">PLAYER RECRUITMENT</span>
+    <h2>Choose Your <span>Application</span></h2>
+    <p>Select the application type that matches your purpose.</p>
+  </div>
 
-    </div>
-  </header>
+  <div class="application-switch">
+    <button type="button" class="active" id="playerApplyTab" onclick="switchApplication('player')">Individual Player Apply</button>
+    <button type="button" id="squadApplyTab" onclick="switchApplication('squad')">Squad Apply (5 Players)</button>
+  </div>
 
-  <main>
-
-    <section class="page-hero">
-      <div class="container">
-        <span class="hero-tag">JOIN OUR ROSTER</span>
-        <h1>Apply for <span>Royal X Prime</span></h1>
-        <p>Show your skills, choose your role and become part of our team.</p>
+  <div class="application-wrapper">
+    <aside class="application-info">
+      <h3>Before You Apply</h3>
+      <ul id="playerInfoList">
+        <li>Use your correct Free Fire nickname.</li>
+        <li>Enter your correct Player UID.</li>
+        <li>Choose your main and secondary roles.</li>
+        <li>Submit your own player application.</li>
+        <li>Wait for Admin approval.</li>
+      </ul>
+      <ul id="squadInfoList" hidden>
+        <li>One Captain submits the complete squad application.</li>
+        <li>Enter details for all five players.</li>
+        <li>Player 1 is the Captain.</li>
+        <li>Players 2–4 are Main Members.</li>
+        <li>Player 5 is the Substitute.</li>
+        <li>Admin will review the squad before approval.</li>
+      </ul>
+      <div class="application-note">
+        <strong>Important:</strong>
+        <p id="applicationInfoNote">Submitting an application does not guarantee selection. Your profile will be published only after Admin approval.</p>
       </div>
-    </section>
+    </aside>
 
-    <section class="section">
-      <div class="container">
+    <div class="application-form-container">
 
-        <div class="section-heading">
-          <span class="section-tag">PLAYER RECRUITMENT</span>
-          <h2>Player <span>Application</span></h2>
-          <p>Fill out the form carefully. Your application will be reviewed by our Admin.</p>
-        </div>
+      <!-- INDIVIDUAL PLAYER APPLICATION -->
+      <div class="application-panel" id="playerApplicationPanel">
+        <form id="applicationForm" class="application-form">
+          <div class="form-heading">
+            <h3>Player Application</h3>
+            <p>Complete this form to apply as an individual player.</p>
+          </div>
 
-        <div class="application-wrapper">
+          <div class="form-group">
+            <label for="nickname">Free Fire Nickname *</label>
+            <input type="text" id="nickname" name="nickname" placeholder="Enter your in-game nickname" maxlength="30" required>
+          </div>
 
-          <div class="application-info">
-            <h3>Before You Apply</h3>
+          <div class="form-group">
+            <label for="uid">Free Fire UID *</label>
+            <input type="text" id="uid" name="uid" placeholder="Enter your Free Fire UID" inputmode="numeric" pattern="[0-9]{5,20}" title="Enter a valid numeric UID" required>
+          </div>
 
-            <ul>
-              <li>Use your correct Free Fire nickname.</li>
-              <li>Enter your correct Player UID.</li>
-              <li>Choose your main and secondary roles.</li>
-              <li>Select your preferred squad.</li>
-              <li>Wait for Admin approval after submitting.</li>
-            </ul>
-
-            <div class="application-note">
-              <strong>Important:</strong>
-              <p>
-                Submitting an application does not guarantee selection.
-                Your profile will be published only after Admin approval.
-              </p>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="mainRole">Main Role *</label>
+              <select id="mainRole" name="mainRole" required>
+                <option value="">Choose Main Role</option>
+                <option value="Rusher">Rusher</option>
+                <option value="Sniper">Sniper</option>
+                <option value="Bomber">Bomber</option>
+                <option value="Supporter">Supporter</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="secondRole">Secondary Role</label>
+              <select id="secondRole" name="secondRole">
+                <option value="">Choose Secondary Role</option>
+                <option value="Rusher">Rusher</option>
+                <option value="Sniper">Sniper</option>
+                <option value="Bomber">Bomber</option>
+                <option value="Supporter">Supporter</option>
+              </select>
             </div>
           </div>
 
-          <div class="application-form-container">
+          <div class="form-group">
+            <label for="about">About Yourself</label>
+            <textarea id="about" name="about" rows="4" maxlength="500" placeholder="Write about your experience, playing style and skills..."></textarea>
+          </div>
 
-            <form id="applicationForm" class="application-form">
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="photoConsent" name="photoConsent">
+              I agree that my player photo may be shown on my public profile.
+            </label>
+          </div>
 
-              <div class="form-heading">
-                <h3>Application Form</h3>
-                <p>All required fields must be completed.</p>
-              </div>
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="agreeApplication" name="agreeApplication" required>
+              I confirm that the information provided is correct.
+            </label>
+          </div>
 
+          <!-- Hidden legacy fields: kept temporarily for compatibility with the current app.js.
+               They are not shown to applicants. They will be removed from the JS integration update. -->
+          <input type="hidden" id="level" name="level" value="">
+          <input type="hidden" id="rank" name="rank" value="">
+          <input type="hidden" id="preferredSquad" name="preferredSquad" value="">
+
+          <button type="submit" id="submitApplication">Submit Player Application</button>
+          <div id="applicationMessage" class="form-message" role="status"></div>
+
+          <p class="form-login-note">
+            The applicant must sign in with their Google Account before submitting.
+            <a href="login.html">Login here</a>.
+          </p>
+        </form>
+      </div>
+
+      <!-- SQUAD APPLICATION -->
+      <div class="application-panel" id="squadApplicationPanel" hidden>
+        <form id="squadApplicationForm" class="application-form">
+
+          <div class="form-heading">
+            <h3>Squad Application</h3>
+            <p>One Captain can submit the information of the complete five-player squad.</p>
+          </div>
+
+          <div class="form-group">
+            <label for="squadName">Squad Name *</label>
+            <input type="text" id="squadName" name="squadName" maxlength="40" placeholder="Enter your squad name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="squadDescription">About Your Squad *</label>
+            <textarea id="squadDescription" name="squadDescription" maxlength="500" placeholder="Tell us about your squad, teamwork and experience..." required></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="primaryContact">Primary WhatsApp Number *</label>
+              <input type="tel" id="primaryContact" name="primaryContact" maxlength="20" placeholder="Main contact number" required>
+            </div>
+            <div class="form-group">
+              <label for="secondaryContact">Backup WhatsApp Number</label>
+              <input type="tel" id="secondaryContact" name="secondaryContact" maxlength="20" placeholder="Alternative contact number">
+            </div>
+          </div>
+
+          <div class="section-divider"></div>
+
+          <div class="form-heading">
+            <h3>Five Player Details</h3>
+            <p>Enter the correct Free Fire details for every squad member.</p>
+          </div>
+
+          <div class="player-card">
+            <h4>Player 1 — Captain</h4>
+            <div class="form-group">
+              <label for="squadPlayer1Nickname">Free Fire Nickname *</label>
+              <input type="text" id="squadPlayer1Nickname" name="squadPlayer1Nickname" maxlength="30" placeholder="Captain's nickname" required>
+            </div>
+            <div class="form-group">
+              <label for="squadPlayer1Uid">Free Fire UID *</label>
+              <input type="text" id="squadPlayer1Uid" name="squadPlayer1Uid" inputmode="numeric" pattern="[0-9]{5,20}" placeholder="Captain's UID" required>
+            </div>
+            <div class="form-row">
               <div class="form-group">
-                <label for="nickname">Free Fire Nickname *</label>
-                <input
-                  type="text"
-                  id="nickname"
-                  name="nickname"
-                  placeholder="Enter your in-game nickname"
-                  maxlength="30"
-                  required
-                >
-              </div>
-
-              <div class="form-group">
-                <label for="uid">Free Fire UID *</label>
-                <input
-                  type="text"
-                  id="uid"
-                  name="uid"
-                  placeholder="Enter your Free Fire UID"
-                  inputmode="numeric"
-                  pattern="[0-9]{5,20}"
-                  title="Enter a valid numeric UID"
-                  required
-                >
-              </div>
-
-              <div class="form-row">
-
-                <div class="form-group">
-                  <label for="level">Player Level *</label>
-                  <input
-                    type="number"
-                    id="level"
-                    name="level"
-                    min="1"
-                    max="100"
-                    placeholder="Your level"
-                    required
-                  >
-                </div>
-
-                <div class="form-group">
-                  <label for="rank">Current Rank *</label>
-                  <select id="rank" name="rank" required>
-                    <option value="">Select Rank</option>
-                    <option value="Bronze">Bronze</option>
-                    <option value="Silver">Silver</option>
-                    <option value="Gold">Gold</option>
-                    <option value="Platinum">Platinum</option>
-                    <option value="Diamond">Diamond</option>
-                    <option value="Heroic">Heroic</option>
-                    <option value="Master">Master</option>
-                    <option value="Grandmaster">Grandmaster</option>
-                  </select>
-                </div>
-
-              </div>
-
-              <div class="form-row">
-
-                <div class="form-group">
-                  <label for="mainRole">Main Role *</label>
-                  <select id="mainRole" name="mainRole" required>
-                    <option value="">Choose Main Role</option>
-                    <option value="Rusher">Rusher</option>
-                    <option value="Sniper">Sniper</option>
-                    <option value="Bomber">Bomber</option>
-                    <option value="Supporter">Supporter</option>
-                  </select>
-                </div>
-
-                <div class="form-group">
-                  <label for="secondRole">Secondary Role</label>
-                  <select id="secondRole" name="secondRole">
-                    <option value="">Choose Secondary Role</option>
-                    <option value="Rusher">Rusher</option>
-                    <option value="Sniper">Sniper</option>
-                    <option value="Bomber">Bomber</option>
-                    <option value="Supporter">Supporter</option>
-                  </select>
-                </div>
-
-              </div>
-
-              <div class="form-group">
-                <label for="preferredSquad">Preferred Squad *</label>
-                <select id="preferredSquad" name="preferredSquad" required>
-                  <option value="">Select Preferred Squad</option>
-                  <option value="Squad 01">Squad 01</option>
-                  <option value="Squad 02">Squad 02</option>
-                  <option value="Squad 03">Squad 03</option>
-                  <option value="Squad 04">Squad 04</option>
+                <label for="squadPlayer1MainRole">Main Role *</label>
+                <select id="squadPlayer1MainRole" name="squadPlayer1MainRole" required>
+                  <option value="">Choose Role</option><option>Rusher</option><option>Sniper</option><option>Bomber</option><option>Supporter</option>
                 </select>
               </div>
-
               <div class="form-group">
-                <label for="about">About Yourself</label>
-                <textarea
-                  id="about"
-                  name="about"
-                  rows="4"
-                  maxlength="500"
-                  placeholder="Write about your experience, playing style and skills..."
-                ></textarea>
+                <label for="squadPlayer1SecondRole">Secondary Role</label>
+                <select id="squadPlayer1SecondRole" name="squadPlayer1SecondRole">
+                  <option value="">Choose Role</option><option>Rusher</option><option>Sniper</option><option>Bomber</option><option>Supporter</option>
+                </select>
               </div>
-
-              <div class="form-group">
-                <label class="checkbox-label">
-                  <input
-                    type="checkbox"
-                    id="photoConsent"
-                    name="photoConsent"
-                  >
-                  I agree that my player photo may be shown on my public profile.
-                </label>
-              </div>
-
-              <div class="form-group">
-                <label class="checkbox-label">
-                  <input
-                    type="checkbox"
-                    id="agreeApplication"
-                    name="agreeApplication"
-                    required
-                  >
-                  I confirm that the information provided is correct.
-                </label>
-              </div>
-
-              <button
-                type="submit"
-                id="submitApplication"
-                class="btn btn-primary btn-full"
-              >
-                Submit Application
-              </button>
-
-              <div
-                id="applicationMessage"
-                class="form-message"
-                role="status"
-              ></div>
-
-              <p class="form-login-note">
-                You must sign in with your Google Account before submitting.
-                <a href="login.html">Login here</a>.
-              </p>
-
-            </form>
-
+            </div>
           </div>
-        </div>
 
-      </div>
-    </section>
+          <div class="player-card">
+            <h4>Player 2 — Main Member</h4>
+            <div class="form-group">
+              <label for="squadPlayer2Nickname">Free Fire Nickname *</label>
+              <input type="text" id="squadPlayer2Nickname" name="squadPlayer2Nickname" maxlength="30" placeholder="Player 2 nickname" required>
+            </div>
+            <div class="form-group">
+              <label for="squadPlayer2Uid">Free Fire UID *</label>
+              <input type="text" id="squadPlayer2Uid" name="squadPlayer2Uid" inputmode="numeric" pattern="[0-9]{5,20}" placeholder="Player 2 UID" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="squadPlayer2MainRole">Main Role *</label>
+                <select id="squadPlayer2MainRole" name="squadPlayer2MainRole" required>
+                  <option value="">Choose Role</option><option>Rusher</option><option>Sniper</option><option>Bomber</option><option>Supporter</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="squadPlayer2SecondRole">Secondary Role</label>
+                <select id="squadPlayer2SecondRole" name="squadPlayer2SecondRole">
+                  <option value="">Choose Role</option><option>Rusher</option><option>Sniper</option><option>Bomber</option><option>Supporter</option>
+                </select>
+              </div>
+            </div>
+          </div>
 
-  </main>
+          <div class="player-card">
+            <h4>Player 3 — Main Member</h4>
+            <div class="form-group">
+              <label for="squadPlayer3Nickname">Free Fire Nickname *</label>
+              <input type="text" id="squadPlayer3Nickname" name="squadPlayer3Nickname" maxlength="30" placeholder="Player 3 nickname" required>
+            </div>
+            <div class="form-group">
+              <label for="squadPlayer3Uid">Free Fire UID *</label>
+              <input type="text" id="squadPlayer3Uid" name="squadPlayer3Uid" inputmode="numeric" pattern="[0-9]{5,20}" placeholder="Player 3 UID" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="squadPlayer3MainRole">Main Role *</label>
+                <select id="squadPlayer3MainRole" name="squadPlayer3MainRole" required>
+                  <option value="">Choose Role</option><option>Rusher</option><option>Sniper</option><option>Bomber</option><option>Supporter</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="squadPlayer3SecondRole">Secondary Role</label>
+                <select id="squadPlayer3SecondRole" name="squadPlayer3SecondRole">
+                  <option value="">Choose Role</option><option>Rusher</option><option>Sniper</option><option>Bomber</option><option>Supporter</option>
+                </select>
+              </div>
+            </div>
+          </div>
 
-  <footer class="footer">
+          <div class="player-card">
+            <h4>Player 4 — Main Member</h4>
+            <div class="form-group">
+              <label for="squadPlayer4Nickname">Free Fire Nickname *</label>
+              <input type="text" id="squadPlayer4Nickname" name="squadPlayer4Nickname" maxlength="30" placeholder="Player 4 nickname" required>
+            </div>
+            <div class="form-group">
+              <label for="squadPlayer4Uid">Free Fire UID *</label>
+              <input type="text" id="squadPlayer4Uid" name="squadPlayer4Uid" inputmode="numeric" pattern="[0-9]{5,20}" placeholder="Player 4 UID" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="squadPlayer4MainRole">Main Role *</label>
+                <select id="squadPlayer4MainRole" name="squadPlayer4MainRole" required>
+                  <option value="">Choose Role</option><option>Rusher</option><option>Sniper</option><option>Bomber</option><option>Supporter</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="squadPlayer4SecondRole">Secondary Role</label>
+                <select id="squadPlayer4SecondRole" name="squadPlayer4SecondRole">
+                  <option value="">Choose Role</option><option>Rusher</option><option>Sniper</option><option>Bomber</option><option>Supporter</option>
+                </select>
+              </div>
+            </div>
+          </div>
 
-    <div class="container footer-content">
+          <div class="player-card">
+            <h4>Player 5 — Substitute</h4>
+            <div class="form-group">
+              <label for="squadPlayer5Nickname">Free Fire Nickname *</label>
+              <input type="text" id="squadPlayer5Nickname" name="squadPlayer5Nickname" maxlength="30" placeholder="Substitute nickname" required>
+            </div>
+            <div class="form-group">
+              <label for="squadPlayer5Uid">Free Fire UID *</label>
+              <input type="text" id="squadPlayer5Uid" name="squadPlayer5Uid" inputmode="numeric" pattern="[0-9]{5,20}" placeholder="Substitute UID" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="squadPlayer5MainRole">Main Role *</label>
+                <select id="squadPlayer5MainRole" name="squadPlayer5MainRole" required>
+                  <option value="">Choose Role</option><option>Rusher</option><option>Sniper</option><option>Bomber</option><option>Supporter</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="squadPlayer5SecondRole">Secondary Role</label>
+                <select id="squadPlayer5SecondRole" name="squadPlayer5SecondRole">
+                  <option value="">Choose Role</option><option>Rusher</option><option>Sniper</option><option>Bomber</option><option>Supporter</option>
+                </select>
+              </div>
+            </div>
+          </div>
 
-      <div>
-        <a href="index.html" class="logo">
-          <span class="logo-icon">RX</span>
-          <span class="logo-text">ROYAL X <strong>PRIME</strong></span>
-        </a>
-        <p>Play Together. Rise Together.</p>
-      </div>
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="agreeSquadApplication" name="agreeSquadApplication" required>
+              I confirm that I am submitting this application as the Captain and that all five players' information is correct.
+            </label>
+          </div>
 
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="players.html">Players</a>
-        <a href="squads.html">Squads</a>
-        <a href="tournaments.html">Tournaments</a>
-        <a href="notices.html">Notices</a>
-        <a href="apply.html">Apply Now</a>
-        <a href="login.html">Player Login</a>
-        <a href="admin.html" class="admin-nav-link">✦ Admin Panel</a>
+          <button type="submit" id="submitSquadApplication">Submit Squad Application</button>
+          <div id="squadApplicationMessage" class="form-message" role="status"></div>
+
+          <p class="form-login-note">
+            Only the Captain needs to sign in to submit this application.
+            <a href="login.html">Captain Login</a>.
+            The other four players do not need separate accounts.
+          </p>
+        </form>
       </div>
 
     </div>
+  </div>
+</div>
+</section>
+</main>
 
-    <div class="container footer-bottom">
-      <p>© 2026 Royal X Prime. All rights reserved.</p>
+<footer class="footer">
+  <div class="container footer-content">
+    <div>
+      <a href="index.html" class="logo"><span class="logo-icon">RX</span><span class="logo-text">ROYAL X <strong>PRIME</strong></span></a>
+      <p>Play Together. Rise Together.</p>
     </div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="players.html">Players</a>
+      <a href="squads.html">Squads</a>
+      <a href="tournaments.html">Tournaments</a>
+      <a href="notices.html">Notices</a>
+      <a href="apply.html">Apply Now</a>
+      <a href="login.html">Player Login</a>
+      <a href="admin.html" class="admin-nav-link">✦ Admin Panel</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 Royal X Prime. All rights reserved.</p>
+  </div>
+</footer>
 
-  </footer>
+<script>
+function switchApplication(type) {
+  const playerPanel = document.getElementById("playerApplicationPanel");
+  const squadPanel = document.getElementById("squadApplicationPanel");
+  const playerTab = document.getElementById("playerApplyTab");
+  const squadTab = document.getElementById("squadApplyTab");
+  const playerInfo = document.getElementById("playerInfoList");
+  const squadInfo = document.getElementById("squadInfoList");
+  const note = document.getElementById("applicationInfoNote");
 
-  <script>
-    const menuToggle = document.getElementById("menuToggle");
-    const navMenu = document.getElementById("navMenu");
+  const isSquad = type === "squad";
 
-    if (menuToggle && navMenu) {
-      menuToggle.addEventListener("click", function () {
-        const isOpen = navMenu.classList.toggle("active");
+  playerPanel.hidden = isSquad;
+  squadPanel.hidden = !isSquad;
+  playerTab.classList.toggle("active", !isSquad);
+  squadTab.classList.toggle("active", isSquad);
+  playerInfo.hidden = isSquad;
+  squadInfo.hidden = !isSquad;
 
-        menuToggle.setAttribute("aria-expanded", isOpen);
-        menuToggle.setAttribute(
-          "aria-label",
-          isOpen ? "Close menu" : "Open menu"
-        );
-        menuToggle.textContent = isOpen ? "✕" : "☰";
-      });
+  note.textContent = isSquad
+    ? "One Captain submits all five players' details. The application will be reviewed by the RXP Admin."
+    : "Submitting an application does not guarantee selection. Your profile will be published only after Admin approval.";
+}
 
-      navMenu.querySelectorAll("a").forEach(function (link) {
-        link.addEventListener("click", function () {
-          navMenu.classList.remove("active");
-          menuToggle.setAttribute("aria-expanded", "false");
-          menuToggle.setAttribute("aria-label", "Open menu");
-          menuToggle.textContent = "☰";
-        });
-      });
+const menuToggle = document.getElementById("menuToggle");
+const navMenu = document.getElementById("navMenu");
 
-      document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") {
-          navMenu.classList.remove("active");
-          menuToggle.setAttribute("aria-expanded", "false");
-          menuToggle.setAttribute("aria-label", "Open menu");
-          menuToggle.textContent = "☰";
-        }
-      });
+if (menuToggle && navMenu) {
+  menuToggle.addEventListener("click", function () {
+    const isOpen = navMenu.classList.toggle("active");
+    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+  });
 
-      window.addEventListener("resize", function () {
-        if (window.innerWidth > 900) {
-          navMenu.classList.remove("active");
-          menuToggle.setAttribute("aria-expanded", "false");
-          menuToggle.textContent = "☰";
-        }
-      });
+  navMenu.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      navMenu.classList.remove("active");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open menu");
+      menuToggle.textContent = "☰";
+    });
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      navMenu.classList.remove("active");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.textContent = "☰";
     }
-  </script>
+  });
+}
+</script>
 
-  <script type="module" src="app.js"></script>
-
+<script type="module" src="app.js"></script>
 </body>
 </html>
