@@ -138,9 +138,21 @@
 
     .nav-icon {
       width: 22px;
-      text-align: center;
-      font-size: 16px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
+    }
+
+    .nav-icon svg {
+      width: 19px;
+      height: 19px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .sidebar-bottom {
@@ -355,8 +367,18 @@
       border-radius: 11px;
       display: grid;
       place-items: center;
-      font-size: 19px;
       background: #241416;
+      color: #ff858b;
+    }
+
+    .quick-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .quick-title {
@@ -397,81 +419,6 @@
       font-size: 11px;
       line-height: 1.7;
       padding: 12px 0 3px;
-    }
-
-    /* GOOGLE ACCOUNTS */
-
-    .accounts-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .accounts-count {
-      font-size: 10px;
-      color: var(--gold);
-      font-weight: 700;
-    }
-
-    .account-list {
-      display: grid;
-      gap: 10px;
-    }
-
-    .account-card {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      padding: 14px;
-      background: var(--panel2);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      min-width: 0;
-    }
-
-    .account-avatar {
-      width: 43px;
-      height: 43px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #292929;
-    }
-
-    .account-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .account-name {
-      font-size: 12px;
-      font-weight: 800;
-      overflow-wrap: anywhere;
-    }
-
-    .account-email {
-      color: var(--gold);
-      font-size: 10px;
-      margin-top: 5px;
-      overflow-wrap: anywhere;
-    }
-
-    .account-time {
-      color: #999;
-      font-size: 9px;
-      line-height: 1.8;
-      margin-top: 7px;
-    }
-
-    .account-status {
-      display: inline-block;
-      color: var(--green);
-      font-size: 9px;
-      font-weight: 700;
-      margin-top: 7px;
     }
 
     .footer {
@@ -546,7 +493,13 @@
       }
 
       .nav-icon {
-        font-size: 19px;
+        width: 22px;
+        height: 22px;
+      }
+
+      .nav-icon svg {
+        width: 20px;
+        height: 20px;
       }
 
       .main {
@@ -618,11 +571,6 @@
       .activity-box {
         padding: 14px;
       }
-
-      .account-card {
-        align-items: flex-start;
-        padding: 11px;
-      }
     }
   </style>
 </head>
@@ -654,48 +602,96 @@
       <div class="menu-label">MAIN MENU</div>
 
       <a href="admin.html" class="nav-link active">
-        <span class="nav-icon">▦</span>
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="3" width="8" height="8" rx="1"/>
+            <rect x="13" y="3" width="8" height="5" rx="1"/>
+            <rect x="13" y="10" width="8" height="11" rx="1"/>
+            <rect x="3" y="13" width="8" height="8" rx="1"/>
+          </svg>
+        </span>
         <span class="nav-text">Dashboard</span>
       </a>
 
       <a href="admin-players.html" class="nav-link">
-        <span class="nav-icon">♟</span>
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21a8 8 0 0 1 16 0"/>
+          </svg>
+        </span>
         <span class="nav-text">Players</span>
       </a>
 
       <a href="admin-applications.html" class="nav-link">
-        <span class="nav-icon">▤</span>
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M8 4h8l3 3v13H5V4z"/>
+            <path d="M8 11h8M8 15h8M14 4v4h5"/>
+          </svg>
+        </span>
         <span class="nav-text">Applications</span>
       </a>
 
       <a href="admin-squads.html" class="nav-link">
-        <span class="nav-icon">♜</span>
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3 20 7v10l-8 4-8-4V7z"/>
+            <path d="m4 7 8 4 8-4M12 11v10"/>
+          </svg>
+        </span>
         <span class="nav-text">Squads</span>
       </a>
 
       <a href="admin-tournaments.html" class="nav-link">
-        <span class="nav-icon">🏆</span>
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M8 4h8v5a4 4 0 0 1-8 0z"/>
+            <path d="M8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4M12 13v5M8 21h8M9 18h6"/>
+          </svg>
+        </span>
         <span class="nav-text">Tournaments</span>
       </a>
 
       <a href="admin-registrations.html" class="nav-link">
-        <span class="nav-icon">☷</span>
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M8 4h12v16H8zM4 8h4M4 12h4M4 16h4M11 9h6M11 13h6M11 17h4"/>
+          </svg>
+        </span>
         <span class="nav-text">Registrations</span>
       </a>
 
       <a href="admin-notices.html" class="nav-link">
-        <span class="nav-icon">♧</span>
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 10v4h3l10 5V5L7 10z"/>
+            <path d="m7 14 2 6h4l-3-5M20 9v6"/>
+          </svg>
+        </span>
         <span class="nav-text">Notices</span>
       </a>
 
-      <a href="admin-settings.html" class="nav-link">
-        <span class="nav-icon">⚙</span>
-        <span class="nav-text">Settings</span>
+      <a href="admin-accounts.html" class="nav-link">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24">
+            <circle cx="9" cy="8" r="4"/>
+            <path d="M2 21a7 7 0 0 1 14 0"/>
+            <circle cx="18" cy="8" r="3"/>
+            <path d="M17 15a6 6 0 0 1 5 6"/>
+          </svg>
+        </span>
+        <span class="nav-text">Google Accounts</span>
       </a>
 
-      <a href="#registeredAccounts" class="nav-link">
-        <span class="nav-icon">👥</span>
-        <span class="nav-text">Google Accounts</span>
+      <a href="admin-settings.html" class="nav-link">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-2 1.2l-.3 1.8h-3l-.3-1.8a8 8 0 0 1-2-1.2l-1.7.6-1.4-2.4L8.5 15a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 2-1.2l.3-1.8h3l.3 1.8a8 8 0 0 1 2 1.2l1.7-.6 1.4 2.4-1.4 1.1a8 8 0 0 1 0 2z"/>
+          </svg>
+        </span>
+        <span class="nav-text">Settings</span>
       </a>
 
       <div class="sidebar-bottom">
@@ -789,7 +785,12 @@
       <section class="quick-grid">
 
         <a href="admin-players.html" class="quick-card">
-          <div class="quick-icon">♟</div>
+          <div class="quick-icon">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 21a8 8 0 0 1 16 0"/>
+            </svg>
+          </div>
           <div>
             <div class="quick-title">Players Management</div>
             <div class="quick-desc">View and manage players</div>
@@ -798,7 +799,12 @@
         </a>
 
         <a href="admin-applications.html" class="quick-card">
-          <div class="quick-icon">▤</div>
+          <div class="quick-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M8 4h8l3 3v13H5V4z"/>
+              <path d="M8 11h8M8 15h8M14 4v4h5"/>
+            </svg>
+          </div>
           <div>
             <div class="quick-title">Applications</div>
             <div class="quick-desc">Review player applications</div>
@@ -807,7 +813,12 @@
         </a>
 
         <a href="admin-squads.html" class="quick-card">
-          <div class="quick-icon">♜</div>
+          <div class="quick-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3 20 7v10l-8 4-8-4V7z"/>
+              <path d="m4 7 8 4 8-4M12 11v10"/>
+            </svg>
+          </div>
           <div>
             <div class="quick-title">Squads Management</div>
             <div class="quick-desc">Manage team squads</div>
@@ -816,7 +827,12 @@
         </a>
 
         <a href="admin-tournaments.html" class="quick-card">
-          <div class="quick-icon">🏆</div>
+          <div class="quick-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M8 4h8v5a4 4 0 0 1-8 0z"/>
+              <path d="M8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4M12 13v5M8 21h8M9 18h6"/>
+            </svg>
+          </div>
           <div>
             <div class="quick-title">Tournaments</div>
             <div class="quick-desc">Create and manage events</div>
@@ -825,7 +841,11 @@
         </a>
 
         <a href="admin-registrations.html" class="quick-card">
-          <div class="quick-icon">☷</div>
+          <div class="quick-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M8 4h12v16H8zM4 8h4M4 12h4M4 16h4M11 9h6M11 13h6M11 17h4"/>
+            </svg>
+          </div>
           <div>
             <div class="quick-title">Registrations</div>
             <div class="quick-desc">Review tournament entries</div>
@@ -834,7 +854,12 @@
         </a>
 
         <a href="admin-notices.html" class="quick-card">
-          <div class="quick-icon">♧</div>
+          <div class="quick-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 10v4h3l10 5V5L7 10z"/>
+              <path d="m7 14 2 6h4l-3-5M20 9v6"/>
+            </svg>
+          </div>
           <div>
             <div class="quick-title">Notices</div>
             <div class="quick-desc">Publish team announcements</div>
@@ -843,7 +868,12 @@
         </a>
 
         <a href="admin-settings.html" class="quick-card">
-          <div class="quick-icon">⚙</div>
+          <div class="quick-icon">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-2 1.2l-.3 1.8h-3l-.3-1.8a8 8 0 0 1-2-1.2l-1.7.6-1.4-2.4L8.5 15a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 2-1.2l.3-1.8h3l.3 1.8a8 8 0 0 1 2 1.2l1.7-.6 1.4 2.4-1.4 1.1a8 8 0 0 1 0 2z"/>
+            </svg>
+          </div>
           <div>
             <div class="quick-title">Settings</div>
             <div class="quick-desc">Manage website preferences</div>
@@ -851,32 +881,22 @@
           <span class="quick-arrow">›</span>
         </a>
 
-        <a href="#registeredAccounts" class="quick-card">
-          <div class="quick-icon">👥</div>
+        <!-- GOOGLE ACCOUNTS: OPENS SEPARATE PAGE -->
+        <a href="admin-accounts.html" class="quick-card">
+          <div class="quick-icon">
+            <svg viewBox="0 0 24 24">
+              <circle cx="9" cy="8" r="4"/>
+              <path d="M2 21a7 7 0 0 1 14 0"/>
+              <circle cx="18" cy="8" r="3"/>
+              <path d="M17 15a6 6 0 0 1 5 6"/>
+            </svg>
+          </div>
           <div>
             <div class="quick-title">Google Accounts</div>
             <div class="quick-desc">View registered login accounts</div>
           </div>
           <span class="quick-arrow">›</span>
         </a>
-
-      </section>
-
-      <!-- REGISTERED GOOGLE ACCOUNTS -->
-      <section class="activity-box" id="registeredAccounts">
-
-        <div class="accounts-header">
-          <h3>Registered Google Accounts</h3>
-          <span class="accounts-count" id="googleAccountsCount">
-            Loading accounts...
-          </span>
-        </div>
-
-        <p class="activity-empty" id="googleAccountsMessage">
-          Loading registered accounts...
-        </p>
-
-        <div class="account-list" id="googleAccountsList"></div>
 
       </section>
 
@@ -898,141 +918,6 @@
 
   <!-- EXISTING WEBSITE LOGIC -->
   <script type="module" src="app.js"></script>
-
-  <!-- GOOGLE ACCOUNTS DISPLAY -->
-  <script type="module">
-    import { auth, db } from "./firebase-config.js";
-
-    import {
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-
-    import {
-      collection,
-      getDocs
-    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-
-    const ADMIN_EMAIL = "mdsayadathossainshafi@gmail.com";
-
-    const message = document.getElementById("googleAccountsMessage");
-    const list = document.getElementById("googleAccountsList");
-    const count = document.getElementById("googleAccountsCount");
-
-    function escapeHTML(value) {
-      return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-      })[char]);
-    }
-
-    function formatTime(timestamp) {
-      if (!timestamp) return "Not available";
-
-      const date = timestamp.toDate
-        ? timestamp.toDate()
-        : new Date(timestamp);
-
-      if (isNaN(date.getTime())) return "Not available";
-
-      return date.toLocaleString("en-BD", {
-        dateStyle: "medium",
-        timeStyle: "short"
-      });
-    }
-
-    function renderAccounts(accounts) {
-      if (!accounts.length) {
-        count.textContent = "0 Accounts";
-        message.textContent = "No registered Google Accounts found.";
-        list.innerHTML = "";
-        return;
-      }
-
-      count.textContent = `Total: ${accounts.length} Accounts`;
-      message.textContent = "";
-
-      list.innerHTML = accounts.map(account => {
-        const photo = account.photoURL
-          ? escapeHTML(account.photoURL)
-          : "";
-
-        const avatar = photo
-          ? `<img class="account-avatar" src="${photo}" alt="Profile photo" onerror="this.style.display='none'">`
-          : `<div class="account-avatar" style="display:grid;place-items:center;color:#e5b84b;font-weight:900;">G</div>`;
-
-        return `
-          <article class="account-card">
-
-            ${avatar}
-
-            <div class="account-info">
-
-              <div class="account-name">
-                ${escapeHTML(account.displayName || "Unknown User")}
-              </div>
-
-              <div class="account-email">
-                ${escapeHTML(account.email || "No email available")}
-              </div>
-
-              <div class="account-time">
-                First Login: ${escapeHTML(formatTime(account.firstLoginAt))}
-                <br>
-                Last Login: ${escapeHTML(formatTime(account.lastLoginAt))}
-              </div>
-
-              <span class="account-status">
-                ● Registered Account
-              </span>
-
-            </div>
-
-          </article>
-        `;
-      }).join("");
-    }
-
-    onAuthStateChanged(auth, async user => {
-      if (!user || user.email !== ADMIN_EMAIL) {
-        message.textContent = "Admin access required.";
-        count.textContent = "";
-        list.innerHTML = "";
-        return;
-      }
-
-      try {
-        message.textContent = "Loading registered accounts...";
-
-        const snapshot = await getDocs(
-          collection(db, "users")
-        );
-
-        const accounts = snapshot.docs.map(item => ({
-          id: item.id,
-          ...item.data()
-        }));
-
-        accounts.sort((a, b) => {
-          const timeA = a.lastLoginAt?.seconds || 0;
-          const timeB = b.lastLoginAt?.seconds || 0;
-
-          return timeB - timeA;
-        });
-
-        renderAccounts(accounts);
-
-      } catch (error) {
-        console.error("Google Accounts Error:", error);
-
-        count.textContent = "Loading failed";
-        message.textContent =
-          "Unable to load accounts. Check Firestore permissions.";
-      }
-    });
-  </script>
 
 </body>
 </html>
