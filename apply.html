@@ -58,6 +58,7 @@ body>main>.section{padding:65px 0 85px;background:radial-gradient(ellipse at 10%
 .application-form select{color-scheme:dark}
 .application-form textarea{min-height:105px;resize:vertical;line-height:1.7}
 .application-form input:focus,.application-form select:focus,.application-form textarea:focus{border-color:#d6ad58;box-shadow:0 0 0 3px #d6ad5818}
+.application-form input[readonly]{opacity:.8;border-color:#d6ad5840;background:#17150f}
 .checkbox-label{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid #ffffff18;border-radius:8px;background:#ffffff08;color:#bdbdc7;font-size:12px;line-height:1.65;cursor:pointer}
 .checkbox-label input{width:17px;height:17px;flex:0 0 17px;margin:1px 0 0;accent-color:#c5263b}
 .application-form button[type=submit]{width:100%;min-height:52px;margin-top:18px;padding:13px;border:1px solid #d6ad58;border-radius:8px;background:linear-gradient(110deg,#9f192e,#c3273c);color:white;font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
@@ -147,7 +148,7 @@ body>main>.section{padding:48px 0 60px}
       </ul>
       <ul id="squadInfoList" hidden>
         <li>One Captain submits the complete squad application.</li>
-        <li>Enter details for all five players.</li>
+        <li>Enter details and email addresses for all five players.</li>
         <li>Player 1 is the Captain.</li>
         <li>Players 2–4 are Main Members.</li>
         <li>Player 5 is the Substitute.</li>
@@ -221,8 +222,6 @@ body>main>.section{padding:48px 0 60px}
             </label>
           </div>
 
-          <!-- Hidden legacy fields: kept temporarily for compatibility with the current app.js.
-               They are not shown to applicants. They will be removed from the JS integration update. -->
           <input type="hidden" id="level" name="level" value="">
           <input type="hidden" id="rank" name="rank" value="">
           <input type="hidden" id="preferredSquad" name="preferredSquad" value="">
@@ -271,19 +270,28 @@ body>main>.section{padding:48px 0 60px}
 
           <div class="form-heading">
             <h3>Five Player Details</h3>
-            <p>Enter the correct Free Fire details for every squad member.</p>
+            <p>Enter the correct Free Fire details and email address for every squad member.</p>
           </div>
 
           <div class="player-card">
             <h4>Player 1 — Captain</h4>
+
             <div class="form-group">
               <label for="squadPlayer1Nickname">Free Fire Nickname *</label>
               <input type="text" id="squadPlayer1Nickname" name="squadPlayer1Nickname" maxlength="30" placeholder="Captain's nickname" required>
             </div>
+
             <div class="form-group">
               <label for="squadPlayer1Uid">Free Fire UID *</label>
               <input type="text" id="squadPlayer1Uid" name="squadPlayer1Uid" inputmode="numeric" pattern="[0-9]{5,20}" placeholder="Captain's UID" required>
             </div>
+
+            <div class="form-group">
+              <label for="squadPlayer1Email">Captain Google Account Email *</label>
+              <input type="email" id="squadPlayer1Email" name="squadPlayer1Email" placeholder="Sign in to load your email" readonly required>
+              <p class="form-help">Automatically filled from the Captain's signed-in Google Account.</p>
+            </div>
+
             <div class="form-row">
               <div class="form-group">
                 <label for="squadPlayer1MainRole">Main Role *</label>
@@ -309,6 +317,10 @@ body>main>.section{padding:48px 0 60px}
             <div class="form-group">
               <label for="squadPlayer2Uid">Free Fire UID *</label>
               <input type="text" id="squadPlayer2Uid" name="squadPlayer2Uid" inputmode="numeric" pattern="[0-9]{5,20}" placeholder="Player 2 UID" required>
+            </div>
+            <div class="form-group">
+              <label for="squadPlayer2Email">Player 2 Email *</label>
+              <input type="email" id="squadPlayer2Email" name="squadPlayer2Email" placeholder="Enter Player 2 email" required>
             </div>
             <div class="form-row">
               <div class="form-group">
@@ -336,6 +348,10 @@ body>main>.section{padding:48px 0 60px}
               <label for="squadPlayer3Uid">Free Fire UID *</label>
               <input type="text" id="squadPlayer3Uid" name="squadPlayer3Uid" inputmode="numeric" pattern="[0-9]{5,20}" placeholder="Player 3 UID" required>
             </div>
+            <div class="form-group">
+              <label for="squadPlayer3Email">Player 3 Email *</label>
+              <input type="email" id="squadPlayer3Email" name="squadPlayer3Email" placeholder="Enter Player 3 email" required>
+            </div>
             <div class="form-row">
               <div class="form-group">
                 <label for="squadPlayer3MainRole">Main Role *</label>
@@ -362,6 +378,10 @@ body>main>.section{padding:48px 0 60px}
               <label for="squadPlayer4Uid">Free Fire UID *</label>
               <input type="text" id="squadPlayer4Uid" name="squadPlayer4Uid" inputmode="numeric" pattern="[0-9]{5,20}" placeholder="Player 4 UID" required>
             </div>
+            <div class="form-group">
+              <label for="squadPlayer4Email">Player 4 Email *</label>
+              <input type="email" id="squadPlayer4Email" name="squadPlayer4Email" placeholder="Enter Player 4 email" required>
+            </div>
             <div class="form-row">
               <div class="form-group">
                 <label for="squadPlayer4MainRole">Main Role *</label>
@@ -387,6 +407,10 @@ body>main>.section{padding:48px 0 60px}
             <div class="form-group">
               <label for="squadPlayer5Uid">Free Fire UID *</label>
               <input type="text" id="squadPlayer5Uid" name="squadPlayer5Uid" inputmode="numeric" pattern="[0-9]{5,20}" placeholder="Substitute UID" required>
+            </div>
+            <div class="form-group">
+              <label for="squadPlayer5Email">Player 5 Email *</label>
+              <input type="email" id="squadPlayer5Email" name="squadPlayer5Email" placeholder="Enter Player 5 email" required>
             </div>
             <div class="form-row">
               <div class="form-group">
@@ -470,7 +494,7 @@ function switchApplication(type) {
   squadInfo.hidden = !isSquad;
 
   note.textContent = isSquad
-    ? "One Captain submits all five players' details. The application will be reviewed by the RXP Admin."
+    ? "One Captain submits all five players' details and email addresses. The application will be reviewed by the RXP Admin."
     : "Submitting an application does not guarantee selection. Your profile will be published only after Admin approval.";
 }
 
