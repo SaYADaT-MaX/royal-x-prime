@@ -29,6 +29,10 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background: var(--bg);
       color: var(--text);
@@ -85,6 +89,7 @@
       font-size: 17px;
       font-weight: 900;
       color: white;
+      flex-shrink: 0;
     }
 
     .brand-name {
@@ -135,6 +140,7 @@
       width: 22px;
       text-align: center;
       font-size: 16px;
+      flex-shrink: 0;
     }
 
     .sidebar-bottom {
@@ -159,6 +165,7 @@
       width: calc(100% - 255px);
       margin-left: 255px;
       padding: 28px 32px;
+      min-width: 0;
     }
 
     .topbar {
@@ -199,6 +206,7 @@
       background: #351216;
       color: #ff747b;
       font-weight: 900;
+      overflow: hidden;
     }
 
     .admin-name {
@@ -376,6 +384,7 @@
       border-radius: 13px;
       padding: 20px;
       margin-top: 24px;
+      scroll-margin-top: 25px;
     }
 
     .activity-box h3 {
@@ -390,6 +399,81 @@
       padding: 12px 0 3px;
     }
 
+    /* GOOGLE ACCOUNTS */
+
+    .accounts-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .accounts-count {
+      font-size: 10px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .account-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .account-card {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 14px;
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      min-width: 0;
+    }
+
+    .account-avatar {
+      width: 43px;
+      height: 43px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #292929;
+    }
+
+    .account-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .account-name {
+      font-size: 12px;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .account-email {
+      color: var(--gold);
+      font-size: 10px;
+      margin-top: 5px;
+      overflow-wrap: anywhere;
+    }
+
+    .account-time {
+      color: #999;
+      font-size: 9px;
+      line-height: 1.8;
+      margin-top: 7px;
+    }
+
+    .account-status {
+      display: inline-block;
+      color: var(--green);
+      font-size: 9px;
+      font-weight: 700;
+      margin-top: 7px;
+    }
+
     .footer {
       text-align: center;
       color: #555;
@@ -398,7 +482,7 @@
       padding-bottom: 10px;
     }
 
-    /* ACCESS CONTROL PLACEHOLDERS */
+    /* ACCESS CONTROL */
 
     #adminAccessDenied {
       display: none;
@@ -530,6 +614,15 @@
         min-height: 70px;
         padding: 12px;
       }
+
+      .activity-box {
+        padding: 14px;
+      }
+
+      .account-card {
+        align-items: flex-start;
+        padding: 11px;
+      }
     }
   </style>
 </head>
@@ -598,6 +691,11 @@
       <a href="admin-settings.html" class="nav-link">
         <span class="nav-icon">⚙</span>
         <span class="nav-text">Settings</span>
+      </a>
+
+      <a href="#registeredAccounts" class="nav-link">
+        <span class="nav-icon">👥</span>
+        <span class="nav-text">Google Accounts</span>
       </a>
 
       <div class="sidebar-bottom">
@@ -712,7 +810,7 @@
           <div class="quick-icon">♜</div>
           <div>
             <div class="quick-title">Squads Management</div>
-            <div class="quick-desc">Manage four team squads</div>
+            <div class="quick-desc">Manage team squads</div>
           </div>
           <span class="quick-arrow">›</span>
         </a>
@@ -753,6 +851,33 @@
           <span class="quick-arrow">›</span>
         </a>
 
+        <a href="#registeredAccounts" class="quick-card">
+          <div class="quick-icon">👥</div>
+          <div>
+            <div class="quick-title">Google Accounts</div>
+            <div class="quick-desc">View registered login accounts</div>
+          </div>
+          <span class="quick-arrow">›</span>
+        </a>
+
+      </section>
+
+      <!-- REGISTERED GOOGLE ACCOUNTS -->
+      <section class="activity-box" id="registeredAccounts">
+
+        <div class="accounts-header">
+          <h3>Registered Google Accounts</h3>
+          <span class="accounts-count" id="googleAccountsCount">
+            Loading accounts...
+          </span>
+        </div>
+
+        <p class="activity-empty" id="googleAccountsMessage">
+          Loading registered accounts...
+        </p>
+
+        <div class="account-list" id="googleAccountsList"></div>
+
       </section>
 
       <!-- RECENT ACTIVITY -->
@@ -771,8 +896,143 @@
     </main>
   </div>
 
-  <!-- Firebase and Admin Dashboard Logic -->
+  <!-- EXISTING WEBSITE LOGIC -->
   <script type="module" src="app.js"></script>
+
+  <!-- GOOGLE ACCOUNTS DISPLAY -->
+  <script type="module">
+    import { auth, db } from "./firebase-config.js";
+
+    import {
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+    import {
+      collection,
+      getDocs
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const ADMIN_EMAIL = "mdsayadathossainshafi@gmail.com";
+
+    const message = document.getElementById("googleAccountsMessage");
+    const list = document.getElementById("googleAccountsList");
+    const count = document.getElementById("googleAccountsCount");
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[char]);
+    }
+
+    function formatTime(timestamp) {
+      if (!timestamp) return "Not available";
+
+      const date = timestamp.toDate
+        ? timestamp.toDate()
+        : new Date(timestamp);
+
+      if (isNaN(date.getTime())) return "Not available";
+
+      return date.toLocaleString("en-BD", {
+        dateStyle: "medium",
+        timeStyle: "short"
+      });
+    }
+
+    function renderAccounts(accounts) {
+      if (!accounts.length) {
+        count.textContent = "0 Accounts";
+        message.textContent = "No registered Google Accounts found.";
+        list.innerHTML = "";
+        return;
+      }
+
+      count.textContent = `Total: ${accounts.length} Accounts`;
+      message.textContent = "";
+
+      list.innerHTML = accounts.map(account => {
+        const photo = account.photoURL
+          ? escapeHTML(account.photoURL)
+          : "";
+
+        const avatar = photo
+          ? `<img class="account-avatar" src="${photo}" alt="Profile photo" onerror="this.style.display='none'">`
+          : `<div class="account-avatar" style="display:grid;place-items:center;color:#e5b84b;font-weight:900;">G</div>`;
+
+        return `
+          <article class="account-card">
+
+            ${avatar}
+
+            <div class="account-info">
+
+              <div class="account-name">
+                ${escapeHTML(account.displayName || "Unknown User")}
+              </div>
+
+              <div class="account-email">
+                ${escapeHTML(account.email || "No email available")}
+              </div>
+
+              <div class="account-time">
+                First Login: ${escapeHTML(formatTime(account.firstLoginAt))}
+                <br>
+                Last Login: ${escapeHTML(formatTime(account.lastLoginAt))}
+              </div>
+
+              <span class="account-status">
+                ● Registered Account
+              </span>
+
+            </div>
+
+          </article>
+        `;
+      }).join("");
+    }
+
+    onAuthStateChanged(auth, async user => {
+      if (!user || user.email !== ADMIN_EMAIL) {
+        message.textContent = "Admin access required.";
+        count.textContent = "";
+        list.innerHTML = "";
+        return;
+      }
+
+      try {
+        message.textContent = "Loading registered accounts...";
+
+        const snapshot = await getDocs(
+          collection(db, "users")
+        );
+
+        const accounts = snapshot.docs.map(item => ({
+          id: item.id,
+          ...item.data()
+        }));
+
+        accounts.sort((a, b) => {
+          const timeA = a.lastLoginAt?.seconds || 0;
+          const timeB = b.lastLoginAt?.seconds || 0;
+
+          return timeB - timeA;
+        });
+
+        renderAccounts(accounts);
+
+      } catch (error) {
+        console.error("Google Accounts Error:", error);
+
+        count.textContent = "Loading failed";
+        message.textContent =
+          "Unable to load accounts. Check Firestore permissions.";
+      }
+    });
+  </script>
 
 </body>
 </html>
