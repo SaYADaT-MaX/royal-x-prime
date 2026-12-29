@@ -13,6 +13,614 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --reg-bg: #090909;
+      --reg-card: #141414;
+      --reg-card-light: #1b1b1b;
+      --reg-red: #e50920;
+      --reg-gold: #e5b93f;
+      --reg-white: #ffffff;
+      --reg-muted: #a5a5a5;
+      --reg-border: rgba(255,255,255,0.09);
+    }
+
+    body {
+      background: var(--reg-bg);
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* NAVIGATION */
+
+    .header {
+      position: relative;
+      z-index: 1000;
+    }
+
+    .header .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 76px;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .nav-menu a {
+      padding: 10px 11px;
+      font-size: 11px;
+      white-space: nowrap;
+      border-radius: 6px;
+      transition: 0.3s ease;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.active {
+      color: var(--reg-gold);
+      background: rgba(229,185,63,0.08);
+    }
+
+    .nav-menu .admin-nav-link {
+      border: 1px solid var(--reg-gold);
+      color: var(--reg-gold);
+    }
+
+    .menu-toggle {
+      cursor: pointer;
+      display: none;
+      font-size: 23px;
+      padding: 7px 12px;
+      color: var(--reg-gold);
+      background: transparent;
+      border: 1px solid rgba(229,185,63,0.4);
+      border-radius: 7px;
+    }
+
+    /* HERO */
+
+    .page-hero {
+      min-height: 290px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 55px 15px;
+    }
+
+    .hero-tag {
+      color: var(--reg-gold);
+      letter-spacing: 3px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .hero-content h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(27px, 5vw, 52px);
+      line-height: 1.35;
+      margin: 13px 0;
+    }
+
+    .hero-content h1 span {
+      color: var(--reg-red);
+    }
+
+    .hero-content h2 {
+      font-size: 12px;
+      letter-spacing: 4px;
+      color: #c7c7c7;
+    }
+
+    .hero-description {
+      color: var(--reg-muted);
+      font-size: 13px;
+      margin-top: 17px;
+    }
+
+    /* MAIN SECTION */
+
+    .reg-section {
+      padding: 65px 0 75px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-heading > span {
+      color: var(--reg-gold);
+      font-size: 11px;
+      letter-spacing: 3px;
+      font-weight: 600;
+    }
+
+    .section-heading h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(22px, 4vw, 34px);
+      margin: 10px 0;
+    }
+
+    .section-heading h2 strong {
+      color: var(--reg-red);
+    }
+
+    .section-heading p {
+      color: var(--reg-muted);
+      font-size: 13px;
+    }
+
+    /* FORM CARD */
+
+    .reg-form-card {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 35px;
+      background: linear-gradient(145deg, #181818, #101010);
+      border: 1px solid var(--reg-border);
+      border-radius: 16px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+    }
+
+    .form-intro {
+      margin-bottom: 28px;
+      padding: 17px 20px;
+      background: rgba(229,185,63,0.06);
+      border: 1px solid rgba(229,185,63,0.2);
+      border-radius: 9px;
+    }
+
+    .form-intro h3 {
+      color: var(--reg-gold);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      margin-bottom: 7px;
+    }
+
+    .form-intro p {
+      color: var(--reg-muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    /* FORM GROUPS */
+
+    .application-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-group {
+      width: 100%;
+      min-width: 0;
+      margin: 0;
+    }
+
+    .form-group label {
+      display: block;
+      color: #e8e8e8;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 9px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      min-height: 49px;
+      padding: 13px 15px;
+      color: var(--reg-white);
+      background: var(--reg-card-light);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      outline: none;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--reg-gold);
+      box-shadow: 0 0 0 3px rgba(229,185,63,0.08);
+    }
+
+    .form-group input::placeholder {
+      color: #777;
+    }
+
+    .form-group select {
+      cursor: pointer;
+      color-scheme: dark;
+    }
+
+    .form-group select option {
+      color: white;
+      background: #171717;
+    }
+
+    .form-group input:disabled,
+    .form-group select:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* TEAMMATES */
+
+    #teammatesSection {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 23px;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid var(--reg-border);
+      border-radius: 11px;
+    }
+
+    #teammatesSection[hidden],
+    .form-group[hidden] {
+      display: none !important;
+    }
+
+    /* CHECKBOX */
+
+    .checkbox-group {
+      padding: 18px;
+      background: rgba(229,185,63,0.045);
+      border: 1px solid rgba(229,185,63,0.17);
+      border-radius: 9px;
+    }
+
+    .checkbox-group label {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      margin: 0;
+      color: #d0d0d0;
+      font-size: 12px;
+      line-height: 1.8;
+      cursor: pointer;
+    }
+
+    .checkbox-group input {
+      width: 17px;
+      height: 17px;
+      min-height: 17px;
+      margin-top: 3px;
+      flex-shrink: 0;
+      accent-color: var(--reg-red);
+    }
+
+    /* BUTTONS */
+
+    .reg-submit-btn {
+      width: 100%;
+      min-height: 52px;
+      margin-top: 5px;
+      padding: 14px 20px;
+      color: white;
+      background: var(--reg-red);
+      border: 1px solid var(--reg-red);
+      border-radius: 8px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .reg-submit-btn:hover {
+      background: #bd071a;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(229,9,32,0.18);
+    }
+
+    .reg-submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    #registrationMessage {
+      min-height: 20px;
+      margin: 0;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    /* BACK BUTTON */
+
+    .reg-back-wrap {
+      max-width: 850px;
+      margin: 25px auto 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .reg-back-btn {
+      min-width: 230px;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
+      color: var(--reg-gold) !important;
+      background: transparent;
+      border: 1px solid var(--reg-gold);
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-align: center;
+      transition: 0.3s ease;
+    }
+
+    .reg-back-btn:hover {
+      background: rgba(229,185,63,0.1);
+      transform: translateY(-2px);
+    }
+
+    /* INFORMATION PROCESS */
+
+    .process-section {
+      padding: 55px 0 75px;
+      background: #0d0d0d;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 17px;
+    }
+
+    .process-card {
+      min-width: 0;
+      padding: 25px 18px;
+      text-align: center;
+      background: var(--reg-card);
+      border: 1px solid var(--reg-border);
+      border-radius: 11px;
+      transition: 0.3s ease;
+    }
+
+    .process-card:hover {
+      border-color: rgba(229,185,63,0.45);
+      transform: translateY(-3px);
+    }
+
+    .process-card h3 {
+      color: var(--reg-gold);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .process-card p {
+      color: var(--reg-muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    /* FOOTER */
+
+    .footer {
+      border-top: 1px solid rgba(229,185,63,0.15);
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 45px;
+      padding: 45px 0;
+    }
+
+    .footer-brand h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 22px;
+    }
+
+    .footer-brand h2 span {
+      color: var(--reg-red);
+    }
+
+    .footer-brand p {
+      color: var(--reg-muted);
+      margin-top: 12px;
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px 22px;
+      align-content: start;
+    }
+
+    .footer-links h3 {
+      grid-column: 1 / -1;
+      color: var(--reg-gold);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    .footer-links a {
+      display: block;
+      width: fit-content;
+      color: #bdbdbd;
+      font-size: 12px;
+      transition: 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--reg-gold);
+      padding-left: 4px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--reg-border);
+      padding: 18px 0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer-bottom p {
+      color: #858585;
+      font-size: 11px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 950px) {
+      .header .nav-container {
+        min-height: 70px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: calc(100% - 2px);
+        left: 15px;
+        right: 15px;
+        width: auto;
+        max-height: 75vh;
+        overflow-y: auto;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+        padding: 13px;
+        background: #111;
+        border: 1px solid rgba(229,185,63,0.2);
+        border-radius: 10px;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+      }
+
+      .nav-menu.active {
+        display: flex;
+      }
+
+      .nav-menu a {
+        display: block;
+        width: 100%;
+        padding: 12px 14px;
+        font-size: 12px;
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .page-hero {
+        min-height: 245px;
+      }
+
+      .reg-section {
+        padding: 45px 0 55px;
+      }
+
+      .reg-form-card {
+        padding: 25px 20px;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-tag {
+        font-size: 9px;
+        letter-spacing: 2px;
+      }
+
+      .hero-content h2 {
+        font-size: 10px;
+        letter-spacing: 2px;
+      }
+
+      .hero-description {
+        font-size: 11px;
+      }
+
+      .reg-form-card {
+        padding: 19px 13px;
+        border-radius: 12px;
+      }
+
+      .form-intro {
+        padding: 15px;
+      }
+
+      .application-form {
+        gap: 17px;
+      }
+
+      #teammatesSection {
+        padding: 15px;
+        gap: 17px;
+      }
+
+      .form-group input,
+      .form-group select {
+        font-size: 12px;
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .process-card {
+        padding: 21px 15px;
+      }
+
+      .reg-back-wrap {
+        margin-top: 22px;
+      }
+
+      .reg-back-btn {
+        width: 100%;
+      }
+
+      .footer-links {
+        gap: 13px 12px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -26,7 +634,7 @@
         <span class="logo-text">ROYAL X <strong>PRIME</strong></span>
       </a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Open Menu">
+      <button class="menu-toggle" id="menuToggle" aria-label="Open Menu" aria-expanded="false">
         ☰
       </button>
 
@@ -44,7 +652,6 @@
     </div>
   </header>
 
-
   <!-- HERO -->
   <section class="hero page-hero">
     <div class="hero-overlay"></div>
@@ -60,10 +667,10 @@
     </div>
   </section>
 
-
   <main>
 
-    <section class="section">
+    <!-- REGISTRATION -->
+    <section class="section reg-section">
       <div class="container">
 
         <div class="section-heading">
@@ -72,199 +679,209 @@
           <p>All Royal X Prime tournaments are free to enter.</p>
         </div>
 
+        <div class="reg-form-card">
 
-        <!-- REGISTRATION FORM -->
-        <form id="tournamentRegistrationForm" class="application-form">
-
-          <!-- TOURNAMENT -->
-          <div class="form-group">
-            <label for="tournamentId">Select Tournament</label>
-
-            <select id="tournamentId" name="tournamentId" required>
-              <option value="">Select a tournament</option>
-            </select>
+          <div class="form-intro">
+            <h3>TEAM REGISTRATION</h3>
+            <p>
+              Select the tournament you want to join and enter your
+              correct Free Fire details. Please check all UID numbers
+              before submitting.
+            </p>
           </div>
 
+          <form id="tournamentRegistrationForm" class="application-form">
 
-          <!-- MODE -->
-          <div class="form-group">
-            <label for="gameMode">Tournament Mode</label>
-
-            <select id="gameMode" name="gameMode" required>
-              <option value="">Select Mode</option>
-              <option value="Solo">Solo</option>
-              <option value="Duo">Duo</option>
-              <option value="Squad">Squad</option>
-            </select>
-          </div>
-
-
-          <!-- TEAM NAME -->
-          <div class="form-group" id="teamNameGroup">
-            <label for="teamName">Team Name</label>
-
-            <input
-              type="text"
-              id="teamName"
-              name="teamName"
-              placeholder="Enter your team name"
-              maxlength="40"
-            >
-          </div>
-
-
-          <!-- CAPTAIN -->
-          <div class="form-group">
-            <label for="captainNickname">Captain Free Fire Nickname</label>
-
-            <input
-              type="text"
-              id="captainNickname"
-              name="captainNickname"
-              placeholder="Enter captain nickname"
-              maxlength="40"
-              required
-            >
-          </div>
-
-
-          <div class="form-group">
-            <label for="captainUid">Captain UID</label>
-
-            <input
-              type="text"
-              id="captainUid"
-              name="captainUid"
-              placeholder="Enter captain UID"
-              inputmode="numeric"
-              maxlength="20"
-              required
-            >
-          </div>
-
-
-          <!-- DUO / SQUAD MEMBERS -->
-          <div id="teammatesSection">
-
+            <!-- TOURNAMENT -->
             <div class="form-group">
-              <label for="member2Nickname">Teammate 2 Nickname</label>
+              <label for="tournamentId">Select Tournament</label>
 
-              <input
-                type="text"
-                id="member2Nickname"
-                name="member2Nickname"
-                placeholder="Enter teammate nickname"
-                maxlength="40"
-              >
+              <select id="tournamentId" name="tournamentId" required>
+                <option value="">Loading tournaments...</option>
+              </select>
+
+              <p id="tournamentLoadMessage"
+                 style="color:#a5a5a5;font-size:11px;margin-top:8px;">
+                Loading available tournaments...
+              </p>
             </div>
 
+            <!-- MODE -->
             <div class="form-group">
-              <label for="member2Uid">Teammate 2 UID</label>
+              <label for="gameMode">Tournament Mode</label>
 
-              <input
-                type="text"
-                id="member2Uid"
-                name="member2Uid"
-                placeholder="Enter teammate UID"
-                inputmode="numeric"
-                maxlength="20"
-              >
+              <select id="gameMode" name="gameMode" required>
+                <option value="">Select Mode</option>
+                <option value="Solo">Solo</option>
+                <option value="Duo">Duo</option>
+                <option value="Squad">Squad</option>
+              </select>
             </div>
 
-
-            <div class="form-group" id="member3Group">
-              <label for="member3Nickname">Teammate 3 Nickname</label>
+            <!-- TEAM NAME -->
+            <div class="form-group" id="teamNameGroup">
+              <label for="teamName">Team Name</label>
 
               <input
                 type="text"
-                id="member3Nickname"
-                name="member3Nickname"
-                placeholder="Enter teammate nickname"
+                id="teamName"
+                name="teamName"
+                placeholder="Enter your team name"
                 maxlength="40"
               >
             </div>
 
-            <div class="form-group" id="member3UidGroup">
-              <label for="member3Uid">Teammate 3 UID</label>
+            <!-- CAPTAIN -->
+            <div class="form-group">
+              <label for="captainNickname">Captain Free Fire Nickname</label>
 
               <input
                 type="text"
-                id="member3Uid"
-                name="member3Uid"
-                placeholder="Enter teammate UID"
-                inputmode="numeric"
-                maxlength="20"
-              >
-            </div>
-
-
-            <div class="form-group" id="member4Group">
-              <label for="member4Nickname">Teammate 4 Nickname</label>
-
-              <input
-                type="text"
-                id="member4Nickname"
-                name="member4Nickname"
-                placeholder="Enter teammate nickname"
+                id="captainNickname"
+                name="captainNickname"
+                placeholder="Enter captain nickname"
                 maxlength="40"
-              >
-            </div>
-
-            <div class="form-group" id="member4UidGroup">
-              <label for="member4Uid">Teammate 4 UID</label>
-
-              <input
-                type="text"
-                id="member4Uid"
-                name="member4Uid"
-                placeholder="Enter teammate UID"
-                inputmode="numeric"
-                maxlength="20"
-              >
-            </div>
-
-          </div>
-
-
-          <!-- CONTACT -->
-          <div class="form-group">
-            <label for="contactInfo">Contact Information (Optional)</label>
-
-            <input
-              type="text"
-              id="contactInfo"
-              name="contactInfo"
-              placeholder="Optional contact information"
-              maxlength="100"
-            >
-          </div>
-
-
-          <!-- RULES -->
-          <div class="form-group checkbox-group">
-            <label>
-              <input
-                type="checkbox"
-                id="agreeRules"
-                name="agreeRules"
                 required
               >
-              I agree to follow the official tournament rules.
-            </label>
-          </div>
+            </div>
 
+            <div class="form-group">
+              <label for="captainUid">Captain UID</label>
 
-          <!-- SUBMIT -->
-          <button type="submit" class="btn btn-primary" id="submitRegistration">
-            SUBMIT REGISTRATION
-          </button>
+              <input
+                type="text"
+                id="captainUid"
+                name="captainUid"
+                placeholder="Enter captain UID"
+                inputmode="numeric"
+                maxlength="20"
+                required
+              >
+            </div>
 
-          <p id="registrationMessage" role="status"></p>
+            <!-- TEAMMATES -->
+            <div id="teammatesSection">
 
-        </form>
+              <div class="form-group">
+                <label for="member2Nickname">Teammate 2 Nickname</label>
 
-        <div class="section-action">
-          <a href="tournaments.html" class="btn btn-secondary">
+                <input
+                  type="text"
+                  id="member2Nickname"
+                  name="member2Nickname"
+                  placeholder="Enter teammate nickname"
+                  maxlength="40"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="member2Uid">Teammate 2 UID</label>
+
+                <input
+                  type="text"
+                  id="member2Uid"
+                  name="member2Uid"
+                  placeholder="Enter teammate UID"
+                  inputmode="numeric"
+                  maxlength="20"
+                >
+              </div>
+
+              <div class="form-group" id="member3Group">
+                <label for="member3Nickname">Teammate 3 Nickname</label>
+
+                <input
+                  type="text"
+                  id="member3Nickname"
+                  name="member3Nickname"
+                  placeholder="Enter teammate nickname"
+                  maxlength="40"
+                >
+              </div>
+
+              <div class="form-group" id="member3UidGroup">
+                <label for="member3Uid">Teammate 3 UID</label>
+
+                <input
+                  type="text"
+                  id="member3Uid"
+                  name="member3Uid"
+                  placeholder="Enter teammate UID"
+                  inputmode="numeric"
+                  maxlength="20"
+                >
+              </div>
+
+              <div class="form-group" id="member4Group">
+                <label for="member4Nickname">Teammate 4 Nickname</label>
+
+                <input
+                  type="text"
+                  id="member4Nickname"
+                  name="member4Nickname"
+                  placeholder="Enter teammate nickname"
+                  maxlength="40"
+                >
+              </div>
+
+              <div class="form-group" id="member4UidGroup">
+                <label for="member4Uid">Teammate 4 UID</label>
+
+                <input
+                  type="text"
+                  id="member4Uid"
+                  name="member4Uid"
+                  placeholder="Enter teammate UID"
+                  inputmode="numeric"
+                  maxlength="20"
+                >
+              </div>
+
+            </div>
+
+            <!-- CONTACT -->
+            <div class="form-group">
+              <label for="contactInfo">Contact Information (Optional)</label>
+
+              <input
+                type="text"
+                id="contactInfo"
+                name="contactInfo"
+                placeholder="Optional contact information"
+                maxlength="100"
+              >
+            </div>
+
+            <!-- RULES -->
+            <div class="form-group checkbox-group">
+              <label for="agreeRules">
+                <input
+                  type="checkbox"
+                  id="agreeRules"
+                  name="agreeRules"
+                  required
+                >
+                <span>I agree to follow the official tournament rules.</span>
+              </label>
+            </div>
+
+            <!-- SUBMIT -->
+            <button
+              type="submit"
+              class="btn btn-primary reg-submit-btn"
+              id="submitRegistration"
+            >
+              SUBMIT REGISTRATION
+            </button>
+
+            <p id="registrationMessage" role="status"></p>
+
+          </form>
+
+        </div>
+
+        <div class="reg-back-wrap">
+          <a href="tournaments.html" class="btn reg-back-btn">
             BACK TO TOURNAMENTS
           </a>
         </div>
@@ -272,9 +889,8 @@
       </div>
     </section>
 
-
     <!-- INFORMATION -->
-    <section class="section">
+    <section class="section process-section">
       <div class="container">
 
         <div class="section-heading">
@@ -282,24 +898,24 @@
           <h2>REGISTRATION <strong>PROCESS</strong></h2>
         </div>
 
-        <div class="roles-grid">
+        <div class="process-grid">
 
-          <div class="role-card">
+          <div class="process-card">
             <h3>01. SUBMIT</h3>
             <p>Enter your correct tournament and player details.</p>
           </div>
 
-          <div class="role-card">
+          <div class="process-card">
             <h3>02. REVIEW</h3>
             <p>Admin will review your registration.</p>
           </div>
 
-          <div class="role-card">
+          <div class="process-card">
             <h3>03. APPROVAL</h3>
             <p>Approved teams will receive confirmation.</p>
           </div>
 
-          <div class="role-card">
+          <div class="process-card">
             <h3>04. PARTICIPATE</h3>
             <p>Follow the match schedule and tournament rules.</p>
           </div>
@@ -310,7 +926,6 @@
     </section>
 
   </main>
-
 
   <!-- FOOTER -->
   <footer class="footer">
@@ -345,24 +960,25 @@
     </div>
   </footer>
 
-
-  <!-- MENU SCRIPT -->
+  <!-- PAGE SCRIPT -->
   <script>
+    // Mobile navigation
     const menuToggle = document.getElementById("menuToggle");
     const navMenu = document.getElementById("navMenu");
 
     if (menuToggle && navMenu) {
       menuToggle.addEventListener("click", function () {
-        navMenu.classList.toggle("active");
+        const isOpen = navMenu.classList.toggle("active");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      document.querySelectorAll(".nav-menu a").forEach(function(link) {
+        link.addEventListener("click", function() {
+          navMenu.classList.remove("active");
+          menuToggle.setAttribute("aria-expanded", "false");
+        });
       });
     }
-
-    document.querySelectorAll(".nav-menu a").forEach(function(link) {
-      link.addEventListener("click", function() {
-        navMenu.classList.remove("active");
-      });
-    });
-
 
     // Tournament mode fields
     const gameMode = document.getElementById("gameMode");
@@ -410,11 +1026,136 @@
 
     gameMode.addEventListener("change", updateModeFields);
     updateModeFields();
-
   </script>
 
   <!-- MAIN APP -->
   <script type="module" src="app.js"></script>
+
+  <!-- LOAD TOURNAMENT OPTIONS FROM FIRESTORE -->
+  <script type="module">
+    import { db } from "./firebase-config.js";
+    import {
+      collection,
+      getDocs
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const tournamentSelect = document.getElementById("tournamentId");
+    const loadMessage = document.getElementById("tournamentLoadMessage");
+
+    function getTournamentName(data) {
+      return (
+        data.name ||
+        data.title ||
+        data.tournamentName ||
+        data.tournamentTitle ||
+        "Untitled Tournament"
+      );
+    }
+
+    function isTournamentUnavailable(data) {
+      const status = String(data.status || "").toLowerCase();
+
+      return [
+        "cancelled",
+        "canceled",
+        "completed",
+        "closed"
+      ].includes(status);
+    }
+
+    async function loadTournamentOptions() {
+      if (!tournamentSelect) return;
+
+      try {
+        tournamentSelect.disabled = true;
+        tournamentSelect.innerHTML =
+          '<option value="">Loading tournaments...</option>';
+
+        const snapshot = await getDocs(collection(db, "tournaments"));
+
+        tournamentSelect.innerHTML =
+          '<option value="">Select a tournament</option>';
+
+        if (snapshot.empty) {
+          tournamentSelect.innerHTML =
+            '<option value="">No tournaments available</option>';
+
+          if (loadMessage) {
+            loadMessage.textContent =
+              "No tournaments have been added yet.";
+          }
+
+          return;
+        }
+
+        const tournaments = [];
+
+        snapshot.forEach(function(docSnap) {
+          const data = docSnap.data();
+
+          tournaments.push({
+            id: docSnap.id,
+            data: data,
+            name: getTournamentName(data)
+          });
+        });
+
+        tournaments.sort(function(a, b) {
+          const dateA = String(a.data.date || "");
+          const dateB = String(b.data.date || "");
+          return dateA.localeCompare(dateB);
+        });
+
+        tournaments.forEach(function(item) {
+          const option = document.createElement("option");
+
+          option.value = item.id;
+          option.textContent = isTournamentUnavailable(item.data)
+            ? item.name + " (Closed)"
+            : item.name;
+
+          tournamentSelect.appendChild(option);
+        });
+
+        // Select tournament from URL if an ID was provided.
+        const params = new URLSearchParams(window.location.search);
+        const requestedId =
+          params.get("tournamentId") ||
+          params.get("id");
+
+        if (requestedId) {
+          const matchingOption = Array.from(tournamentSelect.options)
+            .find(function(option) {
+              return option.value === requestedId;
+            });
+
+          if (matchingOption) {
+            tournamentSelect.value = requestedId;
+          }
+        }
+
+        if (loadMessage) {
+          loadMessage.textContent =
+            tournaments.length + " tournament(s) loaded.";
+        }
+
+      } catch (error) {
+        console.error("Tournament loading error:", error);
+
+        tournamentSelect.innerHTML =
+          '<option value="">Unable to load tournaments</option>';
+
+        if (loadMessage) {
+          loadMessage.textContent =
+            "Could not load tournaments. Please refresh the page.";
+        }
+      } finally {
+        tournamentSelect.disabled = false;
+      }
+    }
+
+    loadTournamentOptions();
+  </script>
 
 </body>
 </html>
