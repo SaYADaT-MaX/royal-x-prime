@@ -2,7 +2,7 @@
    ROYAL X PRIME (RXP)
    Main JavaScript Application
    File: app.js
-   Updated: Dynamic Squads & Squad Applications
+   Updated: Dynamic Squads + Application & Squad Delete
 ===================================================== */
 
 import {
@@ -367,7 +367,6 @@ async function handleAuthState(user) {
     await saveLoginAccount(user);
   }
 
-  // Captain email auto-fill
   const captainEmailInput = $("squadPlayer1Email");
 
   if (captainEmailInput) {
@@ -830,7 +829,6 @@ async function loadPlayerProfile() {
 async function loadSquads() {
   const container = $("squadGrid");
 
-  // Compatibility with older squad page
   const oldContainers = [
     "squad01Members",
     "squad02Members",
@@ -891,7 +889,6 @@ async function loadSquads() {
       return;
     }
 
-    // Old page fallback
     const players = await getApprovedPlayers();
 
     oldContainers.forEach((id, index) => {
@@ -2067,14 +2064,27 @@ async function loadAdminApplications() {
           ${item.preferredSquad ? `<p>Squad: ${escapeHTML(item.preferredSquad)}</p>` : ""}
           <p>Status: ${escapeHTML(item.status)}</p>
 
-          ${item.status === "pending" ? `
-            <button class="btn" data-approve="${escapeHTML(item.id)}">
-              Approve
+          <div class="actions">
+            ${item.status === "pending" ? `
+              <button type="button"
+                      class="btn"
+                      data-approve="${escapeHTML(item.id)}">
+                Approve
+              </button>
+
+              <button type="button"
+                      class="btn btn-outline"
+                      data-reject="${escapeHTML(item.id)}">
+                Reject
+              </button>
+            ` : ""}
+
+            <button type="button"
+                    class="btn btn-outline"
+                    data-delete-application="${escapeHTML(item.id)}">
+              Delete
             </button>
-            <button class="btn btn-outline" data-reject="${escapeHTML(item.id)}">
-              Reject
-            </button>
-          ` : ""}
+          </div>
         </div>
       `).join("")
       : `<div class="empty-state">কোনো Application নেই।</div>`;
@@ -2133,6 +2143,37 @@ async function rejectApplication(userId) {
 
   alert("Application Reject করা হয়েছে।");
   await loadAdminApplications();
+}
+
+/* DELETE PLAYER APPLICATION */
+
+async function deleteApplication(userId) {
+  adminCheck();
+
+  const applicationRef = doc(db, "applications", userId);
+  const applicationSnap = await getDoc(applicationRef);
+
+  if (!applicationSnap.exists()) {
+    alert("Application পাওয়া যায়নি।");
+    return;
+  }
+
+  const data = applicationSnap.data();
+
+  if (!confirm(
+    `"${data.nickname || "এই Player"}"-এর Application স্থায়ীভাবে Delete করতে চাও?`
+  )) return;
+
+  try {
+    await deleteDoc(applicationRef);
+
+    alert("Player Application Delete হয়েছে।");
+
+    await loadAdminApplications();
+
+  } catch (error) {
+    showError(error);
+  }
 }
 
 /* =====================================================
@@ -2458,7 +2499,6 @@ async function loadAdminSquads() {
       0
     );
 
-    // Real Firestore counts, not fixed four squads
     setText("totalSquads", approvedSquads.length);
     setText("totalSquadMembers", totalMembers);
     setText("pendingSquadApplications", pendingApplications.length);
@@ -2524,6 +2564,12 @@ async function loadAdminSquads() {
                       data-reject-squad="${escapeHTML(application.id)}">
                 Reject
               </button>
+
+              <button type="button"
+                      class="btn btn-outline"
+                      data-delete-squad-application="${escapeHTML(application.id)}">
+                Delete
+              </button>
             </div>
 
           </article>
@@ -2560,6 +2606,14 @@ async function loadAdminSquads() {
                     <p>Position: ${escapeHTML(member.position || "Member")}</p>
                   </div>
                 `).join("")}
+            </div>
+
+            <div class="actions">
+              <button type="button"
+                      class="btn btn-outline"
+                      data-delete-approved-squad="${escapeHTML(squad.id)}">
+                Delete Squad
+              </button>
             </div>
 
           </article>
@@ -2634,7 +2688,6 @@ async function approveSquadApplication(applicationId) {
   )) return;
 
   try {
-    // Check existing player UID before creating records
     for (const member of members) {
       const existingQuery = query(
         collection(db, "players"),
@@ -2747,6 +2800,91 @@ async function rejectSquadApplication(applicationId) {
     alert("Squad Application Reject করা হয়েছে।");
 
     await loadAdminSquads();
+
+  } catch (error) {
+    showError(error);
+  }
+}
+
+/* DELETE SQUAD APPLICATION */
+
+async function deleteSquadApplication(applicationId) {
+  adminCheck();
+
+  const application = adminSquadApplicationsCache.find(
+    (item) => item.id === applicationId
+  );
+
+  if (!application) {
+    alert("Squad Application পাওয়া যায়নি।");
+    return;
+  }
+
+  if (!confirm(
+    `"${application.squadName || "এই Squad"}"-এর Application স্থায়ীভাবে Delete করতে চাও?`
+  )) return;
+
+  try {
+    await deleteDoc(doc(db, "squadApplications", applicationId));
+
+    alert("Squad Application Delete হয়েছে।");
+
+    await loadAdminSquads();
+
+  } catch (error) {
+    showError(error);
+  }
+}
+
+/* DELETE APPROVED SQUAD AND LINKED PLAYERS */
+
+async function deleteApprovedSquad(squadId) {
+  adminCheck();
+
+  const squad = adminSquadsCache.find(
+    (item) => item.id === squadId
+  );
+
+  if (!squad) {
+    alert("Squad পাওয়া যায়নি।");
+    return;
+  }
+
+  const squadName = squad.name || "এই Squad";
+
+  if (!confirm(
+    `"${squadName}" স্থায়ীভাবে Delete করতে চাও?\n\n` +
+    "এই Squad-এর সঙ্গে যুক্ত Player List-এর সদস্যরাও Delete হবে।\n\n" +
+    "এই কাজটি Undo করা যাবে না।"
+  )) return;
+
+  try {
+    const playersQuery = query(
+      collection(db, "players"),
+      where("squadId", "==", squadId)
+    );
+
+    const playersSnapshot = await getDocs(playersQuery);
+
+    const batch = writeBatch(db);
+
+    playersSnapshot.docs.forEach((playerDoc) => {
+      batch.delete(playerDoc.ref);
+    });
+
+    batch.delete(doc(db, "squads", squadId));
+
+    await batch.commit();
+
+    alert(
+      `"${squadName}" Squad এবং এর ${playersSnapshot.size} জন যুক্ত Player Delete হয়েছে।`
+    );
+
+    await loadAdminSquads();
+
+    if ($("adminPlayerList")) {
+      await loadAdminPlayers();
+    }
 
   } catch (error) {
     showError(error);
@@ -3425,12 +3563,24 @@ document.addEventListener("click", async (event) => {
       await rejectApplication(target.dataset.reject);
     }
 
+    if (target.dataset.deleteApplication) {
+      await deleteApplication(target.dataset.deleteApplication);
+    }
+
     if (target.dataset.approveSquad) {
       await approveSquadApplication(target.dataset.approveSquad);
     }
 
     if (target.dataset.rejectSquad) {
       await rejectSquadApplication(target.dataset.rejectSquad);
+    }
+
+    if (target.dataset.deleteSquadApplication) {
+      await deleteSquadApplication(target.dataset.deleteSquadApplication);
+    }
+
+    if (target.dataset.deleteApprovedSquad) {
+      await deleteApprovedSquad(target.dataset.deleteApprovedSquad);
     }
 
     if (target.dataset.editPlayer) {
