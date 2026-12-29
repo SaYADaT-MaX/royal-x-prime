@@ -64,6 +64,33 @@
       border-color: #f2c14e;
     }
 
+    /* RESULTS SECTION */
+    .tournament-results-section {
+      text-align: center;
+    }
+
+    .results-action {
+      display: flex;
+      justify-content: center;
+      margin-top: 25px;
+    }
+
+    .results-action .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      min-height: 48px;
+    }
+
+    .results-note {
+      color: #aaa;
+      font-size: 13px;
+      line-height: 1.7;
+      margin-top: 15px;
+    }
+
     /* MOBILE NAVIGATION */
     @media (max-width: 900px) {
       .header .nav-container {
@@ -120,6 +147,11 @@
       .header .nav-menu a.admin-nav-link {
         margin-top: 6px;
         text-align: center;
+      }
+
+      .results-action .btn {
+        width: 100%;
+        max-width: 340px;
       }
     }
 
@@ -218,7 +250,9 @@
             <option value="upcoming">Upcoming</option>
             <option value="open">Registration Open</option>
             <option value="closed">Registration Closed</option>
+            <option value="ongoing">Ongoing</option>
             <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
           </select>
 
         </div>
@@ -288,16 +322,23 @@
     </section>
 
 
-    <!-- RESULTS -->
-    <section class="section">
+    <!-- TOURNAMENT RESULTS -->
+    <section class="section tournament-results-section">
       <div class="container">
 
         <div class="section-heading">
           <span>PAST EVENTS</span>
           <h2>TOURNAMENT <strong>RESULTS</strong></h2>
-          <p>Official results will be published after events are completed.</p>
+
+          <p>
+            Explore officially published results of completed tournaments.
+          </p>
         </div>
 
+        <!--
+          Existing ID retained for compatibility with app.js.
+          Published results will be managed in the next development step.
+        -->
         <div id="tournamentResults" class="tournament-list">
 
           <div class="empty-state">
@@ -305,6 +346,16 @@
           </div>
 
         </div>
+
+        <div class="results-action">
+          <a href="tournament-results.html" class="btn btn-primary">
+            🏆 VIEW TOURNAMENT RESULTS
+          </a>
+        </div>
+
+        <p class="results-note">
+          Only officially published tournament results will be available on the Results page.
+        </p>
 
       </div>
     </section>
@@ -350,6 +401,7 @@
           <a href="players.html">Our Players</a>
           <a href="squads.html">Squads</a>
           <a href="tournaments.html">Tournaments</a>
+          <a href="tournament-results.html">Tournament Results</a>
           <a href="notices.html">Notices</a>
           <a href="apply.html">Apply Now</a>
           <a href="login.html">Player Login</a>
@@ -382,6 +434,7 @@
 
         menuToggle.setAttribute("aria-expanded", String(isOpen));
         menuToggle.textContent = isOpen ? "✕" : "☰";
+
         menuToggle.setAttribute(
           "aria-label",
           isOpen ? "Close Menu" : "Open Menu"
@@ -415,6 +468,7 @@
       });
     }
   </script>
+
 
   <!-- MAIN APP -->
   <script type="module" src="app.js"></script>
