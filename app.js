@@ -2,7 +2,7 @@
    ROYAL X PRIME (RXP)
    Main JavaScript Application
    File: app.js
-   Updated: Tournament Status & Results Management
+   Updated: Tournament Status & Results Management FIX
 ===================================================== */
 
 import {
@@ -254,6 +254,21 @@ function normalizeTournamentStatus(value) {
   return TOURNAMENT_STATUSES.includes(normalized)
     ? normalized
     : "upcoming";
+}
+
+/*
+  IMPORTANT FIX:
+  "all" filter-কে কখনো "upcoming" বানানো যাবে না।
+  Public এবং Admin Tournament Filter দুটোতেই এই
+  function ব্যবহার করা হবে।
+*/
+
+function normalizeTournamentStatusFilter(value) {
+  if (isAllFilter(value)) {
+    return "all";
+  }
+
+  return normalizeTournamentStatus(value);
 }
 
 function getTournamentStatusLabel(status) {
@@ -746,7 +761,14 @@ async function loadTournaments() {
         $("tournamentModeFilter")?.value || ""
       );
 
-      const status = normalizeTournamentStatus(
+      /*
+        FIX:
+        আগে normalizeTournamentStatus("all") করলে
+        সেটি "upcoming" হয়ে যাচ্ছিল।
+        এখন "all" আলাদাভাবে সংরক্ষিত থাকবে।
+      */
+
+      const status = normalizeTournamentStatusFilter(
         $("tournamentStatusFilter")?.value || ""
       );
 
@@ -1333,7 +1355,7 @@ async function createTournamentResult() {
   const description = prompt("Result Description (Optional):", "");
   if (description === null) return;
 
-  const photoURL = prompt("Result Photo URL (Optional):", "");
+  const photoURL = prompt("Result Photo URL (Optional):");
   if (photoURL === null) return;
 
   try {
@@ -2228,7 +2250,13 @@ async function loadAdminTournaments() {
         $("tournamentModeFilter")?.value || ""
       );
 
-      const status = normalizeTournamentStatus(
+      /*
+        FIX:
+        Admin Status Filter-এর "all" মান
+        এখন "upcoming" হিসেবে গণ্য হবে না।
+      */
+
+      const status = normalizeTournamentStatusFilter(
         $("tournamentStatusFilter")?.value || ""
       );
 
@@ -2389,7 +2417,7 @@ async function updateTournamentStatus(id, newStatus) {
 
     if (
       newStatus !== "completed" &&
-      oldData.status === "completed"
+      normalizeTournamentStatus(oldData.status) === "completed"
     ) {
       alert(
         "Tournament আর Completed নেই। এর Result Public Page থেকে স্বয়ংক্রিয়ভাবে লুকানো থাকবে।"
