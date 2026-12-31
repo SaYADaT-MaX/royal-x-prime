@@ -146,6 +146,23 @@ button,input,select,textarea{font-family:inherit}
   font-size:18px;
 }
 
+.room-link{
+  border:1px solid rgba(54,201,139,.25);
+  background:rgba(54,201,139,.055);
+  color:#65dca8;
+}
+
+.room-link:hover,
+.room-link.active{
+  background:rgba(54,201,139,.14);
+  border-color:var(--green);
+  color:#9af0c7;
+}
+
+.room-link .nav-icon{
+  font-size:18px;
+}
+
 .sidebar-bottom{
   margin-top:auto;
   padding-top:20px;
@@ -401,12 +418,10 @@ td{
 
 #adminLayout{display:none}
 
-/* Tablet */
 @media(max-width:1000px){
   .stats{grid-template-columns:repeat(2,1fr)}
 }
 
-/* Mobile */
 @media(max-width:700px){
   .sidebar{
     width:68px;
@@ -437,8 +452,9 @@ td{
     width:100%;
   }
 
-  .results-link{
-    border:1px solid rgba(229,184,75,.3);
+  .results-link,
+  .room-link{
+    border-width:1px;
   }
 
   .main{
@@ -468,7 +484,6 @@ td{
   }
 }
 
-/* Small desktop/tablet: keep navigation readable */
 @media(min-width:701px) and (max-width:850px){
   .sidebar{
     width:210px;
@@ -489,7 +504,6 @@ td{
   .brand-name{font-size:12px}
 }
 
-/* Tooltip for icon-only mobile navigation */
 @media(max-width:700px){
   .nav-link{
     position:relative;
@@ -570,6 +584,12 @@ td{
   <a href="admin-results.html" class="nav-link results-link" aria-label="Tournament Results">
     <span class="nav-icon">🥇</span>
     <span class="nav-text">Tournament Results</span>
+  </a>
+
+  <!-- NEW: ROOM DETAILS NAVIGATION -->
+  <a href="admin-room-details.html" class="nav-link room-link" aria-label="Room Details">
+    <span class="nav-icon">🚪</span>
+    <span class="nav-text">Room Details</span>
   </a>
 
   <a href="admin-registrations.html" class="nav-link" aria-label="Registrations">
@@ -705,7 +725,7 @@ td{
   <strong>ADMIN NOTE:</strong>
   Tournament creation, editing, registration control, schedule and result publishing are managed from the Admin Panel.
   Use the Tournament Results section to manage tournament results.
-  Keep room ID and password private; show them only to approved participants through a protected system.
+  Room Details are managed separately and should only be visible to approved participants.
 </div>
 
 <footer class="footer">
