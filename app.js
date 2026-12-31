@@ -2,7 +2,7 @@
    ROYAL X PRIME (RXP)
    Main JavaScript Application
    File: app.js
-   Updated: Registration Delete Added
+   Updated: Tournament Room Details Added
 ===================================================== */
 
 import {
@@ -46,6 +46,8 @@ let isAdmin = false;
 let adminPlayersCache = [];
 let adminSquadApplicationsCache = [];
 let adminSquadsCache = [];
+let adminResultsCache = [];
+let adminRoomTournamentsCache = [];
 
 function escapeHTML(value = "") {
   return String(value).replace(/[&<>"']/g, (char) => ({
@@ -1351,8 +1353,6 @@ async function loadPublicTournamentResults() {
    ADMIN TOURNAMENT RESULTS
 ===================================================== */
 
-let adminResultsCache = [];
-
 async function loadAdminResults() {
   adminCheck();
 
@@ -1727,6 +1727,486 @@ async function loadNotices() {
 }
 
 /* =====================================================
+   TOURNAMENT ROOM DETAILS
+===================================================== */
+
+/*
+  Private master document:
+  tournamentRoomDetails/{tournamentId}
+
+  Approved registration documents receive:
+  roomId, roomPassword, roomInstructions, roomPublished
+
+  Room credentials are never stored in public tournaments.
+*/
+
+function getRoomDetailsRef(tournamentId) {
+  return doc(db, "tournamentRoomDetails", tournamentId);
+}
+
+function clearRoomFields() {
+  return {
+    roomId: "",
+    roomPassword: "",
+    roomInstructions: "",
+    roomPublished: false
+  };
+}
+
+async function commitBatchInChunks(operations, chunkSize = 450) {
+  for (let start = 0; start < operations.length; start += chunkSize) {
+    const batch = writeBatch(db);
+    const chunk = operations.slice(start, start + chunkSize);
+
+    chunk.forEach((operation) => {
+      operation(batch);
+    });
+
+    await batch.commit();
+  }
+}
+
+async function getTournamentRegistrations(tournamentId) {
+  const snapshot = await getDocs(
+    query(
+      collection(db, "registrations"),
+      where("tournamentId", "==", tournamentId)
+    )
+  );
+
+  return snapshot.docs.map((item) => ({
+    id: item.id,
+    ref: item.ref,
+    ...item.data()
+  }));
+}
+
+async function applyRoomDetailsToApprovedRegistrations(
+  tournamentId,
+  roomDetails
+) {
+  const registrations = await getTournamentRegistrations(tournamentId);
+
+  const approved = registrations.filter(
+    (item) => item.status === "approved"
+  );
+
+  const operations = approved.map((registration) => (batch) => {
+    batch.update(registration.ref, {
+      roomId: roomDetails.roomId,
+      roomPassword: roomDetails.roomPassword,
+      roomInstructions: roomDetails.roomInstructions || "",
+      roomPublished: true,
+      roomUpdatedAt: serverTimestamp()
+    });
+  });
+
+  await commitBatchInChunks(operations);
+}
+
+async function removeRoomDetailsFromRegistrations(tournamentId) {
+  const registrations = await getTournamentRegistrations(tournamentId);
+
+  const operations = registrations.map((registration) => (batch) => {
+    batch.update(registration.ref, clearRoomFields());
+  });
+
+  await commitBatchInChunks(operations);
+}
+
+async function publishTournamentRoomDetails() {
+  adminCheck();
+
+  const tournamentId = $("roomTournamentSelect")?.value || "";
+  const roomId = $("roomId")?.value.trim() || "";
+  const roomPassword = $("roomPassword")?.value.trim() || "";
+  const roomInstructions = $("roomInstructions")?.value.trim() || "";
+
+  if (!tournamentId) {
+    alert("একটি Tournament নির্বাচন করো।");
+    return;
+  }
+
+  if (!roomId || !roomPassword) {
+    alert("Room ID এবং Room Password দিতে হবে।");
+    return;
+  }
+
+  if (!confirm("এই Tournament-এর Approved Players-দের Room Details প্রকাশ করতে চাও?")) {
+    return;
+  }
+
+  const button = $("publishRoomDetailsBtn");
+  setButtonLoading(button, true, "Publish Room Details");
+
+  try {
+    const tournament = adminRoomTournamentsCache.find(
+      (item) => item.id === tournamentId
+    );
+
+    if (!tournament) {
+      throw new Error("Tournament পাওয়া যায়নি।");
+    }
+
+    const roomDetails = {
+      tournamentId,
+      tournamentName: tournament.name,
+      roomId,
+      roomPassword,
+      roomInstructions,
+      published: true,
+      updatedAt: serverTimestamp(),
+      updatedBy: currentUser.uid
+    };
+
+    await setDoc(
+      getRoomDetailsRef(tournamentId),
+      roomDetails,
+      { merge: true }
+    );
+
+    await applyRoomDetailsToApprovedRegistrations(
+      tournamentId,
+      roomDetails
+    );
+
+    alert("Room Details প্রকাশ করা হয়েছে। শুধু Approved Registration-এ দেখা যাবে।");
+
+    await loadAdminRoomDetails();
+
+  } catch (error) {
+    showError(error);
+  } finally {
+    setButtonLoading(button, false, "Publish Room Details");
+  }
+}
+
+async function hideTournamentRoomDetails() {
+  adminCheck();
+
+  const tournamentId = $("roomTournamentSelect")?.value || "";
+
+  if (!tournamentId) {
+    alert("একটি Tournament নির্বাচন করো।");
+    return;
+  }
+
+  if (!confirm("এই Tournament-এর Room Details Hide করতে চাও?")) {
+    return;
+  }
+
+  const button = $("hideRoomDetailsBtn");
+  setButtonLoading(button, true, "Hide Room Details");
+
+  try {
+    await setDoc(
+      getRoomDetailsRef(tournamentId),
+      {
+        tournamentId,
+        published: false,
+        roomId: "",
+        roomPassword: "",
+        roomInstructions: "",
+        updatedAt: serverTimestamp(),
+        updatedBy: currentUser.uid
+      },
+      { merge: true }
+    );
+
+    await removeRoomDetailsFromRegistrations(tournamentId);
+
+    alert("Room Details Hide করা হয়েছে।");
+    await loadAdminRoomDetails();
+
+  } catch (error) {
+    showError(error);
+  } finally {
+    setButtonLoading(button, false, "Hide Room Details");
+  }
+}
+
+async function loadAdminRoomDetails() {
+  adminCheck();
+
+  const select = $("roomTournamentSelect");
+  const container = $("adminRoomDetailsStatus");
+
+  try {
+    adminRoomTournamentsCache = await getTournaments();
+
+    if (select) {
+      const previousValue = select.value;
+
+      select.innerHTML = `
+        <option value="">Select Tournament</option>
+        ${adminRoomTournamentsCache.map((tournament) => `
+          <option value="${escapeHTML(tournament.id)}">
+            ${escapeHTML(tournament.name)}
+          </option>
+        `).join("")}
+      `;
+
+      if (
+        previousValue &&
+        adminRoomTournamentsCache.some((item) => item.id === previousValue)
+      ) {
+        select.value = previousValue;
+      }
+    }
+
+    await renderAdminRoomDetails();
+
+  } catch (error) {
+    showError(error);
+
+    if (container) {
+      container.innerHTML =
+        `<div class="empty-state">Room Details লোড করা যায়নি।</div>`;
+    }
+  }
+}
+
+async function renderAdminRoomDetails() {
+  adminCheck();
+
+  const tournamentId = $("roomTournamentSelect")?.value || "";
+  const container = $("adminRoomDetailsStatus");
+
+  if (!tournamentId) {
+    if (container) {
+      container.innerHTML =
+        `<div class="empty-state">Room Details দেখতে Tournament নির্বাচন করো।</div>`;
+    }
+
+    if ($("roomId")) $("roomId").value = "";
+    if ($("roomPassword")) $("roomPassword").value = "";
+    if ($("roomInstructions")) $("roomInstructions").value = "";
+
+    return;
+  }
+
+  try {
+    const roomSnap = await getDoc(getRoomDetailsRef(tournamentId));
+
+    if (!roomSnap.exists()) {
+      if (container) {
+        container.innerHTML =
+          `<div class="empty-state">এই Tournament-এর Room Details এখনো তৈরি করা হয়নি।</div>`;
+      }
+
+      if ($("roomId")) $("roomId").value = "";
+      if ($("roomPassword")) $("roomPassword").value = "";
+      if ($("roomInstructions")) $("roomInstructions").value = "";
+
+      return;
+    }
+
+    const room = roomSnap.data();
+
+    if ($("roomId")) $("roomId").value = room.roomId || "";
+    if ($("roomPassword")) $("roomPassword").value = room.roomPassword || "";
+    if ($("roomInstructions")) {
+      $("roomInstructions").value = room.roomInstructions || "";
+    }
+
+    if (container) {
+      container.innerHTML = `
+        <div class="card">
+          <h3>${escapeHTML(room.tournamentName || "Tournament")}</h3>
+          <p>
+            <strong>Status:</strong>
+            ${room.published ? "Published" : "Hidden"}
+          </p>
+          <p>
+            <strong>Room ID:</strong>
+            ${room.published ? escapeHTML(room.roomId || "") : "Hidden"}
+          </p>
+          <p>
+            <strong>Room Password:</strong>
+            ${room.published ? "Published to approved registrations" : "Hidden"}
+          </p>
+        </div>
+      `;
+    }
+
+  } catch (error) {
+    showError(error);
+  }
+}
+
+async function loadMyTournamentRegistrations() {
+  const container = $("myTournamentRegistrations");
+
+  if (!container || !currentUser) return;
+
+  try {
+    const registrations = await getDocs(
+      query(
+        collection(db, "registrations"),
+        where("userId", "==", currentUser.uid)
+      )
+    );
+
+    if (registrations.empty) {
+      container.innerHTML =
+        `<div class="empty-state">এখনো কোনো Tournament Registration নেই।</div>`;
+      return;
+    }
+
+    const cards = await Promise.all(
+      registrations.docs.map(async (registrationDoc) => {
+        const data = registrationDoc.data();
+
+        let tournamentName = "Tournament";
+        let tournamentDate = "";
+
+        if (data.tournamentId) {
+          try {
+            const tournamentSnap = await getDoc(
+              doc(db, "tournaments", data.tournamentId)
+            );
+
+            if (tournamentSnap.exists()) {
+              const tournament = tournamentSnap.data();
+              tournamentName =
+                tournament.name ||
+                tournament.tournamentName ||
+                tournament.title ||
+                "Tournament";
+
+              tournamentDate = formatDate(tournament.date);
+            }
+          } catch (error) {
+            console.error("Tournament detail load error:", error);
+          }
+        }
+
+        const approved = data.status === "approved";
+        const roomAvailable =
+          approved &&
+          data.roomPublished === true &&
+          Boolean(data.roomId) &&
+          Boolean(data.roomPassword);
+
+        return `
+          <article class="card tournament-registration-card">
+            <h3>${escapeHTML(tournamentName)}</h3>
+
+            ${tournamentDate
+              ? `<p><strong>Date:</strong> ${escapeHTML(tournamentDate)}</p>`
+              : ""}
+
+            <p>
+              <strong>Team:</strong>
+              ${escapeHTML(data.teamName || data.captainNickname || "Registration")}
+            </p>
+
+            <p>
+              <strong>Status:</strong>
+              <span class="badge">
+                ${escapeHTML(data.status || "pending")}
+              </span>
+            </p>
+
+            ${roomAvailable ? `
+              <div class="room-details-card">
+                <h4>Room Details</h4>
+
+                <p>
+                  <strong>Room ID:</strong>
+                  <span>${escapeHTML(data.roomId)}</span>
+                </p>
+
+                <button type="button"
+                        class="btn btn-outline"
+                        data-copy-room="${escapeHTML(data.roomId)}">
+                  Copy Room ID
+                </button>
+
+                <p>
+                  <strong>Room Password:</strong>
+                  <span>${escapeHTML(data.roomPassword)}</span>
+                </p>
+
+                <button type="button"
+                        class="btn btn-outline"
+                        data-copy-room="${escapeHTML(data.roomPassword)}">
+                  Copy Password
+                </button>
+
+                ${data.roomInstructions ? `
+                  <p>
+                    <strong>Instructions:</strong>
+                    ${escapeHTML(data.roomInstructions)}
+                  </p>
+                ` : ""}
+              </div>
+            ` : approved ? `
+              <p class="player-meta">
+                Room Details এখনো প্রকাশ করা হয়নি।
+              </p>
+            ` : `
+              <p class="player-meta">
+                Registration Approved হলে Room Details পাওয়া যাবে।
+              </p>
+            `}
+          </article>
+        `;
+      })
+    );
+
+    container.innerHTML = cards.join("");
+
+  } catch (error) {
+    showError(error, "dashboardMessage");
+
+    container.innerHTML =
+      `<div class="empty-state">Tournament Registration লোড করা যায়নি।</div>`;
+  }
+}
+
+async function copyRoomValue(value, button) {
+  if (!value) return;
+
+  try {
+    await navigator.clipboard.writeText(value);
+
+    const originalText = button?.textContent || "Copy";
+
+    if (button) {
+      button.textContent = "Copied!";
+      setTimeout(() => {
+        button.textContent = originalText;
+      }, 1500);
+    }
+
+  } catch (error) {
+    const temporaryInput = document.createElement("textarea");
+
+    temporaryInput.value = value;
+    temporaryInput.style.position = "fixed";
+    temporaryInput.style.opacity = "0";
+
+    document.body.appendChild(temporaryInput);
+    temporaryInput.select();
+
+    const copied = document.execCommand("copy");
+    temporaryInput.remove();
+
+    if (copied && button) {
+      const originalText = button.textContent;
+      button.textContent = "Copied!";
+
+      setTimeout(() => {
+        button.textContent = originalText;
+      }, 1500);
+    } else {
+      alert("Copy করা যায়নি। নিজে Select করে Copy করো।");
+    }
+  }
+}
+
+/* =====================================================
    PLAYER DASHBOARD
 ===================================================== */
 
@@ -1746,58 +2226,32 @@ async function loadDashboard() {
     if (!application) {
       setText("applicationStatus", "No Application");
       setText("applicationStatusText", "এখনো কোনো Application জমা দেওয়া হয়নি।");
+    } else {
+      setText("applicationStatus", application.status);
 
-      hideElement("dashboardLoading");
-      showElement("dashboardContent");
-      return;
+      setText(
+        "applicationStatusText",
+        application.status === "approved"
+          ? "তোমার Application Approved হয়েছে।"
+          : application.status === "rejected"
+            ? "তোমার Application Reject হয়েছে।"
+            : "তোমার Application এখনো Review হচ্ছে।"
+      );
+
+      setText("dashboardNickname", application.nickname);
+      setText("dashboardUid", application.uid);
+      setText("dashboardLevel", application.level);
+      setText("dashboardRank", application.rank);
+      setText("dashboardRole", application.mainRole);
+      setText("dashboardSquad", application.preferredSquad);
+      setText("dashboardSecondRole", application.secondRole);
+      setText("dashboardAbout", application.about);
     }
-
-    setText("applicationStatus", application.status);
-
-    setText(
-      "applicationStatusText",
-      application.status === "approved"
-        ? "তোমার Application Approved হয়েছে।"
-        : application.status === "rejected"
-          ? "তোমার Application Reject হয়েছে।"
-          : "তোমার Application এখনো Review হচ্ছে।"
-    );
-
-    setText("dashboardNickname", application.nickname);
-    setText("dashboardUid", application.uid);
-    setText("dashboardLevel", application.level);
-    setText("dashboardRank", application.rank);
-    setText("dashboardRole", application.mainRole);
-    setText("dashboardSquad", application.preferredSquad);
-    setText("dashboardSecondRole", application.secondRole);
-    setText("dashboardAbout", application.about);
 
     hideElement("dashboardLoading");
     showElement("dashboardContent");
 
-    const registrations = await getDocs(
-      query(
-        collection(db, "registrations"),
-        where("userId", "==", currentUser.uid)
-      )
-    );
-
-    const registrationContainer = $("myTournamentRegistrations");
-
-    if (registrationContainer) {
-      registrationContainer.innerHTML = registrations.empty
-        ? `<div class="empty-state">এখনো কোনো Tournament Registration নেই।</div>`
-        : registrations.docs.map((item) => {
-            const data = item.data();
-
-            return `
-              <div class="card">
-                <h3>${escapeHTML(data.teamName || data.captainNickname || "Registration")}</h3>
-                <p>Status: ${escapeHTML(data.status || "pending")}</p>
-              </div>
-            `;
-          }).join("");
-    }
+    await loadMyTournamentRegistrations();
 
   } catch (error) {
     showError(error, "dashboardMessage");
@@ -3013,11 +3467,49 @@ async function updateRegistrationStatus(id, status) {
   adminCheck();
 
   try {
-    await updateDoc(doc(db, "registrations", id), {
+    const registrationRef = doc(db, "registrations", id);
+    const registrationSnap = await getDoc(registrationRef);
+
+    if (!registrationSnap.exists()) {
+      throw new Error("Registration পাওয়া যায়নি।");
+    }
+
+    const registration = registrationSnap.data();
+
+    const updateData = {
       status,
       reviewedAt: serverTimestamp(),
       reviewedBy: currentUser.uid
-    });
+    };
+
+    if (status === "approved" && registration.tournamentId) {
+      const roomSnap = await getDoc(
+        getRoomDetailsRef(registration.tournamentId)
+      );
+
+      if (
+        roomSnap.exists() &&
+        roomSnap.data().published === true
+      ) {
+        const room = roomSnap.data();
+
+        updateData.roomId = room.roomId || "";
+        updateData.roomPassword = room.roomPassword || "";
+        updateData.roomInstructions = room.roomInstructions || "";
+        updateData.roomPublished = Boolean(
+          room.roomId && room.roomPassword
+        );
+        updateData.roomUpdatedAt = serverTimestamp();
+      } else {
+        Object.assign(updateData, clearRoomFields());
+      }
+    }
+
+    if (status !== "approved") {
+      Object.assign(updateData, clearRoomFields());
+    }
+
+    await updateDoc(registrationRef, updateData);
 
     alert("Registration Status Update হয়েছে।");
     await loadAdminRegistrations();
@@ -3361,7 +3853,6 @@ document.addEventListener("click", async (event) => {
       );
     }
 
-    /* NEW: DELETE REGISTRATION EVENT */
     if (target.dataset.deleteRegistration) {
       await deleteRegistration(target.dataset.deleteRegistration);
     }
@@ -3414,16 +3905,35 @@ document.addEventListener("click", async (event) => {
       await deleteTournamentResult(target.dataset.deleteResult);
     }
 
+    if (target.id === "publishRoomDetailsBtn") {
+      await publishTournamentRoomDetails();
+    }
+
+    if (target.id === "hideRoomDetailsBtn") {
+      await hideTournamentRoomDetails();
+    }
+
+    if (target.dataset.copyRoom !== undefined) {
+      await copyRoomValue(target.dataset.copyRoom, target);
+    }
+
   } catch (error) {
     showError(error);
   }
 });
 
 /* =====================================================
-   ADMIN TOURNAMENT STATUS CHANGE EVENT
+   ADMIN ROOM SELECT CHANGE
 ===================================================== */
 
 document.addEventListener("change", async (event) => {
+  const roomSelect = event.target.closest("#roomTournamentSelect");
+
+  if (roomSelect) {
+    await renderAdminRoomDetails();
+    return;
+  }
+
   const select = event.target.closest("[data-tournament-status]");
   if (!select) return;
 
@@ -3481,6 +3991,10 @@ async function loadAdminPage() {
 
     if (page === "admin-results.html") {
       await loadAdminResults();
+    }
+
+    if (page === "admin-room-details.html") {
+      await loadAdminRoomDetails();
     }
 
   } catch (error) {
