@@ -3922,7 +3922,12 @@ document.addEventListener("click", async (event) => {
       await deleteTournamentResult(target.dataset.deleteResult);
     }
 
-    if (target.matches("#publishRoomDetailsBtn, #publishRoomBtn")) {
+    // Submit buttons are handled by the roomDetailsForm submit listener below.
+    // Keep click handling only for non-submit button variants.
+    if (
+      target.matches("#publishRoomDetailsBtn, #publishRoomBtn") &&
+      target.type !== "submit"
+    ) {
       await publishTournamentRoomDetails();
     }
 
