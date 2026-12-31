@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+
+  <title>Room Details | Royal X Prime</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    .room-page {
+      max-width: 1050px;
+      margin: 40px auto;
+      padding: 20px;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .room-header {
+      margin-bottom: 30px;
+    }
+
+    .room-header h1 {
+      color: #f5b323;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .room-header p {
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    .room-card {
+      background: #151515;
+      border: 1px solid #333;
+      border-radius: 14px;
+      padding: 25px;
+      margin-bottom: 25px;
+    }
+
+    .room-card h2 {
+      color: #f5b323;
+      font-size: 19px;
+      margin-bottom: 22px;
+    }
+
+    .room-form-group {
+      margin-bottom: 20px;
+    }
+
+    .room-form-group label {
+      display: block;
+      color: #ddd;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .room-form-group input,
+    .room-form-group select,
+    .room-form-group textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 13px 14px;
+      border-radius: 8px;
+      border: 1px solid #444;
+      background: #090909;
+      color: #fff;
+      outline: none;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .room-form-group input:focus,
+    .room-form-group select:focus,
+    .room-form-group textarea:focus {
+      border-color: #f5b323;
+    }
+
+    .room-form-group textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .room-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .room-btn {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .room-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .room-publish {
+      background: #f5b323;
+      color: #111;
+    }
+
+    .room-hide {
+      background: #b91c1c;
+      color: #fff;
+    }
+
+    .room-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .room-status {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .room-status.published {
+      background: #123d25;
+      color: #55e58a;
+    }
+
+    .room-status.hidden {
+      background: #3b2020;
+      color: #ff7777;
+    }
+
+    .room-preview-item {
+      background: #090909;
+      border: 1px solid #333;
+      padding: 15px;
+      border-radius: 9px;
+      margin-top: 12px;
+    }
+
+    .room-preview-item small {
+      display: block;
+      color: #999;
+      margin-bottom: 7px;
+    }
+
+    .room-preview-item strong {
+      color: #f5b323;
+      word-break: break-word;
+    }
+
+    .room-warning {
+      color: #ffb8b8;
+      background: #351818;
+      border: 1px solid #7b2929;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.7;
+      margin-top: 18px;
+    }
+
+    .room-message {
+      display: none;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 13px;
+    }
+
+    .room-message.error {
+      display: block;
+      color: #ffaaaa;
+      background: #351818;
+    }
+
+    .room-message.success {
+      display: block;
+      color: #8ff0b0;
+      background: #123d25;
+    }
+
+    @media (max-width: 600px) {
+      .room-page {
+        padding: 14px;
+        margin: 20px auto;
+      }
+
+      .room-card {
+        padding: 18px;
+      }
+
+      .room-header h1 {
+        font-size: 22px;
+      }
+
+      .room-actions {
+        flex-direction: column;
+      }
+
+      .room-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="room-page">
+
+    <header class="room-header">
+      <h1>ROOM DETAILS</h1>
+      <p>Manage tournament room information for approved participants.</p>
+    </header>
+
+    <section class="room-card">
+
+      <h2>Manage Room Information</h2>
+
+      <div id="roomMessage" class="room-message"></div>
+
+      <form id="roomDetailsForm">
+
+        <div class="room-form-group">
+          <label for="roomTournament">Select Tournament</label>
+          <select id="roomTournament" required>
+            <option value="">Loading tournaments...</option>
+          </select>
+        </div>
+
+        <div class="room-form-group">
+          <label for="roomId">Room ID</label>
+          <input
+            type="text"
+            id="roomId"
+            placeholder="Enter tournament room ID"
+            autocomplete="off"
+            required
+          >
+        </div>
+
+        <div class="room-form-group">
+          <label for="roomPassword">Room Password</label>
+          <input
+            type="text"
+            id="roomPassword"
+            placeholder="Enter room password"
+            autocomplete="off"
+            required
+          >
+        </div>
+
+        <div class="room-form-group">
+          <label for="roomInstructions">Additional Instructions (Optional)</label>
+          <textarea
+            id="roomInstructions"
+            placeholder="Write any instructions for approved players..."
+          ></textarea>
+        </div>
+
+        <div class="room-actions">
+          <button
+            type="submit"
+            class="room-btn room-publish"
+            id="publishRoomBtn"
+          >
+            Publish Room Details
+          </button>
+
+          <button
+            type="button"
+            class="room-btn room-hide"
+            id="hideRoomBtn"
+          >
+            Hide Room Details
+          </button>
+        </div>
+
+      </form>
+
+      <div class="room-warning">
+        Important: Room information should only be accessible to approved
+        registrations of the selected tournament. Firestore Security Rules
+        must enforce this restriction.
+      </div>
+
+    </section>
+
+    <section class="room-card">
+
+      <h2>Current Room Status</h2>
+
+      <div id="roomCurrentStatus">
+        <span class="room-status hidden">NOT LOADED</span>
+        <p>Select a tournament to view its room status.</p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script type="module" src="app.js"></script>
+
+</body>
+</html>
