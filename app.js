@@ -149,6 +149,22 @@ function isAllFilter(value) {
   return !value || value === "all";
 }
 
+function getRoomTournamentSelect() {
+  return $("roomTournamentSelect") || $("roomTournament");
+}
+
+function getRoomStatusContainer() {
+  return $("adminRoomDetailsStatus") || $("roomCurrentStatus");
+}
+
+function getPublishRoomButton() {
+  return $("publishRoomDetailsBtn") || $("publishRoomBtn");
+}
+
+function getHideRoomButton() {
+  return $("hideRoomDetailsBtn") || $("hideRoomBtn");
+}
+
 /* =====================================================
    TOURNAMENT DATE & TIME CONTROL
 ===================================================== */
@@ -1817,7 +1833,7 @@ async function removeRoomDetailsFromRegistrations(tournamentId) {
 async function publishTournamentRoomDetails() {
   adminCheck();
 
-  const tournamentId = $("roomTournamentSelect")?.value || "";
+  const tournamentId = getRoomTournamentSelect()?.value || "";
   const roomId = $("roomId")?.value.trim() || "";
   const roomPassword = $("roomPassword")?.value.trim() || "";
   const roomInstructions = $("roomInstructions")?.value.trim() || "";
@@ -1836,7 +1852,7 @@ async function publishTournamentRoomDetails() {
     return;
   }
 
-  const button = $("publishRoomDetailsBtn");
+  const button = getPublishRoomButton();
   setButtonLoading(button, true, "Publish Room Details");
 
   try {
@@ -1884,7 +1900,7 @@ async function publishTournamentRoomDetails() {
 async function hideTournamentRoomDetails() {
   adminCheck();
 
-  const tournamentId = $("roomTournamentSelect")?.value || "";
+  const tournamentId = getRoomTournamentSelect()?.value || "";
 
   if (!tournamentId) {
     alert("একটি Tournament নির্বাচন করো।");
@@ -1895,7 +1911,7 @@ async function hideTournamentRoomDetails() {
     return;
   }
 
-  const button = $("hideRoomDetailsBtn");
+  const button = getHideRoomButton();
   setButtonLoading(button, true, "Hide Room Details");
 
   try {
@@ -1916,6 +1932,7 @@ async function hideTournamentRoomDetails() {
     await removeRoomDetailsFromRegistrations(tournamentId);
 
     alert("Room Details Hide করা হয়েছে।");
+    showMessage("roomMessage", "Room Details Hide করা হয়েছে।", "success");
     await loadAdminRoomDetails();
 
   } catch (error) {
@@ -1928,8 +1945,8 @@ async function hideTournamentRoomDetails() {
 async function loadAdminRoomDetails() {
   adminCheck();
 
-  const select = $("roomTournamentSelect");
-  const container = $("adminRoomDetailsStatus");
+  const select = getRoomTournamentSelect();
+  const container = getRoomStatusContainer();
 
   try {
     adminRoomTournamentsCache = await getTournaments();
@@ -1969,8 +1986,8 @@ async function loadAdminRoomDetails() {
 async function renderAdminRoomDetails() {
   adminCheck();
 
-  const tournamentId = $("roomTournamentSelect")?.value || "";
-  const container = $("adminRoomDetailsStatus");
+  const tournamentId = getRoomTournamentSelect()?.value || "";
+  const container = getRoomStatusContainer();
 
   if (!tournamentId) {
     if (container) {
@@ -2024,7 +2041,7 @@ async function renderAdminRoomDetails() {
           <p>
             <strong>Room Password:</strong>
             ${room.published ? "Published to approved registrations" : "Hidden"}
-          </p>
+            </p>
         </div>
       `;
     }
@@ -3905,11 +3922,11 @@ document.addEventListener("click", async (event) => {
       await deleteTournamentResult(target.dataset.deleteResult);
     }
 
-    if (target.id === "publishRoomDetailsBtn") {
+    if (target.matches("#publishRoomDetailsBtn, #publishRoomBtn")) {
       await publishTournamentRoomDetails();
     }
 
-    if (target.id === "hideRoomDetailsBtn") {
+    if (target.matches("#hideRoomDetailsBtn, #hideRoomBtn")) {
       await hideTournamentRoomDetails();
     }
 
@@ -3923,11 +3940,21 @@ document.addEventListener("click", async (event) => {
 });
 
 /* =====================================================
+   ADMIN ROOM DETAILS FORM SUBMIT
+===================================================== */
+
+document.addEventListener("submit", async (event) => {
+  if (event.target?.id !== "roomDetailsForm") return;
+  event.preventDefault();
+  await publishTournamentRoomDetails();
+});
+
+/* =====================================================
    ADMIN ROOM SELECT CHANGE
 ===================================================== */
 
 document.addEventListener("change", async (event) => {
-  const roomSelect = event.target.closest("#roomTournamentSelect");
+  const roomSelect = event.target.closest("#roomTournamentSelect, #roomTournament");
 
   if (roomSelect) {
     await renderAdminRoomDetails();
